@@ -7,6 +7,12 @@ out/
 third_party/*/build/
 *.ntc
 
+# Local toolchains (e.g. extracted CUDA Toolkit)
+build_deps/
+
+# astcenc C++ sources auto-downloaded by Core/ASTC_Aware/build.py
+tools/astc_encoder_source/
+
 # Large texture datasets: sync via cloud drive instead
 datasets/
 
