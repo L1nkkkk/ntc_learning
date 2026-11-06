@@ -1,0 +1,7 @@
+[submodule "third_party/NeuralTextureTraining"]
+	path = third_party/NeuralTextureTraining
+	url = https://github.com/JackFishxxx/NeuralTextureTraining.git
+	branch = FNTC
+[submodule "third_party/RTXNTC"]
+	path = third_party/RTXNTC
+	url = https://github.com/NVIDIA-RTX/RTXNTC.git

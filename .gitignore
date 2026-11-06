@@ -1,0 +1,24 @@
+# Generated outputs
+results/
+
+# Builds / external checkouts
+build/
+out/
+third_party/*/build/
+*.ntc
+
+# Large texture datasets: sync via cloud drive instead
+datasets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors / OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
