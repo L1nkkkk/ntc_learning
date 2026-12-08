@@ -1,0 +1,9 @@
+signal,model,selected_hp,selected_psnr,best_sens_hp,best_sens_psnr,delta_psnr,n_sens_configs
+highfreq_periodic,feature_grid,"{""grid_lr_mult"": 10.0, ""grid_ratio"": 0.9, ""lr"": 0.01}",13.69353881348548,"{""grid_lr_mult"": 10.0, ""grid_ratio"": 0.95, ""lr"": 0.03}",14.441976273198478,0.7484374597129975,8
+highfreq_periodic,siren,"{""lr"": 0.0001, ""omega0"": 120.0}",33.95057337267466,"{""lr"": 0.0003, ""omega0"": 240.0}",38.746036805936576,4.795463433261915,4
+multifreq_mix,feature_grid,"{""grid_lr_mult"": 10.0, ""grid_ratio"": 0.9, ""lr"": 0.01}",32.21387412086186,"{""grid_lr_mult"": 10.0, ""grid_ratio"": 0.95, ""lr"": 0.03}",32.34329099667064,0.12941687580877925,8
+multifreq_mix,siren,"{""lr"": 0.0001, ""omega0"": 120.0}",37.744157466093796,"{""lr"": 0.0001, ""omega0"": 240.0}",30.534756104546666,-7.20940136154713,4
+random_noise,feature_grid,"{""grid_lr_mult"": 10.0, ""grid_ratio"": 0.9, ""lr"": 0.01}",11.52637681224797,"{""grid_lr_mult"": 30.0, ""grid_ratio"": 0.95, ""lr"": 0.03}",11.64360440588762,0.11722759363965096,8
+random_noise,siren,"{""lr"": 0.001, ""omega0"": 120.0}",11.957674302038567,"{""lr"": 0.0003, ""omega0"": 240.0}",12.006389304000557,0.0487150019619893,4
+smooth_lowfreq,feature_grid,"{""grid_lr_mult"": 10.0, ""grid_ratio"": 0.9, ""lr"": 0.01}",71.36753985778746,"{""grid_lr_mult"": 10.0, ""grid_ratio"": 0.95, ""lr"": 0.03}",71.64981808223598,0.28227822444851824,8
+smooth_lowfreq,siren,"{""lr"": 0.001, ""omega0"": 10.0}",70.5428809087479,"{""lr"": 0.0001, ""omega0"": 240.0}",28.66646578697401,-41.876415121773896,4

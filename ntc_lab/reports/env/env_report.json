@@ -1,0 +1,56 @@
+{
+  "detect": {
+    "os": {
+      "platform": "Windows-11-10.0.26200-SP0",
+      "system": "Windows",
+      "release": "11",
+      "machine": "AMD64"
+    },
+    "cpu_memory": {
+      "cpu_count_logical": 20,
+      "memory_total_gb": 63.2,
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 265"
+    },
+    "gpu": {
+      "available": "true",
+      "name": "NVIDIA GeForce RTX 5060",
+      "driver_version": "595.71",
+      "memory_total": "8151 MiB",
+      "compute_capability": "12.0",
+      "cuda_driver_version": "595.71"
+    },
+    "python": {
+      "version": "3.12.13",
+      "executable": "C:\\Users\\linkkzhu\\Desktop\\Projs\\ntc_learning\\ntc_lab\\.venv\\Scripts\\python.exe"
+    },
+    "torch": {
+      "version": "2.9.1+cu128",
+      "cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "device_count": 1
+    },
+    "tools": {
+      "git": "git version 2.54.0.windows.1",
+      "uv": "uv 0.12.3 (507230998 2026-08-07 x86_64-pc-windows-msvc)"
+    }
+  },
+  "cuda_training_check": {
+    "device": "cuda",
+    "ok": true,
+    "first_loss": 0.21569131314754486,
+    "final_loss": 0.0006192951113916934,
+    "steps": 300,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "compute_capability": "12.0",
+    "arch_list": [
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+# Independent environment for the NTC-Lab research platform.
+# Created with: uv venv --python 3.12 .venv && uv sync --extra validation
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Per-run artifacts (configs, checkpoints, figures, raw metrics).
+# Aggregated tables and reports live in reports/ and are committed.
+runs/

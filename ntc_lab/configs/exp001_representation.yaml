@@ -1,0 +1,72 @@
+name: exp001_representation
+description: >
+  研究问题：相同存储预算下，不同神经表达方式对不同频率信号的重建能力有何差异？
+  4 张 256x256 合成灰度图 x 4 种模型，预算以"必须存储的标量个数"计
+  （可训练参数 + 必须随文件保存的非可训练缓冲区，如 Fourier 频率矩阵 B）。
+
+image_size: [256, 256]
+data_seed: 0
+signals: [smooth_lowfreq, highfreq_periodic, multifreq_mix, random_noise]
+
+models:
+  - name: relu_mlp
+    params: {depth: 3}
+  - name: fourier_mlp
+    params: {num_freqs: 32, sigma: 10.0, depth: 3, seed: 0}
+  - name: siren
+    params: {omega0: 30.0, depth: 3}
+  - name: feature_grid
+    params:
+      grid_ratio: 0.75
+      grid_pref: resolution     # 先导实验（seed 99）显示优先分辨率优于优先通道数，固定为设计选择
+      head_depth: 1
+      per_level_scale: 2.0
+      init_scale: 0.1
+      seed: 0
+
+primary_budget: 4096          # 标量个数（fp32 下 = 16384 字节 = 2.0 bpp @ 256x256）
+budgets: [1024, 2048, 4096, 8192]
+seeds: [0, 1, 2]              # 仅用于 main / rd / conv 报告，从不参与选参
+sweep_seed: 99                # 选参专用种子，避免在报告种子上做选择
+
+train:
+  optimizer: adam
+  lr: 0.001
+  steps: 6000
+  samples_per_step: null      # null = 每步使用全部 65536 个像素
+  lr_schedule: cosine
+  lr_min_ratio: 0.01
+  log_every: 25
+  eval_every: 500
+  device: cuda
+
+# 超参扫描（主预算、sweep_seed=99）：按 (信号, 模型) 选择最终训练 MSE 最低的一组。
+# 每族恰好 12 组配置，避免"某族被搜索得更充分"造成的系统性偏差。
+sweep:
+  relu_mlp:                   # 4 x 3
+    lr: [0.0005, 0.001, 0.003, 0.01]
+    depth: [2, 3, 4]
+  fourier_mlp:                # 3 x 2 x 2
+    sigma: [3.0, 10.0, 30.0]
+    num_freqs: [32, 64]
+    lr: [0.001, 0.01]
+  siren:                      # 4 x 3
+    omega0: [10.0, 30.0, 60.0, 120.0]
+    lr: [0.0001, 0.0003, 0.001]
+  feature_grid:               # 3 x 2 x 2
+    grid_ratio: [0.5, 0.75, 0.9]
+    lr: [0.003, 0.01]
+    grid_lr_mult: [1.0, 10.0]
+
+# 补充敏感性扫描（主预算、sweep_seed=99）：只用于检查"主扫描的最优值是否落在网格边界上"，
+# 结果单独成表，不参与选参、也不替换主扫描选出的超参。
+sensitivity:
+  siren:                      # omega0 在 3/4 个信号上取到主扫描上界 120
+    omega0: [240.0, 480.0]
+    lr: [0.0001, 0.0003]
+  feature_grid:               # ratio / lr / grid_lr_mult 三者都取到主扫描上界
+    grid_ratio: [0.9, 0.95]
+    lr: [0.01, 0.03]
+    grid_lr_mult: [10.0, 30.0]
+
+output_dir: runs

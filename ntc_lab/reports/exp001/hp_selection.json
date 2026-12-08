@@ -1,0 +1,154 @@
+{
+  "smooth_lowfreq|relu_mlp": {
+    "hp": {
+      "lr": 0.01,
+      "depth": 4
+    },
+    "mse": 7.373421587280595e-06,
+    "psnr": 51.32330933898992,
+    "all_diverged": false
+  },
+  "smooth_lowfreq|fourier_mlp": {
+    "hp": {
+      "sigma": 3.0,
+      "num_freqs": 64,
+      "lr": 0.01
+    },
+    "mse": 3.904868594929782e-06,
+    "psnr": 54.083935762443254,
+    "all_diverged": false
+  },
+  "smooth_lowfreq|siren": {
+    "hp": {
+      "omega0": 10.0,
+      "lr": 0.001
+    },
+    "mse": 8.824943003032761e-08,
+    "psnr": 70.5428809087479,
+    "all_diverged": false
+  },
+  "smooth_lowfreq|feature_grid": {
+    "hp": {
+      "grid_ratio": 0.9,
+      "lr": 0.01,
+      "grid_lr_mult": 10.0
+    },
+    "mse": 7.298708421451734e-08,
+    "psnr": 71.36753985778746,
+    "all_diverged": false
+  },
+  "highfreq_periodic|relu_mlp": {
+    "hp": {
+      "lr": 0.001,
+      "depth": 4
+    },
+    "mse": 0.08577211266017856,
+    "psnr": 10.666538926464028,
+    "all_diverged": false
+  },
+  "highfreq_periodic|fourier_mlp": {
+    "hp": {
+      "sigma": 10.0,
+      "num_freqs": 64,
+      "lr": 0.01
+    },
+    "mse": 0.0022782490496065866,
+    "psnr": 26.42398802224532,
+    "all_diverged": false
+  },
+  "highfreq_periodic|siren": {
+    "hp": {
+      "omega0": 120.0,
+      "lr": 0.0001
+    },
+    "mse": 0.0004026638695465419,
+    "psnr": 33.95057337267466,
+    "all_diverged": false
+  },
+  "highfreq_periodic|feature_grid": {
+    "hp": {
+      "grid_ratio": 0.9,
+      "lr": 0.01,
+      "grid_lr_mult": 10.0
+    },
+    "mse": 0.04272146318947831,
+    "psnr": 13.69353881348548,
+    "all_diverged": false
+  },
+  "multifreq_mix|relu_mlp": {
+    "hp": {
+      "lr": 0.01,
+      "depth": 3
+    },
+    "mse": 0.002732471975515044,
+    "psnr": 25.63444283519737,
+    "all_diverged": false
+  },
+  "multifreq_mix|fourier_mlp": {
+    "hp": {
+      "sigma": 3.0,
+      "num_freqs": 64,
+      "lr": 0.01
+    },
+    "mse": 0.00047917401825355217,
+    "psnr": 33.19506738271124,
+    "all_diverged": false
+  },
+  "multifreq_mix|siren": {
+    "hp": {
+      "omega0": 120.0,
+      "lr": 0.0001
+    },
+    "mse": 0.00016810640215072798,
+    "psnr": 37.744157466093796,
+    "all_diverged": false
+  },
+  "multifreq_mix|feature_grid": {
+    "hp": {
+      "grid_ratio": 0.9,
+      "lr": 0.01,
+      "grid_lr_mult": 10.0
+    },
+    "mse": 0.0006006376999963625,
+    "psnr": 32.21387412086186,
+    "all_diverged": false
+  },
+  "random_noise|relu_mlp": {
+    "hp": {
+      "lr": 0.01,
+      "depth": 2
+    },
+    "mse": 0.08294284675065347,
+    "psnr": 10.812210629328955,
+    "all_diverged": false
+  },
+  "random_noise|fourier_mlp": {
+    "hp": {
+      "sigma": 10.0,
+      "num_freqs": 64,
+      "lr": 0.01
+    },
+    "mse": 0.06781201278137484,
+    "psnr": 11.686933647975778,
+    "all_diverged": false
+  },
+  "random_noise|siren": {
+    "hp": {
+      "omega0": 120.0,
+      "lr": 0.001
+    },
+    "mse": 0.06371366237130863,
+    "psnr": 11.957674302038567,
+    "all_diverged": false
+  },
+  "random_noise|feature_grid": {
+    "hp": {
+      "grid_ratio": 0.9,
+      "lr": 0.01,
+      "grid_lr_mult": 10.0
+    },
+    "mse": 0.07036591166344201,
+    "psnr": 11.52637681224797,
+    "all_diverged": false
+  }
+}

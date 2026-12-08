@@ -1,0 +1,17 @@
+trial_id,signal,model,max_abs_err
+smooth_lowfreq__relu_mlp__b4096__s0,smooth_lowfreq,relu_mlp,0.0
+smooth_lowfreq__fourier_mlp__b4096__s0,smooth_lowfreq,fourier_mlp,0.0
+smooth_lowfreq__siren__b4096__s0,smooth_lowfreq,siren,0.0
+smooth_lowfreq__feature_grid__b4096__s0,smooth_lowfreq,feature_grid,0.0
+highfreq_periodic__relu_mlp__b4096__s0,highfreq_periodic,relu_mlp,0.0
+highfreq_periodic__fourier_mlp__b4096__s0,highfreq_periodic,fourier_mlp,0.0
+highfreq_periodic__siren__b4096__s0,highfreq_periodic,siren,0.0
+highfreq_periodic__feature_grid__b4096__s0,highfreq_periodic,feature_grid,0.0
+multifreq_mix__relu_mlp__b4096__s0,multifreq_mix,relu_mlp,0.0
+multifreq_mix__fourier_mlp__b4096__s0,multifreq_mix,fourier_mlp,0.0
+multifreq_mix__siren__b4096__s0,multifreq_mix,siren,0.0
+multifreq_mix__feature_grid__b4096__s0,multifreq_mix,feature_grid,0.0
+random_noise__relu_mlp__b4096__s0,random_noise,relu_mlp,0.0
+random_noise__fourier_mlp__b4096__s0,random_noise,fourier_mlp,0.0
+random_noise__siren__b4096__s0,random_noise,siren,0.0
+random_noise__feature_grid__b4096__s0,random_noise,feature_grid,0.0
