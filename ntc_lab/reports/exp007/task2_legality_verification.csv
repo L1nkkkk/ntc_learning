@@ -1,0 +1,5 @@
+block,height,width,edge_non_divisible,n_blocks,n_modes_tested,n1_grad_rel_err_e0,n1_grad_rel_err_w1,py_export_vs_astcenc_max_u8_diff,torch_ste_vs_astcenc_mae_u8,all_bytes_valid
+6x6,128,128,True,484,10,3.867562031535348e-11,5.525244917737669e-10,0,0.0,True
+6x6,130,130,True,484,10,1.7063396616715505e-12,1.403034058818199e-09,0,0.0,True
+8x8,128,128,False,256,10,3.658538455790594e-10,1.8511572553019361e-09,0,0.0,True
+8x8,130,130,True,289,10,3.779128057748529e-11,1.1540398493064411e-09,0,0.0,True

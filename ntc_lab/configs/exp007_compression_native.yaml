@@ -1,0 +1,90 @@
+name: exp007_compression_native
+description: >
+  EXP-007: Compression-Native FNTC.
+  Phased execution:
+    - Phase 1: Task 0 (EXP-006 Errata, measured Jacobian audit, 6-mat Affine vs Hard-Swish baseline),
+               Task 1 (ASTC local function representation mathematical & empirical audit),
+               Task 2 & Task 3 small-scale validation (N1/N2/N3 ASTC-native parameterization & 128-bit verification).
+    - Phase 2: Task 3 full Track A (random init), Track B (M6/EXP-006 full-block joint refine),
+               and Track C (progressive curriculum) on representative 512^2 materials.
+    - Phase 3: Task 4 (Material semantics S0-S4), Task 5 (Compression-aware losses R0-R5),
+               Task 6 (Ultra-low bitrate 0.3..5.0 bpp + 1-tex vs 2-tex comparison).
+    - Phase 4: Task 7 (Arbitrary-ratio LOD multiscale & trilinear ASTC-native training),
+               Task 8 & 9 (E0..E5 matrix, Strict-Budget Optimizer, 6+3 materials x 3 seeds x 512^2/1024^2),
+               Task 10 (Interactive EXP-007 Lab Pages A-G, figures, ERRATA.md, and REPORT.md).
+
+pbr_root: ../datasets/pbr_exp003
+exp004_root: runs/exp004_fntc
+exp005_root: runs/exp005_decoder_aware_astc
+exp006_root: runs/exp006_rd_optimization
+output_dir: runs
+data_seed: 0
+
+phase1_materials:
+  - stone_paving070
+  - composite_rusty_metal
+  - ground_068
+
+all_materials:
+  - ground_068
+  - stone_paving070
+  - brick_092
+  - fabric_084
+  - composite_rusty_metal
+  - metal_plates013
+
+unseen_materials:
+  - wood_098
+  - leather_037
+  - composite_planks037a
+
+seeds: [0, 1, 2]
+astc_quality: medium
+
+ultralow_res_pairs:
+  - [1.0, 0.5]
+  - [1.0, 0.25]
+  - [0.5, 0.25]
+  - [0.5, 0.5]
+  - [0.25, 0.125]
+
+train_by_size:
+  256:
+    steps: 2000
+    samples_per_step: 8192
+    lr_grid0: 0.005
+    lr_grid1: 0.010
+    lr_decoder: 0.005
+    lr_schedule: cosine
+    lr_min_ratio: 0.05
+    subpixel_enable: true
+    subpixel_ratio: 0.5
+    subpixel_jitter: 0.5
+    eval_every: 1000
+    log_every: 250
+  512:
+    steps: 3500
+    samples_per_step: 16384
+    lr_grid0: 0.005
+    lr_grid1: 0.010
+    lr_decoder: 0.005
+    lr_schedule: cosine
+    lr_min_ratio: 0.05
+    subpixel_enable: true
+    subpixel_ratio: 0.5
+    subpixel_jitter: 0.5
+    eval_every: 1750
+    log_every: 350
+  1024:
+    steps: 4500
+    samples_per_step: 32768
+    lr_grid0: 0.005
+    lr_grid1: 0.010
+    lr_decoder: 0.005
+    lr_schedule: cosine
+    lr_min_ratio: 0.05
+    subpixel_enable: true
+    subpixel_ratio: 0.5
+    subpixel_jitter: 0.5
+    eval_every: 2250
+    log_every: 450

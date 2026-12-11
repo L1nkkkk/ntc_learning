@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import List, Optional
 
-from . import envcheck, exp001, exp002, exp003, exp004, exp005, exp006, runner
+from . import envcheck, exp001, exp002, exp003, exp004, exp005, exp006, exp007, runner
 from .config import ExperimentConfig, Trial
 
 
@@ -95,6 +95,21 @@ def _cmd_exp006(args: argparse.Namespace) -> int:
     mats = [m.strip() for m in args.materials.split(",") if m.strip()] if args.materials else None
     seeds = [int(s.strip()) for s in args.seeds.split(",") if s.strip()] if args.seeds else None
     result = exp006.run_pipeline(
+        cfg, phases=phases, materials=mats, seeds=seeds, skip_existing=not args.force
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_exp007(args: argparse.Namespace) -> int:
+    cfg = exp007.EXP007Config.load(args.config)
+    phases = tuple(p.strip() for p in args.phases.split(",") if p.strip())
+    unknown = set(phases) - set(exp007.PHASES)
+    if unknown:
+        raise SystemExit(f"unknown phases {sorted(unknown)}; valid: {exp007.PHASES}")
+    mats = [m.strip() for m in args.materials.split(",") if m.strip()] if args.materials else None
+    seeds = [int(s.strip()) for s in args.seeds.split(",") if s.strip()] if args.seeds else None
+    result = exp007.run_pipeline(
         cfg, phases=phases, materials=mats, seeds=seeds, skip_existing=not args.force
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
@@ -191,6 +206,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--seeds", default="", help="comma-separated seeds override (default: 0)")
     p.add_argument("--force", action="store_true", help="ignore archived results")
     p.set_defaults(func=_cmd_exp006)
+
+    p = sub.add_parser("exp007", help="run the EXP-007 compression-native FNTC pipeline")
+    p.add_argument("--config", required=True)
+    p.add_argument("--phases", default=",".join(exp007.PHASES))
+    p.add_argument("--materials", default="", help="comma-separated materials override")
+    p.add_argument("--seeds", default="", help="comma-separated seeds override")
+    p.add_argument("--force", action="store_true", help="ignore archived results")
+    p.set_defaults(func=_cmd_exp007)
 
     p = sub.add_parser("trial", help="run one trial (debugging)")
     p.add_argument("--config", required=True)

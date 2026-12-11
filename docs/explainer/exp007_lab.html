@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP-007 Lab · Compression-Native FNTC 理论与实验交互实验室</title>
+<style>
+:root{
+  --bg:#0b0d11; --panel:#12151b; --panel2:#171b22; --line:#242a35;
+  --text:#dfe3ea; --dim:#8b93a3; --acc:#6ea8fe; --warn:#ffb454; --ok:#4ec9a0; --neg:#f2777a;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.55;font-size:13.5px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+code,.mono{font-family:var(--mono)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(11,13,17,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+nav .brand{font-weight:700;white-space:nowrap}
+nav .brand span{color:var(--ok)}
+nav .links{display:flex;gap:10px;font-size:12px;flex-wrap:wrap;align-items:center}
+nav .links a{color:var(--dim)} nav .links a:hover{color:var(--text)}
+header{padding:18px 0 10px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--ok);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(20px,2.5vw,28px);margin:4px 0 6px}
+.lede{color:var(--dim);max-width:105ch;margin:0;font-size:13px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 4px}
+.tab-btn{background:#0e1116;border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:6px 12px;font-size:12.2px;font-weight:600;cursor:pointer;transition:.15s}
+.tab-btn:hover{color:var(--text);border-color:#3a4354}
+.tab-btn.on{background:#122521;border-color:#265b4c;color:#9de8cf}
+.page{display:none;flex-direction:column;gap:14px;padding:10px 0 50px}
+.page.on{display:flex}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 14px}
+.tb-g{display:flex;flex-direction:column;gap:4px}
+.tb-g label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:600}
+.tb-g select,.tb-g input[type=range],.tb-btn{background:#0e1116;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:12.5px}
+.tb-btn{cursor:pointer;font-weight:600} .tb-btn:hover{border-color:var(--ok);color:#fff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.badge{font-family:var(--mono);font-size:11px;border-radius:12px;padding:2px 8px}
+.badge.real{background:#112721;color:var(--ok);border:1px solid #265446}
+.badge.sim{background:#291f10;color:var(--warn);border:1px solid #6b4b1c}
+.badge.warn{background:#2d1619;color:var(--neg);border:1px solid #6b2931}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.kpi-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:#0e1116;border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.kpi .k{font-size:11px;color:var(--dim)}
+.kpi .v{font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--acc);margin-top:2px;overflow-wrap:anywhere;line-height:1.3}
+@media(max-width:980px){.split2,.split3{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:11.8px;font-family:var(--mono)}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-weight:600;background:#0e1116;position:sticky;top:0}
+tr.hl td{background:#122521;color:#bcf3e0;font-weight:600}
+.tbl-wrap{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:8px}
+.graph-flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gnode{background:#0e1116;border:1px solid var(--line);border-radius:9px;padding:8px 11px;cursor:pointer;font-size:12px;transition:.15s}
+.gnode:hover{border-color:var(--acc)}
+.gnode.on{background:#122521;border-color:var(--ok);color:#baf2de;font-weight:600}
+.img-row{display:flex;gap:10px;flex-wrap:wrap}
+.img-box{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0e1116;border:1px solid var(--line);border-radius:8px;padding:8px}
+.img-box img{width:170px;height:170px;border-radius:5px;border:1px solid #262d3a;object-fit:cover}
+.img-box small{font-size:11px;color:var(--dim);font-family:var(--mono)}
+canvas{background:#0b0e14;border:1px solid var(--line);border-radius:8px;max-width:100%}
+pre{background:#0b0e14;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:11.5px;overflow:auto;margin:0}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="brand">NTC-Lab · <span>EXP-007 Compression-Native Lab</span></div>
+    <div class="links">
+      <a href="exp006_lab.html">← EXP-006 Lab</a>
+      <a href="#" onclick="switchPage('A');return false">A·ASTC函数</a>
+      <a href="#" onclick="switchPage('B');return false">B·原生训练图</a>
+      <a href="#" onclick="switchPage('C');return false">C·Track A/B/C</a>
+      <a href="#" onclick="switchPage('D');return false">D·材质语义</a>
+      <a href="#" onclick="switchPage('E');return false">E·压缩鲁棒</a>
+      <a href="#" onclick="switchPage('F');return false">F·极低码率</a>
+      <a href="#" onclick="switchPage('G');return false">G·总览面板</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">EXP-007 · Compression-Native FNTC (Real astcenc v5.3.0 Bitstreams + Real Checkpoints &amp; Gradients)</div>
+    <h1>面向原生块压缩的神经材质表达与训练实验室</h1>
+    <p class="lede">
+      全站图表、训练轨迹、张量梯度与 128-bit ASTC 物理块均由实测数据（<code>exp007_data.js</code>）直接渲染；教学简化参数滑块已明确标注，绝不混同真实 128-bit 合法资产。
+      <span id="hwNote" class="badge sim">Loading...</span>
+    </p>
+    <div class="tabs">
+      <button class="tab-btn on" data-page="A" onclick="switchPage('A')">Page A · ASTC as Function</button>
+      <button class="tab-btn" data-page="B" onclick="switchPage('B')">Page B · ASTC-Native Training</button>
+      <button class="tab-btn" data-page="C" onclick="switchPage('C')">Page C · Training Strategy</button>
+      <button class="tab-btn" data-page="D" onclick="switchPage('D')">Page D · Material Semantics</button>
+      <button class="tab-btn" data-page="E" onclick="switchPage('E')">Page E · Compression Robustness</button>
+      <button class="tab-btn" data-page="F" onclick="switchPage('F')">Page F · Ultra-Low Bitrate</button>
+      <button class="tab-btn" data-page="G" onclick="switchPage('G')">Page G · Final Dashboard</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<!-- PAGE A -->
+<section id="page-A" class="page on">
+  <div class="toolbar">
+    <div class="tb-g"><label>Material</label><select id="aMat" onchange="populateABlocks()"></select></div>
+    <div class="tb-g"><label>Real 128-bit ASTC Block (6x6)</label><select id="aBlk" onchange="renderPageA()"></select></div>
+    <div class="tb-g"><label>Sandbox E0.R: <span id="sE0Val">40</span></label><input id="sE0" type="range" min="0" max="255" value="40" oninput="document.getElementById('sE0Val').textContent=this.value;renderASandbox()"></div>
+    <div class="tb-g"><label>Sandbox E1.R: <span id="sE1Val">220</span></label><input id="sE1" type="range" min="0" max="255" value="220" oninput="document.getElementById('sE1Val').textContent=this.value;renderASandbox()"></div>
+    <div class="tb-g"><label>Sandbox Weight Pattern</label><select id="sWPat" onchange="renderASandbox()"><option value="ramp">Linear Ramp w(x,y)</option><option value="diag">Diagonal Edge</option><option value="saddle">Saddle</option></select></div>
+    <div class="tb-g"><label>Affine Gain W: <span id="sWVal">1.2</span></label><input id="sW" type="range" min="0.4" max="2.5" step="0.1" value="1.2" oninput="document.getElementById('sWVal').textContent=this.value;renderASandbox()"></div>
+  </div>
+  <div id="aKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>真实 128-bit ASTC 物理块解析 (1p-sp / 1p-dp / 2p)</strong><span class="badge real">Real 128-bit Legal ASTC</span></div>
+      <canvas id="aRealCvs" width="580" height="270"></canvas>
+      <pre id="aBlkMeta" style="margin-top:8px"></pre>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>简化单分区模型 + Affine 可交换性教学沙盒</strong><span class="badge sim">Educational Simplified Model (Non-BISE)</span></div>
+      <canvas id="aSandCvs" width="580" height="270"></canvas>
+      <p class="dim" style="font-size:12px;margin:8px 0 0">注意：完整 ASTC 规范包含多分区、Dual-Plane、CEM 颜色编码、BISE 非均匀量化与整数舍入；右图仅用于直观演示 <code>D(E0 + w(E1-E0)) = W·E0 + w·W(E1-E0) + b</code>。</p>
+    </div>
+  </div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>Task 1 实测误差逐阶段分解 (4×4 → 12×12)</strong><span class="badge real">Real Data</span></div>
+      <div class="tbl-wrap"><table id="aMathTbl"></table></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>Affine Decoder 两张纹理叠加秩与耦合实测</strong><span class="badge real">Real Data</span></div>
+      <div class="tbl-wrap"><table id="aAffineTbl"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE B -->
+<section id="page-B" class="page">
+  <div class="panel">
+    <div class="ph"><strong>ASTC-Native 完整计算图（点击任意节点查看真实 Checkpoint 张量与梯度）</strong><span class="badge real">Real Autograd Trace (stone_paving070)</span></div>
+    <div id="bFlow" class="graph-flow"></div>
+  </div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong id="bNodeTitle">节点详情</strong><span class="badge real">Real Tensor Shapes &amp; Grads</span></div>
+      <pre id="bNodeDetail"></pre>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>真实 Adam 单步更新 + 128-bit Legal Export</strong><span class="badge real">Real Block0 Update</span></div>
+      <pre id="bAdamDetail"></pre>
+    </div>
+  </div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>N0 vs N1 (Non-Legal) vs N2/N3 (Legal 128-bit) 对比 (256² 6×6)</strong><span class="badge real">Real Measurements</span></div>
+      <canvas id="bN0N3Cvs" width="580" height="270"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>Autograd 数值梯度与官方 astcenc -dl 合法性审计</strong><span class="badge real">Max Diff = 0 u8</span></div>
+      <div class="tbl-wrap"><table id="bLegTbl"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE C -->
+<section id="page-C" class="page">
+  <div class="toolbar">
+    <div class="tb-g"><label>Resolution</label><select id="cSize" onchange="renderPageC()"><option value="256">256×256</option><option value="512">512×512</option></select></div>
+    <div class="tb-g"><label>Material</label><select id="cMat" onchange="renderPageC()"><option value="__MEAN__">All 3 Materials Mean</option></select></div>
+  </div>
+  <div id="cKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>Pre-Export STE/Cont PSNR vs 真实 Legal ASTC 导出 PSNR</strong><span class="badge real">Tracks A / B / C</span></div>
+      <canvas id="cBarCvs" width="600" height="320"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>量化前后落差、梯度 CV 与训练耗时明细</strong><span class="badge real">Real CSV</span></div>
+      <div class="tbl-wrap"><table id="cTbl"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE D -->
+<section id="page-D" class="page">
+  <div class="toolbar">
+    <div class="tb-g"><label>Material</label><select id="dMat" onchange="renderPageD()"><option value="__MEAN__">All Materials Mean</option></select></div>
+  </div>
+  <div id="dKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>S0..S4 语义编码对比 (PSNR / Normal° / Extra Ops)</strong><span class="badge real">512×512 Real ASTC</span></div>
+      <canvas id="dBarCvs" width="600" height="310"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>数据集语义约束体检 (nz&lt;0 / 高倾角 / 常量通道 / PCA)</strong><span class="badge real">Dataset Audit</span></div>
+      <div class="tbl-wrap"><table id="dAuditTbl"></table></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><strong>S0..S4 完整指标明细 (含高倾角法线误差、Mip1 法线与亚像素误差)</strong></div>
+    <div class="tbl-wrap"><table id="dTbl"></table></div>
+  </div>
+</section>
+
+<!-- PAGE E -->
+<section id="page-E" class="page">
+  <div id="eKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>11 种 Decoder 架构实测 Jacobian ||J_D||_F 与误差放大率</strong><span class="badge real">33 EXP-006 Ckpts</span></div>
+      <canvas id="eJacCvs" width="600" height="300"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>R0..R5 压缩感知目标对比 (Raw ASTC vs Final M4-D/Alt4)</strong><span class="badge real">512×512 6×6</span></div>
+      <canvas id="eObjCvs" width="600" height="300"></canvas>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><strong>R0..R5 训练动力学与 ASTC 误差陈旧度 / 输出漂移明细</strong></div>
+    <div class="tbl-wrap"><table id="eObjTbl"></table></div>
+  </div>
+</section>
+
+<!-- PAGE F -->
+<section id="page-F" class="page">
+  <div class="toolbar">
+    <div class="tb-g"><label>Material</label><select id="fMat" onchange="renderPageF()"><option value="__MEAN__">All 3 Materials Mean</option></select></div>
+    <div class="tb-g"><label>Bitrate Regime</label><select id="fRegime" onchange="renderPageF()"><option value="__ALL__">All (0.3–5.0+ bpp)</option><option value="0.3-0.5">0.3–0.5 bpp</option><option value="0.5-1.0">0.5–1.0 bpp</option><option value="1.0-2.5">1.0–2.5 bpp</option><option value="2.5-5.0">2.5–5.0 bpp</option></select></div>
+  </div>
+  <div id="fKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>0.3–5.0 bpp 率失真前沿：2-Tex (8D) vs 1-Tex (4D, 1 Fetch) vs Direct ASTC</strong><span class="badge real">Real RD Frontier</span></div>
+      <canvas id="fRdCvs" width="620" height="330"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>8D 潜在表达有效秩与通道冗余体检</strong><span class="badge real">Latent SVD Audit</span></div>
+      <div class="tbl-wrap"><table id="fLatTbl"></table></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><strong>极低码率工作点明细</strong></div>
+    <div class="tbl-wrap"><table id="fTbl"></table></div>
+  </div>
+</section>
+
+<!-- PAGE G -->
+<section id="page-G" class="page">
+  <div class="toolbar">
+    <div class="tb-g"><label>Dashboard Visual Material</label><select id="gMat" onchange="renderPageG()"></select></div>
+    <div class="tb-g"><label>Size Filter (Final Val)</label><select id="gSize" onchange="renderPageG()"><option value="512">512×512 (6 Core + 3 Unseen × 3 Seeds)</option><option value="1024">1024×1024 Scale Check</option></select></div>
+  </div>
+  <div id="gKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>Task 9 终局 Pareto Frontier (6 Core + 3 Unseen)</strong><span class="badge real">Real Packages</span></div>
+      <canvas id="gRdCvs" width="620" height="320"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>Task 8 E0..E5 组合消融 &amp; Task 7 多尺度广义 LOD 表现</strong><span class="badge real">Real Measurements</span></div>
+      <div class="tbl-wrap" style="max-height:170px;margin-bottom:8px"><table id="gE0E5Tbl"></table></div>
+      <div class="tbl-wrap" style="max-height:170px"><table id="gMultiscaleTbl"></table></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><strong>Task 0 6-材质×3-种子 Affine 验证 &amp; 严格预算约束验证 (含 0.15 bpp 不可行返回)</strong></div>
+    <div class="split2">
+      <div class="tbl-wrap"><table id="gAffTbl"></table></div>
+      <div class="tbl-wrap"><table id="gBudgetTbl"></table></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><strong>真实材质渲染与法线可视化对比 (GT vs EXP-007 1.15 / 2.50 / 4.52 bpp)</strong><span class="badge real">Real Rendered PNGs</span></div>
+    <div id="gGallery" class="img-row"></div>
+  </div>
+</section>
+</div>
+
+<script src="exp007_data.js"></script>
+<script>
+const D = window.EXP007_DATA || {};
+document.getElementById('hwNote').textContent = (D.meta && D.meta.hardware_note) || 'No data loaded';
+
+function switchPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('on', b.dataset.page===id));
+  document.getElementById('page-'+id).classList.add('on');
+  ({A:renderPageA,B:renderPageB,C:renderPageC,D:renderPageD,E:renderPageE,F:renderPageF,G:renderPageG})[id]();
+}
+function fillSel(el, arr){
+  el.innerHTML=''; arr.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o);});
+}
+function fmt(x, d=3){return (x===null||x===undefined||Number.isNaN(Number(x)))?'—':Number(x).toFixed(d);}
+function mkTable(el, cols, rows, hlPred){
+  let h='<thead><tr>'+cols.map(c=>`<th>${c.label}</th>`).join('')+'</tr></thead><tbody>';
+  for(const r of rows){
+    const cl=(hlPred&&hlPred(r))?' class="hl"':'';
+    h+='<tr'+cl+'>'+cols.map(c=>`<td>${c.fmt?c.fmt(r[c.k],r):r[c.k]??'—'}</td>`).join('')+'</tr>';
+  }
+  el.innerHTML=h+'</tbody>';
+}
+function groupMean(rows, keys, numCols){
+  const mp=new Map();
+  for(const r of rows){
+    const k=keys.map(x=>r[x]).join('||');
+    if(!mp.has(k)){const b={}; keys.forEach(x=>b[x]=r[x]); numCols.forEach(c=>{b[c]=0;b['__n_'+c]=0;}); mp.set(k,b);}
+    const b=mp.get(k);
+    numCols.forEach(c=>{const v=Number(r[c]); if(!Number.isNaN(v)){b[c]+=v;b['__n_'+c]++;}});
+  }
+  return Array.from(mp.values()).map(b=>{numCols.forEach(c=>{b[c]=b['__n_'+c]>0?b[c]/b['__n_'+c]:NaN; delete b['__n_'+c];}); return b;});
+}
+
+// --- PAGE A ---
+function populateABlocks(){
+  const mn=document.getElementById('aMat').value;
+  const sel=document.getElementById('aBlk');
+  const blks=(D.page_a_blocks&&D.page_a_blocks[mn])||[];
+  sel.innerHTML='';
+  blks.forEach((b,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`[${b.kind}] (${b.bx},${b.by}) ${b.xw}x${b.yw} w_qm=${b.w_qm} c_qm=${b.color_qm}`;sel.appendChild(o);});
+  renderPageA();
+}
+function renderPageA(){
+  const mn=document.getElementById('aMat').value;
+  const idx=Number(document.getElementById('aBlk').value||0);
+  const b=((D.page_a_blocks||{})[mn]||[])[idx];
+  const mrows=(D.page_a_math_decomp||[]).filter(r=>r.material===mn);
+  const arows=(D.page_a_affine_rank||[]).filter(r=>r.material===mn);
+  if(b){
+    document.getElementById('aKpis').innerHTML=`
+      <div class="kpi"><div class="k">Block Mode Type</div><div class="v">${b.kind} (p=${b.part_count}, dp=${b.is_dual_plane})</div></div>
+      <div class="kpi"><div class="k">Weight Grid / Quant</div><div class="v">${b.xw}×${b.yw} (w_qm=${b.w_qm}, c_qm=${b.color_qm})</div></div>
+      <div class="kpi"><div class="k">Endpoint 0 (RGBA u8)</div><div class="v">[${b.ep0_u8.join(', ')}]</div></div>
+      <div class="kpi"><div class="k">Endpoint 1 (RGBA u8)</div><div class="v">[${b.ep1_u8.join(', ')}]</div></div>`;
+    document.getElementById('aBlkMeta').textContent=`128-bit Hex: ${b.hex}\nCEMs: [${b.cems.join(',')}]  part_idx=${b.part_idx}  plane2_comp=${b.plane2_comp}`;
+    const cvs=document.getElementById('aRealCvs'), ctx=cvs.getContext('2d');
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+    // Draw decoded 6x6 RGBA patch, weight grid, and partition map
+    const dec=b.decoded_rgba||[], wg=b.w_grid_64||[], pm=b.part_map||[];
+    const drawGrid=(title,ox,oy,sz,fn)=>{
+      ctx.fillStyle='#8b93a3'; ctx.font='11px JetBrains Mono'; ctx.fillText(title,ox,oy-6);
+      for(let y=0;y<sz;y++)for(let x=0;x<sz;x++){
+        ctx.fillStyle=fn(x,y); ctx.fillRect(ox+x*24,oy+y*24,22,22);
+      }
+    };
+    if(dec.length) drawGrid('Decoded RGBA (RGB)',20,30,dec.length,(x,y)=>{const p=dec[y][x];return `rgb(${p[0]},${p[1]},${p[2]})`;});
+    if(wg.length) drawGrid('Weight Grid P0 (0..64)',200,30,wg.length,(x,y)=>{const v=Math.round((wg[y][x]/64)*255);return `rgb(${v},${v},${v})`;});
+    if(pm.length) drawGrid('Partition Map',390,30,pm.length,(x,y)=>pm[y][x]===0?'#386cb0':'#1b9e77');
+  }
+  mkTable(document.getElementById('aMathTbl'),[
+    {k:'block',label:'Block'},{k:'frac_1p_sp',label:'1p-sp',fmt:v=>fmt(v,2)},{k:'frac_1p_dp',label:'1p-dp',fmt:v=>fmt(v,2)},
+    {k:'frac_2p',label:'2p',fmt:v=>fmt(v,2)},{k:'rmse_cont_1p_sp',label:'1p-sp RMSE',fmt:v=>fmt(v,4)},
+    {k:'rmse_decim_infill',label:'+Infill',fmt:v=>fmt(v,4)},{k:'rmse_quant_bise',label:'+BISE',fmt:v=>fmt(v,4)},
+    {k:'rmse_cont_dual_plane',label:'1p-dp',fmt:v=>fmt(v,4)},{k:'rmse_real_astcenc',label:'Real ASTC',fmt:v=>fmt(v,4)},
+  ],mrows);
+  mkTable(document.getElementById('aAffineTbl'),[
+    {k:'block',label:'Block'},{k:'pre_clamp_comm_max_err',label:'Pre-Clamp Err',fmt:v=>Number(v).toExponential(1)},
+    {k:'post_clamp_comm_mae',label:'Post-Clamp MAE',fmt:v=>fmt(v,4)},{k:'col_W0_W1_mean_cos_angle',label:'cos(W0,W1)',fmt:v=>fmt(v,3)},
+    {k:'psnr_astc_g0_only',label:'G0 Only dB',fmt:v=>fmt(v,2)},{k:'psnr_astc_g0_plus_g1',label:'G0+G1 dB',fmt:v=>fmt(v,2)},
+  ],arows);
+  renderASandbox();
+}
+function renderASandbox(){
+  const e0=Number(document.getElementById('sE0').value), e1=Number(document.getElementById('sE1').value);
+  const pat=document.getElementById('sWPat').value, gain=Number(document.getElementById('sW').value);
+  const cvs=document.getElementById('aSandCvs'), ctx=cvs.getContext('2d');
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  ctx.fillStyle='#8b93a3'; ctx.font='11px JetBrains Mono';
+  ctx.fillText('w(x,y)',25,22); ctx.fillText('G(x,y)=E0+w(E1-E0)',185,22); ctx.fillText('Affine D(G)=clip(W*G+b)',375,22);
+  for(let y=0;y<6;y++)for(let x=0;x<6;x++){
+    let w=pat==='ramp'?((x+y)/10):(pat==='diag'?(x+y>=5?1:0):(0.5+0.5*((x-2.5)*(y-2.5)/6.25)));
+    w=Math.max(0,Math.min(1,w));
+    const g=e0+w*(e1-e0);
+    const out=Math.max(0,Math.min(255,128+(g-128)*gain));
+    const wg=Math.round(w*255), gg=Math.round(g), og=Math.round(out);
+    ctx.fillStyle=`rgb(${wg},${wg},${wg})`; ctx.fillRect(25+x*22,34+y*22,20,20);
+    ctx.fillStyle=`rgb(${gg},${Math.round(gg*0.8)},${255-gg})`; ctx.fillRect(185+x*22,34+y*22,20,20);
+    ctx.fillStyle=`rgb(${og},${Math.round(og*0.75)},${Math.max(0,220-og)})`; ctx.fillRect(375+x*22,34+y*22,20,20);
+  }
+}
+
+// --- PAGE B ---
+let curBNode=0;
+function renderPageB(){
+  const tr=D.page_b_trace||{}; const nodes=tr.nodes||[];
+  const fl=document.getElementById('bFlow'); fl.innerHTML='';
+  nodes.forEach((n,i)=>{
+    const d=document.createElement('div'); d.className='gnode'+(i===curBNode?' on':''); d.textContent=n.label;
+    d.onclick=()=>{curBNode=i;renderPageB();};
+    fl.appendChild(d);
+    if(i<nodes.length-1){const a=document.createElement('span');a.className='dim';a.textContent='→';fl.appendChild(a);}
+  });
+  if(nodes[curBNode]){
+    document.getElementById('bNodeTitle').textContent=nodes[curBNode].label;
+    document.getElementById('bNodeDetail').textContent=JSON.stringify({forward:nodes[curBNode].forward,backward_grad:nodes[curBNode].grad},null,2);
+  }
+  document.getElementById('bAdamDetail').textContent=JSON.stringify(tr.adam_sample_block0||{},null,2);
+  mkTable(document.getElementById('bLegTbl'),[
+    {k:'block',label:'Block'},{k:'height',label:'H'},{k:'width',label:'W'},{k:'edge_non_divisible',label:'EdgePad'},
+    {k:'n1_grad_rel_err_e0',label:'FD Err e0',fmt:v=>Number(v).toExponential(2)},{k:'n1_grad_rel_err_w1',label:'FD Err w1',fmt:v=>Number(v).toExponential(2)},
+    {k:'py_export_vs_astcenc_max_u8_diff',label:'Max u8 Diff'},{k:'torch_ste_vs_astcenc_mae_u8',label:'STE MAE',fmt:v=>fmt(v,4)},
+  ],D.page_b_legality||[]);
+  const rows=groupMean(D.page_b_n0_n3||[],['param_type','is_legal_astc'],['pre_export_psnr','channel_weighted_psnr']);
+  drawBarChart(document.getElementById('bN0N3Cvs'),rows,'param_type',[
+    {k:'pre_export_psnr',lbl:'Pre-Export PSNR',col:'#6ea8fe'},
+    {k:'channel_weighted_psnr',lbl:'Final PSNR (Non-Legal N1 amber / Legal N2-3 green)',colFn:r=>r.is_legal_astc?'#4ec9a0':'#ffb454'},
+  ]);
+}
+
+// --- PAGE C ---
+function renderPageC(){
+  const sz=document.getElementById('cSize').value;
+  const mn=document.getElementById('cMat').value;
+  let rows=(sz==='256'?D.page_c_tracks_256:D.page_c_tracks_512)||[];
+  if(mn!=='__MEAN__') rows=rows.filter(r=>r.material===mn);
+  else rows=groupMean(rows,['track','opt_strategy'],['pre_export_psnr','channel_weighted_psnr','quant_drop_db','grad_norm_cv','train_seconds']);
+  const best=rows.slice().sort((a,b)=>b.channel_weighted_psnr-a.channel_weighted_psnr)[0];
+  document.getElementById('cKpis').innerHTML=best?`
+    <div class="kpi"><div class="k">Best Legal ASTC Strategy</div><div class="v">${best.track} / ${best.opt_strategy}</div></div>
+    <div class="kpi"><div class="k">Best Legal PSNR</div><div class="v">${fmt(best.channel_weighted_psnr,3)} dB</div></div>
+    <div class="kpi"><div class="k">Quant Drop</div><div class="v">${fmt(best.quant_drop_db,3)} dB</div></div>
+    <div class="kpi"><div class="k">Grad Norm CV</div><div class="v">${fmt(best.grad_norm_cv,3)}</div></div>`:'';
+  const rowsLbl=rows.map(r=>({...r,lbl:`${r.track.replace('Track','T').replace('_FromScratch','A').replace('_FromM6_JointSTE','B').replace('_Progressive','C')}:${r.opt_strategy}`}));
+  drawBarChart(document.getElementById('cBarCvs'),rowsLbl,'lbl',[
+    {k:'pre_export_psnr',lbl:'Pre-Export STE',col:'#6ea8fe'},
+    {k:'channel_weighted_psnr',lbl:'Legal 128-bit ASTC',col:'#4ec9a0'},
+  ]);
+  mkTable(document.getElementById('cTbl'),[
+    {k:'track',label:'Track'},{k:'opt_strategy',label:'Strategy'},{k:'pre_export_psnr',label:'Pre-Exp dB',fmt:v=>fmt(v,3)},
+    {k:'channel_weighted_psnr',label:'Legal dB',fmt:v=>fmt(v,3)},{k:'quant_drop_db',label:'Drop dB',fmt:v=>fmt(v,3)},
+    {k:'grad_norm_cv',label:'Grad CV',fmt:v=>fmt(v,3)},{k:'train_seconds',label:'Time(s)',fmt:v=>fmt(v,1)},
+  ],rows,(r)=>best&&r.opt_strategy===best.opt_strategy&&r.track===best.track);
+}
+
+// --- PAGE D ---
+function renderPageD(){
+  const mn=document.getElementById('dMat').value;
+  let rows=D.page_d_semantics||[];
+  if(mn!=='__MEAN__') rows=rows.filter(r=>r.material===mn);
+  else rows=groupMean(rows,['variant','normal_mode','color_mode'],['channel_weighted_psnr','normal_ang_mean_deg','normal_ang_p95_deg','normal_high_slope_deg','mip1_normal_ang_deg','render_mean_psnr','bpp_runtime_fp16','decoder_extra_scalar_ops','texture_fetches']);
+  const s0=rows.find(r=>r.variant==='S0_Baseline_XYZ_sRGB');
+  const s4=rows.find(r=>r.variant==='S4_Combined_XY_PCA_Const');
+  document.getElementById('dKpis').innerHTML=`
+    <div class="kpi"><div class="k">S0 Baseline (6×6)</div><div class="v">${s0?fmt(s0.channel_weighted_psnr,3)+' dB':'—'}</div></div>
+    <div class="kpi"><div class="k">S4 XY+PCA+Const (6×6)</div><div class="v">${s4?fmt(s4.channel_weighted_psnr,3)+' dB':'—'}</div></div>
+    <div class="kpi"><div class="k">Normal Deg (S0 → S4)</div><div class="v">${s0&&s4?fmt(s0.normal_ang_mean_deg,2)+'° → '+fmt(s4.normal_ang_mean_deg,2)+'°':'—'}</div></div>
+    <div class="kpi"><div class="k">S4 Extra Scalar Ops</div><div class="v">${s4?fmt(s4.decoder_extra_scalar_ops,0)+' ops':'—'}</div></div>`;
+  drawBarChart(document.getElementById('dBarCvs'),rows,'variant',[{k:'channel_weighted_psnr',lbl:'PSNR (dB)',col:'#6ea8fe'}]);
+  mkTable(document.getElementById('dAuditTbl'),[
+    {k:'material',label:'Material'},{k:'normal_nz_neg_frac',label:'nz<=0',fmt:v=>fmt(v,5)},
+    {k:'normal_high_slope_frac',label:'nz<0.7',fmt:v=>fmt(v,3)},{k:'albedo_pca2_var_ratio',label:'PCA2 Var',fmt:v=>fmt(v,3)},
+    {k:'near_constant_maps',label:'Const Maps'},
+  ],D.page_d_audit||[]);
+  mkTable(document.getElementById('dTbl'),[
+    {k:'variant',label:'Variant'},{k:'bpp_runtime_fp16',label:'bpp',fmt:v=>fmt(v,3)},{k:'texture_fetches',label:'Fetches'},
+    {k:'channel_weighted_psnr',label:'PSNR',fmt:v=>fmt(v,3)},{k:'normal_ang_mean_deg',label:'Norm°',fmt:v=>fmt(v,2)},
+    {k:'normal_ang_p95_deg',label:'P95°',fmt:v=>fmt(v,2)},{k:'normal_high_slope_deg',label:'Slope°',fmt:v=>fmt(v,2)},
+    {k:'mip1_normal_ang_deg',label:'Mip1°',fmt:v=>fmt(v,2)},{k:'render_mean_psnr',label:'Render',fmt:v=>fmt(v,3)},
+    {k:'decoder_extra_scalar_ops',label:'ExtraOps',fmt:v=>fmt(v,0)},
+  ],rows);
+}
+
+// --- PAGE E ---
+function renderPageE(){
+  const jrows=groupMean(D.page_e_jacobians||[],['variant','track'],['jac_frob_deployed','jac_spec_deployed','amp_ratio_dT_over_dz','taylor_nonlin_ratio','m6_psnr_6x6']);
+  const orows=groupMean(D.page_e_objectives||[],['strategy'],['fp32_psnr','raw_direct_astc_psnr','channel_weighted_psnr','range_util_q99_q01','astc_staleness_rmse','robust_output_drift_rmse']);
+  const jAff=jrows.find(r=>r.variant==='A_affine'), jMlp=jrows.find(r=>r.variant==='B4_mlp_8_16_C');
+  const bestO=orows.slice().sort((a,b)=>b.channel_weighted_psnr-a.channel_weighted_psnr)[0];
+  document.getElementById('eKpis').innerHTML=`
+    <div class="kpi"><div class="k">Affine ||J_D||_F / Amp</div><div class="v">${jAff?fmt(jAff.jac_frob_deployed,3)+' / '+fmt(jAff.amp_ratio_dT_over_dz,3)+'×':'—'}</div></div>
+    <div class="kpi"><div class="k">MLP-C ||J_D||_F / Amp</div><div class="v">${jMlp?fmt(jMlp.jac_frob_deployed,3)+' / '+fmt(jMlp.amp_ratio_dT_over_dz,3)+'×':'—'}</div></div>
+    <div class="kpi"><div class="k">Best Training Objective</div><div class="v">${bestO?bestO.strategy:'—'}</div></div>
+    <div class="kpi"><div class="k">Best Objective Final PSNR</div><div class="v">${bestO?fmt(bestO.channel_weighted_psnr,3)+' dB':'—'}</div></div>`;
+  drawBarChart(document.getElementById('eJacCvs'),jrows,'variant',[
+    {k:'jac_frob_deployed',lbl:'||J_D||_F (Deployed)',col:'#6ea8fe'},
+    {k:'amp_ratio_dT_over_dz',lbl:'Measured ||dT||/||eps||',col:'#f2777a'},
+  ]);
+  drawBarChart(document.getElementById('eObjCvs'),orows,'strategy',[
+    {k:'raw_direct_astc_psnr',lbl:'Raw ASTC (Before M4-D/Alt)',col:'#ffb454'},
+    {k:'channel_weighted_psnr',lbl:'Final ASTC (+M4-D/Alt4)',col:'#4ec9a0'},
+  ]);
+  mkTable(document.getElementById('eObjTbl'),[
+    {k:'strategy',label:'Strategy'},{k:'fp32_psnr',label:'FP32 dB',fmt:v=>fmt(v,3)},
+    {k:'raw_direct_astc_psnr',label:'Raw ASTC dB',fmt:v=>fmt(v,3)},{k:'channel_weighted_psnr',label:'Final ASTC dB',fmt:v=>fmt(v,3)},
+    {k:'range_util_q99_q01',label:'Range Util',fmt:v=>fmt(v,3)},{k:'astc_staleness_rmse',label:'Staleness',fmt:v=>fmt(v,4)},
+    {k:'robust_output_drift_rmse',label:'Output Drift',fmt:v=>fmt(v,4)},
+  ],orows,(r)=>bestO&&r.strategy===bestO.strategy);
+}
+
+// --- PAGE F ---
+function renderPageF(){
+  const mn=document.getElementById('fMat').value, reg=document.getElementById('fRegime').value;
+  let rows=D.page_f_ultralow||[];
+  if(mn!=='__MEAN__') rows=rows.filter(r=>r.material===mn);
+  else rows=groupMean(rows,['tag','method_family','regime','n_tex_fetches','res_pair'],['bpp_runtime','channel_weighted_psnr','render_mean_psnr','normal_ang_mean_deg','bpp_mip_chain']);
+  if(reg!=='__ALL__') rows=rows.filter(r=>r.regime===reg);
+  rows.sort((a,b)=>a.bpp_runtime-b.bpp_runtime);
+  const f1=rows.filter(r=>r.method_family==='FNTC_1Tex_4D_Affine'), f2=rows.filter(r=>r.method_family==='FNTC_2Tex_8D_Affine');
+  document.getElementById('fKpis').innerHTML=`
+    <div class="kpi"><div class="k">2-Tex Points</div><div class="v">${f2.length}</div></div>
+    <div class="kpi"><div class="k">1-Tex Points (1 Fetch)</div><div class="v">${f1.length}</div></div>
+    <div class="kpi"><div class="k">Min Bitrate Tested</div><div class="v">${rows.length?fmt(rows[0].bpp_runtime,3)+' bpp':'—'}</div></div>
+    <div class="kpi"><div class="k">Max PSNR in Filter</div><div class="v">${rows.length?fmt(Math.max(...rows.map(r=>r.channel_weighted_psnr)),2)+' dB':'—'}</div></div>`;
+  drawScatterLines(document.getElementById('fRdCvs'),rows,'bpp_runtime','channel_weighted_psnr','method_family','Runtime bpp','PSNR (dB)');
+  mkTable(document.getElementById('fLatTbl'),[
+    {k:'material',label:'Material'},{k:'latent_eff_rank_z',label:'Latent EffRank',fmt:v=>fmt(v,2)},
+    {k:'output_cov_eff_rank',label:'Out EffRank',fmt:v=>fmt(v,2)},{k:'top4_eig_energy_frac',label:'Top4 Energy',fmt:v=>fmt(v,3)},
+    {k:'drop_if_grid1_zeroed_db',label:'Drop w/o G1 dB',fmt:v=>fmt(v,2)},
+  ],D.page_f_latent_audit||[]);
+  mkTable(document.getElementById('fTbl'),[
+    {k:'tag',label:'Config'},{k:'method_family',label:'Family'},{k:'n_tex_fetches',label:'TMU'},
+    {k:'bpp_runtime',label:'bpp_rt',fmt:v=>fmt(v,3)},{k:'channel_weighted_psnr',label:'PSNR',fmt:v=>fmt(v,3)},
+    {k:'normal_ang_mean_deg',label:'Norm°',fmt:v=>fmt(v,2)},{k:'render_mean_psnr',label:'Render',fmt:v=>fmt(v,3)},
+  ],rows);
+}
+
+// --- PAGE G ---
+function renderPageG(){
+  const mn=document.getElementById('gMat').value, sz=Number(document.getElementById('gSize').value);
+  const frows=(D.page_g_final_val||[]).filter(r=>Number(r.size)===sz);
+  const gm=groupMean(frows,['point_tag','codec_family'],['bpp_runtime','channel_weighted_psnr','normal_ang_mean_deg','render_mean_psnr','bpp_package','bpp_mip_chain']);
+  drawScatterLines(document.getElementById('gRdCvs'),gm,'bpp_runtime','channel_weighted_psnr','codec_family','Runtime bpp','6 Core + 3 Unseen Mean PSNR (dB)');
+  const e0e5=groupMean(D.page_g_e0_e5||[],['method','native_block','semantics','comp_aware_loss'],['channel_weighted_psnr','normal_ang_mean_deg','render_mean_psnr','bpp_runtime','train_seconds']);
+  mkTable(document.getElementById('gE0E5Tbl'),[
+    {k:'method',label:'Method'},{k:'native_block',label:'Native'},{k:'semantics',label:'Sem'},
+    {k:'channel_weighted_psnr',label:'PSNR',fmt:v=>fmt(v,3)},{k:'normal_ang_mean_deg',label:'Norm°',fmt:v=>fmt(v,2)},
+    {k:'render_mean_psnr',label:'Render',fmt:v=>fmt(v,3)},{k:'train_seconds',label:'Train(s)',fmt:v=>fmt(v,1)},
+  ],e0e5);
+  const ms7=groupMean((D.page_g_multiscale||[]).filter(r=>['mip_0','mip_1','mip_2','trilinear_0.5','aniso2x_lod1.0'].includes(r.eval_mode)),['method','res_pair','eval_mode'],['psnr','normal_ang_deg','bpp_mip_chain']);
+  mkTable(document.getElementById('gMultiscaleTbl'),[
+    {k:'method',label:'Task7 Method'},{k:'res_pair',label:'ResPair'},{k:'eval_mode',label:'EvalMode'},
+    {k:'psnr',label:'PSNR',fmt:v=>fmt(v,2)},{k:'normal_ang_deg',label:'Norm°',fmt:v=>fmt(v,2)},{k:'bpp_mip_chain',label:'MipBpp',fmt:v=>fmt(v,2)},
+  ],ms7);
+  const affg=groupMean(D.page_g_affine_6mat||[],['block','stage','variant'],['channel_weighted_psnr','normal_ang_mean_deg','render_mean_psnr','offline_opt_seconds']);
+  mkTable(document.getElementById('gAffTbl'),[
+    {k:'block',label:'Blk'},{k:'stage',label:'Stage'},{k:'variant',label:'Decoder'},
+    {k:'channel_weighted_psnr',label:'PSNR',fmt:v=>fmt(v,3)},{k:'normal_ang_mean_deg',label:'Norm°',fmt:v=>fmt(v,2)},
+    {k:'offline_opt_seconds',label:'Opt(s)',fmt:v=>fmt(v,1)},
+  ],affg);
+  mkTable(document.getElementById('gBudgetTbl'),[
+    {k:'material',label:'Mat'},{k:'budget_tag',label:'Budget'},{k:'feasible',label:'OK'},
+    {k:'budget_verified',label:'StrictPass'},{k:'codec_family',label:'Selected'},
+    {k:'bpp_runtime_fp16',label:'bpp_fp16',fmt:v=>fmt(v,3)},{k:'channel_weighted_psnr',label:'PSNR',fmt:v=>fmt(v,2)},
+  ],D.page_g_strict_budgets||[]);
+  const p6=gm.find(r=>r.point_tag==='EXP007_Balanced_1R_0.5R_6x6'), p1=gm.find(r=>r.point_tag==='EXP007_UltraLow_0.5R_0.25R_6x6');
+  document.getElementById('gKpis').innerHTML=`
+    <div class="kpi"><div class="k">UltraLow 1.15 bpp (6+3 Mean)</div><div class="v">${p1?fmt(p1.channel_weighted_psnr,2)+' dB':'—'}</div></div>
+    <div class="kpi"><div class="k">Balanced 4.52 bpp (6+3 Mean)</div><div class="v">${p6?fmt(p6.channel_weighted_psnr,2)+' dB':'—'}</div></div>
+    <div class="kpi"><div class="k">Strict Budget Feasibility Checks</div><div class="v">${(D.page_g_strict_budgets||[]).filter(r=>r.budget_verified).length}/${(D.page_g_strict_budgets||[]).length} Passed</div></div>`;
+  const vis=(D.page_g_visuals||{})[mn]||{};
+  const gal=document.getElementById('gGallery'); gal.innerHTML='';
+  const cards=[['gt_shaded','GT Shaded'],['gt_normal','GT Normal'],['EXP007_UltraLow_0.5R_0.25R_6x6_shaded','UltraLow 1.15bpp'],['EXP007_Low_1R_0.5R_8x8_shaded','Low 2.51bpp'],['EXP007_Balanced_1R_0.5R_6x6_shaded','Balanced 4.52bpp'],['EXP007_Balanced_1R_0.5R_6x6_err','Error Heatmap']];
+  cards.forEach(([k,lbl])=>{
+    if(vis[k]) gal.innerHTML+=`<div class="img-box"><img src="${vis[k]}" alt="${lbl}"><small>${lbl}</small></div>`;
+  });
+}
+
+// --- CANVAS CHART HELPERS ---
+function drawBarChart(cvs, rows, xKey, series){
+  const ctx=cvs.getContext('2d'); ctx.clearRect(0,0,cvs.width,cvs.height);
+  if(!rows.length){ctx.fillStyle='#8b93a3';ctx.fillText('No data yet',20,30);return;}
+  const padL=44,padR=14,padT=28,padB=86,w=cvs.width-padL-padR,h=cvs.height-padT-padB;
+  const vals=[]; rows.forEach(r=>series.forEach(s=>{const v=Number(r[s.k]);if(!Number.isNaN(v))vals.push(v);}));
+  let vmin=Math.min(...vals), vmax=Math.max(...vals);
+  if(vmin===vmax){vmin-=1;vmax+=1;} const margin=(vmax-vmin)*0.12; vmin=Math.max(0,vmin-margin); vmax+=margin;
+  ctx.strokeStyle='#242a35'; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=padT+h*(1-i/4), v=vmin+(vmax-vmin)*(i/4);
+    ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+w,y);ctx.stroke();
+    ctx.fillStyle='#8b93a3';ctx.font='10px JetBrains Mono';ctx.fillText(v.toFixed(1),4,y+3);
+  }
+  const gw=w/rows.length, bw=Math.max(4,Math.min(26,(gw*0.76)/series.length));
+  rows.forEach((r,i)=>{
+    const cx=padL+(i+0.5)*gw;
+    series.forEach((s,j)=>{
+      const v=Number(r[s.k]); if(Number.isNaN(v))return;
+      const bh=((v-vmin)/(vmax-vmin))*h;
+      ctx.fillStyle=s.colFn?s.colFn(r):s.col;
+      const bx=cx-(series.length*bw)/2+j*bw;
+      ctx.fillRect(bx,padT+h-bh,bw-1,bh);
+    });
+    ctx.save(); ctx.translate(cx,padT+h+8); ctx.rotate(0.45);
+    ctx.fillStyle='#8b93a3'; ctx.font='9.5px JetBrains Mono';
+    ctx.fillText(String(r[xKey]).slice(0,22),0,0); ctx.restore();
+  });
+  let lx=padL;
+  series.forEach(s=>{ctx.fillStyle=s.col||'#4ec9a0';ctx.fillRect(lx,8,10,10);ctx.fillStyle='#dfe3ea';ctx.font='10.5px sans-serif';ctx.fillText(s.lbl,lx+14,17);lx+=ctx.measureText(s.lbl).width+28;});
+}
+function drawScatterLines(cvs, rows, xk, yk, gk, xl, yl){
+  const ctx=cvs.getContext('2d'); ctx.clearRect(0,0,cvs.width,cvs.height);
+  const valid=rows.filter(r=>!Number.isNaN(Number(r[xk]))&&!Number.isNaN(Number(r[yk])));
+  if(!valid.length){ctx.fillStyle='#8b93a3';ctx.fillText('No data yet',20,30);return;}
+  const padL=48,padR=18,padT=28,padB=36,w=cvs.width-padL-padR,h=cvs.height-padT-padB;
+  const xs=valid.map(r=>Number(r[xk])), ys=valid.map(r=>Number(r[yk]));
+  const xmin=0, xmax=Math.max(...xs)*1.05, ymin=Math.min(...ys)-1.2, ymax=Math.max(...ys)+1.2;
+  ctx.strokeStyle='#242a35';
+  for(let i=0;i<=4;i++){
+    const y=padT+h*(1-i/4); ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+w,y);ctx.stroke();
+    ctx.fillStyle='#8b93a3';ctx.font='10px JetBrains Mono';ctx.fillText((ymin+(ymax-ymin)*i/4).toFixed(1),4,y+3);
+    const x=padL+w*(i/4); ctx.fillText((xmin+(xmax-xmin)*i/4).toFixed(2),x-10,padT+h+14);
+  }
+  const palette=['#4ec9a0','#6ea8fe','#ffb454','#f2777a','#c792ea','#89ddff'];
+  const groups=[...new Set(valid.map(r=>r[gk]))];
+  let lx=padL;
+  groups.forEach((g,gi)=>{
+    const col=palette[gi%palette.length];
+    const pts=valid.filter(r=>r[gk]===g).sort((a,b)=>a[xk]-b[xk]);
+    ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath();
+    pts.forEach((p,pi)=>{
+      const px=padL+((p[xk]-xmin)/(xmax-xmin))*w, py=padT+h-((p[yk]-ymin)/(ymax-ymin))*h;
+      if(pi===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    });
+    ctx.stroke();
+    pts.forEach(p=>{
+      const px=padL+((p[xk]-xmin)/(xmax-xmin))*w, py=padT+h-((p[yk]-ymin)/(ymax-ymin))*h;
+      ctx.fillStyle=col; ctx.beginPath(); ctx.arc(px,py,4,0,6.283); ctx.fill();
+    });
+    ctx.fillStyle=col; ctx.fillRect(lx,8,9,9); ctx.fillStyle='#dfe3ea'; ctx.font='10px sans-serif'; ctx.fillText(g,lx+13,16); lx+=ctx.measureText(g).width+24;
+  });
+}
+
+(function init(){
+  const mats=(D.meta&&D.meta.phase1_materials)||['stone_paving070','composite_rusty_metal','ground_068'];
+  fillSel(document.getElementById('aMat'),mats);
+  mats.forEach(m=>{
+    ['cMat','dMat','fMat'].forEach(id=>{const o=document.createElement('option');o.value=m;o.textContent=m;document.getElementById(id).appendChild(o);});
+  });
+  if((D.page_d_semantics||[]).some(r=>r.material==='metal_plates013')){
+    const o=document.createElement('option');o.value='metal_plates013';o.textContent='metal_plates013';
+    document.getElementById('dMat').appendChild(o);
+  }
+  fillSel(document.getElementById('gMat'),mats);
+  populateABlocks();
+})();
+</script>
+</body>
+</html>

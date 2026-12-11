@@ -134,6 +134,15 @@ class MaterialSet:
                 return self.tensor[..., m.start_ch : m.end_ch]
         return None
 
+    def has_map(self, name: str) -> bool:
+        return any(m.name == name for m in self.maps)
+
+    def map_by_name(self, name: str) -> MapSpec:
+        for m in self.maps:
+            if m.name == name:
+                return m
+        raise KeyError(f"MaterialSet {self.name!r} has no map named {name!r}")
+
     def map_slices(self) -> List[Tuple[str, int, int]]:
         return [(m.name, m.start_ch, m.end_ch) for m in self.maps]
 
