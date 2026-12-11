@@ -1,6 +1,6 @@
 # EXP-005 Task 3：Decoder Jacobian 数学推导与真实 ASTC 误差传播分析
 
-> 代码实现与逐项数值核验：`ntc_lab/src/ntc_lab/fntc_jacobian.py` & `ntc_lab/tests/test_exp005.py`  
+> 代码实现与逐项数值核验：[`ntc_lab/src/ntc_lab/fntc_jacobian.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/fntc_jacobian.py) & [`ntc_lab/tests/test_exp005.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/tests/test_exp005.py)  
 > 所有解析 Jacobian 公式均已对 `torch` 自动微分 / 中心有限差分验证通过（最大误差 $< 2 \times 10^{-3}$，避开分段激活折点）。
 
 ---

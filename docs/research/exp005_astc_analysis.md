@@ -1,6 +1,6 @@
 # EXP-005 Task 2：ASTC 格式机制与神经潜在特征可压缩性数学诊断
 
-> 源码核验基准：`ARM astc-encoder v5.3.0` (`Source/*.cpp`) + `ntc_lab/codecs/astc_inspector.py`（已与 `astcenc-avx2.exe -dl` 在 4×4 / 6×6 / 8×8 上逐像素验证对齐）  
+> 源码核验基准：`ARM astc-encoder v5.3.0` (`Source/*.cpp`) + [`ntc_lab/src/ntc_lab/codecs/astc_inspector.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/codecs/astc_inspector.py)（已与 `astcenc-avx2.exe -dl` 在 4×4 / 6×6 / 8×8 上逐像素验证对齐）  
 > 实测样本：EXP-004 真实训练模型（512²，`stone_paving070`、`composite_rusty_metal`、`ground_068`）与对应原始 PBR 贴图。
 
 ---
@@ -50,7 +50,7 @@
 
 ## 2. 真实潜特征块与原始 PBR 贴图块的实测诊断
 
-利用 `ntc_lab/codecs/astc_inspector.py` 对 EXP-004 导出的真实 512² 特征纹理与原始 PBR 贴图在 ASTC $6\times 6$ 与 $8\times 8$ 下进行逐块解剖（每组跨 3 种代表性材质 `stone_paving070`、`composite_rusty_metal`、`ground_068` 取均值）。
+利用 [`ntc_lab/src/ntc_lab/codecs/astc_inspector.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/codecs/astc_inspector.py) 对 EXP-004 导出的真实 512² 特征纹理与原始 PBR 贴图在 ASTC $6\times 6$ 与 $8\times 8$ 下进行逐块解剖（每组跨 3 种代表性材质 `stone_paving070`、`composite_rusty_metal`、`ground_068` 取均值）。
 
 ### 2.1 结构指标与 ASTC 重建对比（ASTC 6×6，均值 across 3 材质）
 

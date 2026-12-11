@@ -2,15 +2,15 @@
 
 **Decoder-Aware ASTC Compression for Lightweight Neural Textures**
 
-- **实验配置**：[`ntc_lab/configs/exp005_decoder_aware_astc.yaml`](../../configs/exp005_decoder_aware_astc.yaml)（归档副本 [`config.yaml`](config.yaml)）
-- **汇总表与环境归档**：[`ntc_lab/reports/exp005/`](./)（含全部 Phase 1–3 汇总 `.csv` / `.json` 与 [`env.json`](env.json)；原始单次运行权重与 `.astc` 临时文件归档于 `runs/exp005_decoder_aware_astc/`）
+- **实验配置**：[`ntc_lab/configs/exp005_decoder_aware_astc.yaml`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/configs/exp005_decoder_aware_astc.yaml)（归档副本 [`config.yaml`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/reports/exp005/config.yaml)）
+- **汇总表与环境归档**：[`ntc_lab/reports/exp005/`](https://github.com/L1nkkkk/ntc_learning/tree/main/ntc_lab/reports/exp005)（含全部 Phase 1–3 汇总 `.csv` / `.json` 与 [`env.json`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/reports/exp005/env.json)；原始单次运行权重与 `.astc` 临时文件归档于本地未入库的 `runs/exp005_decoder_aware_astc/`）
 - **前期研究档案**：EXP-001 ~ EXP-004 源码、配置、模型与报告均保持完整未改
 - **关联专题文档**：
-  - [相关工作核查报告 (`exp005_related_work.md`)](../../../docs/research/exp005_related_work.md)
-  - [已有研究对照与创新性矩阵 (`exp005_novelty_matrix.md`)](../../../docs/research/exp005_novelty_matrix.md)
-  - [ASTC 物理格式与可压缩性诊断 (`exp005_astc_analysis.md`)](../../../docs/research/exp005_astc_analysis.md)
-  - [Decoder Jacobian 数学推导与误差传播 (`exp005_jacobian_math.md`)](../../../docs/research/exp005_jacobian_math.md)
-  - [交互式研究实验室 (`docs/explainer/exp005_lab.html`)](../../../docs/explainer/exp005_lab.html)
+  - [相关工作核查报告 (`exp005_related_work.md`)](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/research/exp005_related_work.md)
+  - [已有研究对照与创新性矩阵 (`exp005_novelty_matrix.md`)](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/research/exp005_novelty_matrix.md)
+  - [ASTC 物理格式与可压缩性诊断 (`exp005_astc_analysis.md`)](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/research/exp005_astc_analysis.md)
+  - [Decoder Jacobian 数学推导与误差传播 (`exp005_jacobian_math.md`)](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/research/exp005_jacobian_math.md)
+  - [交互式研究实验室 (`docs/explainer/exp005_lab.html`)](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/explainer/exp005_lab.html)
 
 ---
 
@@ -45,7 +45,7 @@
 
 ## 1. 相关工作边界与技术定性（Task 0）
 
-在正式实验前，已对 NTC/RTXNTC (SIGGRAPH 2023)、FNTC (`4dda4c2`, 2025)、BCf (EG 2024)、NTBC (2024)、DBC (EGSR 2025)、BCF1 (HPG 2025)、`arXiv:2612.12666` (2026-12)、NVIDIA 专利 `US20260065056A1` (2026-03)、NNTC (`v1.3.4`, 2026-09)、ARM `astc-encoder v5.3.0` 与衍生项目 (`XUASTC`, `astcenc_slang`, `anbc`) 进行了论文原文与代码级核验（详见 [相关工作核查报告](../../../docs/research/exp005_related_work.md) 与 [创新性矩阵](../../../docs/research/exp005_novelty_matrix.md)）。
+在正式实验前，已对 NTC/RTXNTC (SIGGRAPH 2023)、FNTC (`4dda4c2`, 2025)、BCf (EG 2024)、NTBC (2024)、DBC (EGSR 2025)、BCF1 (HPG 2025)、`arXiv:2612.12666` (2026-12)、NVIDIA 专利 `US20260065056A1` (2026-03)、NNTC (`v1.3.4`, 2026-09)、ARM `astc-encoder v5.3.0` 与衍生项目 (`XUASTC`, `astcenc_slang`, `anbc`) 进行了论文原文与代码级核验（详见 [相关工作核查报告](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/research/exp005_related_work.md) 与 [创新性矩阵](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/research/exp005_novelty_matrix.md)）。
 
 按照 Task 12 要求，首先明确全项目所有技术组件的学术定位切分：
 
@@ -73,7 +73,7 @@
 
 ![ASTC 可压缩性数学诊断](figures/fig01_astc_compressibility.png)
 
-基于自研并经 `astcenc -dl` 逐像素校验一致的 128-bit ASTC 物理块解析器（`codecs/astc_inspector.py`）统计（详细数据表见 [`exp005_astc_analysis.md`](../../../docs/research/exp005_astc_analysis.md)）：
+基于自研并经 `astcenc -dl` 逐像素校验一致的 128-bit ASTC 物理块解析器（[`codecs/astc_inspector.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/codecs/astc_inspector.py)）统计（详细数据表见 [`exp005_astc_analysis.md`](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/research/exp005_astc_analysis.md)）：
 
 1. **为什么不能将 ASTC 简化为 PCA 或 TV**：ASTC 128-bit 块由 `Block Mode`、1..4 个哈希程序分区（`hash52`）、受 BISE 整数范围限制的有限彩色端点线段、`Dual-Plane`（严格轴对齐单通道独立插值）以及经 4-bit 定点双线性插值降采样的 `Weight Grid` 组成。
 2. **神经潜网格的结构性失配（ASTC 6×6，3 材质均值）**：
@@ -92,7 +92,7 @@
 
 全部解析公式（含 `Affine`、`LeakyReLU`、`Hard-GELU`、`Hard-Swish`、`EXP-003 MLP` 及 `[0,1]` 截断、NormalGL 切面投影 Jacobian $J_{\text{norm}} = \|n\|_2^{-1}(I_3 - \hat n \hat n^\top)$）已与中心有限差分比对通过（最大误差 $< 2 \times 10^{-3}$，26/26 单测通过）。
 
-实测 3 材质 512² 真实 ASTC 6×6 误差传播表明（详细汇总见 [`exp005_jacobian_math.md`](../../../docs/research/exp005_jacobian_math.md)）：
+实测 3 材质 512² 真实 ASTC 6×6 误差传播表明（详细汇总见 [`exp005_jacobian_math.md`](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/research/exp005_jacobian_math.md)）：
 - 一阶近似预测 $J_D(z)\varepsilon$ 与真实非线性差 $\Delta T = D_\theta(z+\varepsilon)-D_\theta(z)$ 的余弦相似度高达 **`0.974–0.991`**，高阶非线性残差仅 **`1.6%–6.2%`**。
 - 逐像素空间误差相关性从潜在 MSE `||ε||²` 的 `0.758–0.875` 跃升至一阶二次型 `||J_D ε||²` 的 **`0.974–0.996`**。
 
@@ -106,7 +106,7 @@
 | 同总能量 + 各向同性独立高斯噪声 | 0.00101 | **30.18 (-1.63)** | — |
 | **同总能量 + 通道随机置换的真实 ASTC 误差** | 0.00101 | **29.89 (-1.92)** | 相同潜在 MSE 落入不同特征方向导致近 2 dB 差距 |
 
-跨架构隔离实验（Phase 2 `phase2_controlled_arch.csv`）：
+跨架构隔离实验（Phase 2 [`phase2_controlled_arch.csv`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/reports/exp005/phase2_controlled_arch.csv)）：
 - `EXP-003 MLP` 拥有更小的 Jacobian 敏感度（Perf/Qual `||J||_F = 2.24 / 2.15` vs Hard-Swish `3.43 / 3.63`；固定等强度 $\sigma=0.025$ 注入时抗扰动强 **+4.3 dB**），但其潜特征经真实 ASTC 6×6 压缩时产生了高达 **1.70×（最高 4.71×）** 的潜在误差（`0.00195` vs `0.00140` on `stone_paving070`；`0.000707` vs `0.000150` on `composite_rusty_metal`）。
 - **噪声场互换因果证明（Quality 6×6）**：当把 `MLP` 的真实 ASTC 误差注入 `Hard-Swish` 网格/解码器时，PSNR 在三材质全线雪崩（`stone_paving070`: `27.79 → 25.90 dB`，`composite_rusty_metal`: `39.85 → 30.47 dB` 骤降 **9.38 dB**，`ground_068`: `27.84 → 24.37 dB`）；反之把 `Hard-Swish` 的 ASTC 误差注入 `MLP` 时全线大涨（`28.36 → 29.85`、`37.91 → 43.41`、`28.74 → 30.38 dB`）。**结论：复杂 MLP 压缩后退化主要源于特征网格不可压缩性急剧恶化，而非解码器敏感度放大。**
 
@@ -241,7 +241,7 @@
 1. **回归检查结论（无 Mip/亚像素劣化）**：跨越 `texel_center_mip0`、亚像素双线性（`+0.5/+0.5`、`+0.25/+0.33`）、三线性（`LOD 0.5/1.5/2.5`）及真实多级 ASTC `Mip 1..4`（3 代表材质均值）：
    - **Performance 6×6**：`M6` 在全部 Mip 级与采样模式下全面胜过 `M0`（Mip 0: `33.15 vs 31.79`; Mip 1: `33.16 vs 31.64`; Mip 2: `31.94 vs 30.80`; Mip 3: `30.06 vs 29.19`; Mip 4: `28.03 vs 27.57 dB`；亚像素 `+0.5/+0.5`: `36.70 vs 34.45 dB`; 三线性 `LOD 0.5`: `37.25 vs 35.58 dB`），法线均角误差同步改善。
    - **Quality 6×6**：`M6` 在 Mip 0～4 全面领先 `M0` **`+1.56 ～ +2.38 dB`**（Mip 4 `33.81 vs 31.63 dB`）。
-2. **EXP-004 Mip 严重退化的五级受控根因拆解（`phase3_filtering_factors.csv`）**：
+2. **EXP-004 Mip 严重退化的五级受控根因拆解（[`phase3_filtering_factors.csv`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/reports/exp005/phase3_filtering_factors.csv)）**：
    - **因子 1（Quality + Affine + 无截断）**：`commutativity_ab_mse < 10^{-15}`，`Method B - Method A = 0.000 dB`——线性采样与线性解码严格交换。
    - **因子 2（+ 物理 GT sRGB/Normal 归一化与输出 `[0,1]` 截断）**：差值仅 `+0.06 ～ +0.35 dB`（`psnr_b = 43.3–44.3 dB`）。
    - **因子 3（+ Hard-Swish 非线性，Quality 预设）**：引入仅 `-0.20 dB (Mip 1)` 至 `-1.40 dB (Mip 4)` 的轻微交换误差，物理重建仍达 **`42.17–45.54 dB`**。
@@ -252,7 +252,7 @@
 
 ## 9. 交互式研究可视化系统（Task 9）
 
-已扩展生成纯真实实验数据驱动的交互式研究实验室 [`docs/explainer/exp005_lab.html`](../../../docs/explainer/exp005_lab.html)（由 [`exp005_data.json`](../../../docs/explainer/exp005_data.json) 与 84 张真实导出的 PNG/PBR 渲染/误差热力图支撑，已在本地 HTTP + Headless Edge 下逐页验证 Page A–E 零报错渲染），并从 [`docs/explainer/fntc.html`](../../../docs/explainer/fntc.html) 顶部导航直接链接：
+已扩展生成纯真实实验数据驱动的交互式研究实验室 [`docs/explainer/exp005_lab.html`](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/explainer/exp005_lab.html)（由 [`exp005_data.json`](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/explainer/exp005_data.json) 与 84 张真实导出的 PNG/PBR 渲染/误差热力图支撑，已在本地 HTTP + Headless Edge 下逐页验证 Page A–E 零报错渲染），并从 [`docs/explainer/fntc.html`](https://github.com/L1nkkkk/ntc_learning/blob/main/docs/explainer/fntc.html) 顶部导航直接链接：
 
 - **Page A (ASTC Block Inspector)**：真实 `.astc` 字节流解析 128-bit Hex、Block Mode、CEM、Partition、Weight Grid、RGBA8 编码前后对比及块级 $4\times 4$ `M_block` 矩阵。
 - **Page B (Decoder Jacobian Inspector)**：点击纹理任意 UV 探针查看 8D 潜特征、9×8 Jacobian 热力图、奇异值谱，并拖动 $\delta z_0..\delta z_7$ 滑块实时对比一阶 Taylor 预测与非线性 Hard-Swish 真实误差。
@@ -287,10 +287,10 @@
 
 | 模块 / 文件 | 职责与核心内容 |
 |---|---|
-| [`ntc_lab/src/ntc_lab/codecs/astc_inspector.py`](../../src/ntc_lab/codecs/astc_inspector.py) | 128-bit ASTC 物理块全解析器、重打包器、Task 2 可压缩性统计（Bit-exact 验证） |
-| [`ntc_lab/src/ntc_lab/fntc_jacobian.py`](../../src/ntc_lab/fntc_jacobian.py) | 各激活与部署后处理精确 Jacobian、一阶 Taylor 验证、跨架构与受控噪声互换实验 |
-| [`ntc_lab/src/ntc_lab/codecs/astc_aware.py`](../../src/ntc_lab/codecs/astc_aware.py) | M1 (`fine_tune`/`lstsq`), M2 (`endpoint_fit`等), M3 (`ASTC-in-loop`), M4-A (`-cw`), M4-B (`M_block`), M4-C (11候选 Checkerboard), M4-D (`4×4` 可逆基变换) |
-| [`ntc_lab/src/ntc_lab/exp005_rd_filtering.py`](../../src/ntc_lab/exp005_rd_filtering.py) | Direct ASTC Pareto (4×4..12×12+矩形+混合+Thorough)、Mip/Zlib 字节核算、Cook-Torrance 渲染器、Task 8 过滤与 5 级根因拆解 |
-| [`ntc_lab/src/ntc_lab/exp005.py`](../../src/ntc_lab/exp005.py) & [`exp005_phases.py`](../../src/ntc_lab/exp005_phases.py) | Phase 1–3 全管线自动化实验调度与增量归档 |
-| [`ntc_lab/src/ntc_lab/exp005_plots.py`](../../src/ntc_lab/exp005_plots.py) & [`exp005_explainer.py`](../../src/ntc_lab/exp005_explainer.py) | 7 组出版级分析图 (`reports/exp005/figures/`) 与交互式可视化数据集导出 |
-| [`ntc_lab/tests/test_exp005.py`](../../tests/test_exp005.py) | 26 项自动单元测试（128-bit 解码对齐、Jacobian 有限差分、M4-D 等价性、PBR 渲染与字节核算） |
+| [`ntc_lab/src/ntc_lab/codecs/astc_inspector.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/codecs/astc_inspector.py) | 128-bit ASTC 物理块全解析器、重打包器、Task 2 可压缩性统计（Bit-exact 验证） |
+| [`ntc_lab/src/ntc_lab/fntc_jacobian.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/fntc_jacobian.py) | 各激活与部署后处理精确 Jacobian、一阶 Taylor 验证、跨架构与受控噪声互换实验 |
+| [`ntc_lab/src/ntc_lab/codecs/astc_aware.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/codecs/astc_aware.py) | M1 (`fine_tune`/`lstsq`), M2 (`endpoint_fit`等), M3 (`ASTC-in-loop`), M4-A (`-cw`), M4-B (`M_block`), M4-C (11候选 Checkerboard), M4-D (`4×4` 可逆基变换) |
+| [`ntc_lab/src/ntc_lab/exp005_rd_filtering.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/exp005_rd_filtering.py) | Direct ASTC Pareto (4×4..12×12+矩形+混合+Thorough)、Mip/Zlib 字节核算、Cook-Torrance 渲染器、Task 8 过滤与 5 级根因拆解 |
+| [`ntc_lab/src/ntc_lab/exp005.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/exp005.py) & [`exp005_phases.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/exp005_phases.py) | Phase 1–3 全管线自动化实验调度与增量归档 |
+| [`ntc_lab/src/ntc_lab/exp005_plots.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/exp005_plots.py) & [`exp005_explainer.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/src/ntc_lab/exp005_explainer.py) | 7 组出版级分析图 ([`reports/exp005/figures/`](https://github.com/L1nkkkk/ntc_learning/tree/main/ntc_lab/reports/exp005/figures)) 与交互式可视化数据集导出 |
+| [`ntc_lab/tests/test_exp005.py`](https://github.com/L1nkkkk/ntc_learning/blob/main/ntc_lab/tests/test_exp005.py) | 26 项自动单元测试（128-bit 解码对齐、Jacobian 有限差分、M4-D 等价性、PBR 渲染与字节核算） |
