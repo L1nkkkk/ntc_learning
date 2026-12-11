@@ -1,0 +1,28 @@
+material,category,role_in_exp004,size,channels,maps,raw_asset,source,license
+wood_098,wood,excluded_incomplete_8ch,256,8,"albedo,normal,roughness,height",Wood098,ambientCG,CC0 1.0 Public Domain
+wood_098,wood,excluded_incomplete_8ch,512,8,"albedo,normal,roughness,height",Wood098,ambientCG,CC0 1.0 Public Domain
+wood_098,wood,excluded_incomplete_8ch,1024,8,"albedo,normal,roughness,height",Wood098,ambientCG,CC0 1.0 Public Domain
+stone_paving070,stone,primary_9ch,256,9,"albedo,normal,roughness,ao,height",PavingStones070,ambientCG (via RTXNTC assets),CC0 1.0 Public Domain
+stone_paving070,stone,primary_9ch,512,9,"albedo,normal,roughness,ao,height",PavingStones070,ambientCG (via RTXNTC assets),CC0 1.0 Public Domain
+stone_paving070,stone,primary_9ch,1024,9,"albedo,normal,roughness,ao,height",PavingStones070,ambientCG (via RTXNTC assets),CC0 1.0 Public Domain
+brick_092,brick,primary_9ch,256,9,"albedo,normal,roughness,ao,height",Bricks092,ambientCG,CC0 1.0 Public Domain
+brick_092,brick,primary_9ch,512,9,"albedo,normal,roughness,ao,height",Bricks092,ambientCG,CC0 1.0 Public Domain
+brick_092,brick,primary_9ch,1024,9,"albedo,normal,roughness,ao,height",Bricks092,ambientCG,CC0 1.0 Public Domain
+metal_plates013,metal,native_10ch_metal,256,10,"albedo,normal,roughness,metalness,ao,height",MetalPlates013,ambientCG (via RTXNTC assets),CC0 1.0 Public Domain
+metal_plates013,metal,native_10ch_metal,512,10,"albedo,normal,roughness,metalness,ao,height",MetalPlates013,ambientCG (via RTXNTC assets),CC0 1.0 Public Domain
+metal_plates013,metal,native_10ch_metal,1024,10,"albedo,normal,roughness,metalness,ao,height",MetalPlates013,ambientCG (via RTXNTC assets),CC0 1.0 Public Domain
+fabric_084,fabric,primary_9ch,256,9,"albedo,normal,roughness,ao,height",Fabric084,ambientCG,CC0 1.0 Public Domain
+fabric_084,fabric,primary_9ch,512,9,"albedo,normal,roughness,ao,height",Fabric084,ambientCG,CC0 1.0 Public Domain
+fabric_084,fabric,primary_9ch,1024,9,"albedo,normal,roughness,ao,height",Fabric084,ambientCG,CC0 1.0 Public Domain
+leather_037,leather,excluded_incomplete_8ch,256,8,"albedo,normal,roughness,height",Leather037,ambientCG,CC0 1.0 Public Domain
+leather_037,leather,excluded_incomplete_8ch,512,8,"albedo,normal,roughness,height",Leather037,ambientCG,CC0 1.0 Public Domain
+leather_037,leather,excluded_incomplete_8ch,1024,8,"albedo,normal,roughness,height",Leather037,ambientCG,CC0 1.0 Public Domain
+ground_068,ground,primary_9ch,256,9,"albedo,normal,roughness,ao,height",Ground068,ambientCG (via FNTC assets),CC0 1.0 Public Domain
+ground_068,ground,primary_9ch,512,9,"albedo,normal,roughness,ao,height",Ground068,ambientCG (via FNTC assets),CC0 1.0 Public Domain
+ground_068,ground,primary_9ch,1024,9,"albedo,normal,roughness,ao,height",Ground068,ambientCG (via FNTC assets),CC0 1.0 Public Domain
+composite_rusty_metal,composite,primary_9ch,256,9,"albedo,normal,roughness,ao,height",rusty_painted_metal,Poly Haven,CC0 1.0 Public Domain
+composite_rusty_metal,composite,primary_9ch,512,9,"albedo,normal,roughness,ao,height",rusty_painted_metal,Poly Haven,CC0 1.0 Public Domain
+composite_rusty_metal,composite,primary_9ch,1024,9,"albedo,normal,roughness,ao,height",rusty_painted_metal,Poly Haven,CC0 1.0 Public Domain
+composite_planks037a,composite,excluded_incomplete_8ch,256,10,"albedo,normal,roughness,metalness,ao,height",Planks037A,ambientCG,CC0 1.0 Public Domain
+composite_planks037a,composite,excluded_incomplete_8ch,512,10,"albedo,normal,roughness,metalness,ao,height",Planks037A,ambientCG,CC0 1.0 Public Domain
+composite_planks037a,composite,excluded_incomplete_8ch,1024,10,"albedo,normal,roughness,metalness,ao,height",Planks037A,ambientCG,CC0 1.0 Public Domain

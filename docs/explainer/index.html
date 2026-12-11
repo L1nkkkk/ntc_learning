@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP-003 交互式 NTC 教学实验室 · ntc_learning</title>
+<style>
+:root{
+  --bg:#0b0d11; --panel:#12151b; --panel2:#171b22; --line:#242a35;
+  --text:#dfe3ea; --dim:#8b93a3; --acc:#6ea8fe; --warn:#ffb454; --ok:#4ec9a0; --neg:#f2777a;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;font-size:14.5px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+code,.mono{font-family:var(--mono)}
+code{font-size:.86em;background:#1c212b;padding:1px 5px;border-radius:4px;color:#c9d6e8}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+.dim{color:var(--dim)} .ok-txt{color:var(--ok)}
+.pos{color:var(--ok)} .neg{color:var(--neg)}
+
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(11,13,17,.9);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:14px}
+nav .brand{font-weight:700;letter-spacing:.02em;white-space:nowrap}
+nav .brand span{color:var(--acc)}
+nav .links{display:flex;gap:14px;font-size:13px}
+nav .links a{color:var(--dim)} nav .links a:hover{color:var(--text)}
+
+header{padding:34px 0 24px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--acc);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(24px,3.2vw,34px);margin:8px 0 10px;line-height:1.25}
+.lede{color:var(--dim);max-width:85ch;margin:0;font-size:14.5px}
+
+.lab-shell{padding:22px 0 60px;display:flex;flex-direction:column;gap:18px}
+.lab-toolbar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tb-group{display:flex;flex-direction:column;gap:5px}
+.tb-group label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:600}
+.tb-group select{background:#0e1116;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+
+.strip{display:flex;gap:6px;flex-wrap:wrap}
+.strip.compact .chip{padding:4px 10px;font-size:12px}
+.chip{background:#0e1116;border:1px solid var(--line);color:var(--dim);border-radius:18px;padding:5px 12px;font-size:12.5px;cursor:pointer;transition:.15s}
+.chip:hover{color:var(--text);border-color:#3a4354}
+.chip.on{background:#132033;border-color:#2b4a72;color:#a8c9f5}
+
+.pipe-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pipe-hint{font-size:12px;color:var(--dim);margin-bottom:10px}
+.pipe-nodes{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:6px}
+.pipe-arr{color:#465268;font-size:15px;flex:0 0 auto}
+.pipe-node{flex:0 0 auto;background:#0e1116;border:1px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--text);cursor:pointer;text-align:left;transition:.15s}
+.pipe-node:hover{border-color:#3c4f6b}
+.pipe-node.on{background:#112036;border-color:var(--acc)}
+.pn-top{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.pn-s{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#1e2d44;color:var(--acc);font-family:var(--mono);font-size:10.5px}
+.pn-sub{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:2px}
+
+.theory-drawer{margin-top:12px;background:#0e1218;border-left:3px solid var(--acc);border-radius:0 9px 9px 0;padding:12px 14px}
+.td-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.td-eq{background:#161d28;padding:3px 9px;border-radius:6px;color:#a8c9f5;font-size:12.5px}
+.td-body{font-size:13px;color:#c7cfdd;display:flex;flex-direction:column;gap:4px}
+
+.lab-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.lp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.badge{font-family:var(--mono);font-size:11px;background:#132033;color:var(--acc);border:1px solid #2b4a72;border-radius:12px;padding:1px 8px;margin-right:6px}
+
+.lab-split2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:960px){.lab-split2{grid-template-columns:1fr}}
+
+.maps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.map-row-card{background:#0e1116;border:1px solid var(--line);border-radius:9px;padding:10px}
+.mr-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12.5px;margin-bottom:7px}
+.mr-strips{display:flex;gap:6px;overflow-x:auto}
+.mr-cell{display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 0 auto}
+.mr-cell canvas{border-radius:6px;border:1px solid #272d38;cursor:crosshair;display:block}
+.mr-lbl{font-size:10.5px;color:var(--dim);font-family:var(--mono)}
+
+.grid-vis-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-around}
+.gv-box{text-align:center}
+.gv-box canvas{border:1px solid var(--line);border-radius:8px;background:#090b0f}
+.gv-cap{font-size:11px;color:var(--dim);margin-top:4px}
+
+.wbar-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wb{background:#0e1116;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:11.5px}
+.wb>span:first-child{color:var(--dim);font-family:var(--mono)}
+.wbar{height:6px;background:#1b2029;border-radius:4px;overflow:hidden;margin:4px 0}
+.wbar i{display:block;height:100%;background:linear-gradient(90deg,#3d86e0,#6ea8fe)}
+
+.vrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.vchip{font-family:var(--mono);font-size:11px;padding:1px 5px;border-radius:4px;background:#151a23;border:1px solid #252d3a}
+.vchip.pos{color:#78d9b8;border-color:#23463a}
+.vchip.neg{color:#f5989b;border-color:#4b272c}
+.vchip.dim{color:var(--dim)}
+
+.mlp-step{background:#0e1116;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:7px}
+.mlp-step.relu{padding:4px 10px;background:#10161e;border-style:dashed}
+.ms-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;margin-bottom:4px}
+
+.compact-table{width:100%;border-collapse:collapse;font-size:12px}
+.compact-table th,.compact-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
+.compact-table th:first-child,.compact-table td:first-child{text-align:left}
+.compact-table th{color:var(--dim);font-size:11px}
+
+.bp-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.bp-lbl{min-width:125px;font-size:11.5px;color:#c7cfdd}
+
+.trace-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.trace-cols{grid-template-columns:1fr}}
+.tc-card{background:#0e1116;border:1px solid var(--line);border-radius:8px;padding:10px}
+.tc-ttl{font-size:12.5px;font-weight:600;margin-bottom:7px;color:#a8c9f5}
+.tc-row{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:3px 0;border-bottom:1px solid #1b2029}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">NTC-Lab <span>·</span> 交互式神经纹理压缩教材 (EXP-003)</div>
+  <div class="links">
+    <a href="fntc.html" style="color:#4ec9a0">EXP-004 FNTC 全链路交互实验室 ↗</a>
+    <a href="../../ntc_explainer.html">返回主讲解页 (FNTC / Sponza)</a>
+    <a href="../../knowledge/README.md">知识图谱</a>
+    <a href="../ntc_reference.md">NTC 原论文与 SDK 对照</a>
+  </div>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="eyebrow">Interactive Graphics Textbook · Real PyTorch Parameters</div>
+  <h1>多通道 PBR 材质联合神经表达：端到端数据流交互图解</h1>
+  <p class="lede">
+    本页面所有像素取值、Feature Grid 数值、双线性插值权重、Latent Vector、MLP 逐层激活与反向梯度均在浏览器中直接由
+    <b>EXP-003 真实训练导出的 Checkpoint 权重（Model D 联合表达 vs Model A 独立表达，8.0 bpp fp32）</b>实时计算，无静态示意图或模拟数字。
+  </p>
+</div></header>
+
+<main class="wrap">
+  <div id="exp003LabRoot"></div>
+</main>
+
+<!-- Real exported materials & summary (generated by exp003 --phases exp003c) -->
+<script src="exp003_data/summary.js"></script>
+<script src="exp003_data/mat_stone_paving070.js"></script>
+<script src="exp003_data/mat_wood_098.js"></script>
+<script src="exp003_data/mat_composite_planks037a.js"></script>
+<script src="exp003_data/mat_metal_plates013.js"></script>
+<script src="exp003_lab.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    window.mountExp003Lab(document.getElementById("exp003LabRoot"), {
+      dataPrefix: "exp003_data/"
+    });
+  });
+</script>
+</body>
+</html>

@@ -73,9 +73,12 @@ def test_budget_is_respected_and_used(name, budget):
     n = count_storage_scalars(model)
     assert n <= budget, f"{name}@{budget}: {n} scalars exceed the budget"
     # The solver cannot always hit the budget exactly (width granularity is coarse
-    # for the 64-input first layer of the Fourier model at small budgets); the exact
-    # deviation is reported per trial in the storage table.
-    assert n >= 0.90 * budget, f"{name}@{budget}: only {n} scalars used (waste too large)"
+    # for the 64-input first layer of the Fourier model at small budgets, and a
+    # linear decoder has no free width at all); the exact deviation is reported
+    # per trial in the storage table.
+    assert n >= 0.90 * budget or cfg.get("head_width") == 0, (
+        f"{name}@{budget}: only {n} scalars used (waste too large)"
+    )
     out = model(torch.zeros(7, 2))
     assert out.shape == (7, 1)
 
@@ -168,13 +171,18 @@ def test_roundtrip_reproduces_reconstruction(tmp_path):
     from ntc_lab.storage import payload_arrays, verify_roundtrip
     from ntc_lab.train import seed_everything
 
+    # Evaluate the reference output on the *same* device that verify_roundtrip uses:
+    # CPU and CUDA float32 differ by ~1e-6 on oscillatory models (Fourier features),
+    # which is arithmetic, not a payload error.
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     field = load_field("smooth_lowfreq", 64, 64)
     coords = field.coords()
     for name in MODEL_REGISTRY.keys():
         seed_everything(0)
         model, cfg = build_model(name, {}, budget=1024)
+        model = model.to(device)
         with torch.no_grad():
-            out = model(coords).clamp(0.0, 1.0)
+            out = model(coords.to(device)).clamp(0.0, 1.0).cpu()
         path = tmp_path / f"{name}.npz"
         np.savez(path, **payload_arrays(model))
         assert verify_roundtrip(name, cfg, path, coords, out) < 1e-6

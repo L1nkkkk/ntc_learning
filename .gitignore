@@ -1,5 +1,9 @@
 # Generated outputs
 results/
+runs/
+
+# Browser / test caches
+.playwright-cli/
 
 # Builds / external checkouts
 build/
@@ -10,8 +14,9 @@ third_party/*/build/
 # Local toolchains (e.g. extracted CUDA Toolkit)
 build_deps/
 
-# astcenc C++ sources auto-downloaded by Core/ASTC_Aware/build.py
+# astcenc C++ sources & archives
 tools/astc_encoder_source/
+tools/astcenc/*.zip
 
 # Large texture datasets: sync via cloud drive instead
 datasets/

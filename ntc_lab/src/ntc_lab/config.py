@@ -59,6 +59,29 @@ class ExperimentConfig:
     # supplementary sweeps that probe beyond the balanced `sweep` grid (e.g. a knob whose
     # optimum landed on the edge of the grid); reported separately, never used for selection
     sensitivity: Dict[str, Dict[str, List[Any]]] = field(default_factory=dict)
+    # --- EXP-002 additions (all optional, EXP-001 configs are unaffected) ---
+    # traditional / analytic codec sweep
+    codec_signals: List[str] = field(default_factory=list)
+    codec_budgets_bpp: List[float] = field(default_factory=lambda: [0.25, 0.5, 1.0, 2.0, 4.0])
+    codec_primary_bpp: float = 2.0
+    analytic_signals: List[str] = field(default_factory=list)
+    analytic_terms: List[int] = field(default_factory=lambda: [1, 2, 3, 4, 8])
+    # feature-grid capacity-allocation ablation (Task 3)
+    ablation_signals: List[str] = field(default_factory=list)
+    ablation_models: List[str] = field(default_factory=list)
+    ablation_seeds: List[int] = field(default_factory=lambda: [0])
+    ablation_hp: Dict[str, Dict[str, Any]] = field(default_factory=dict)
+    # per-budget hyper-parameter selection (Task 4)
+    rd_signals: List[str] = field(default_factory=list)
+    rd_models: List[str] = field(default_factory=list)
+    rd_candidates: Dict[str, List[Dict[str, Any]]] = field(default_factory=dict)
+    siren_signals: List[str] = field(default_factory=list)
+    siren_seeds: List[int] = field(default_factory=lambda: [0, 1, 2, 3])
+    long_cells: List[List[str]] = field(default_factory=list)
+    long_mult: int = 3
+    # spectral learning dynamics (Task 5)
+    dynamics_cells: List[List[str]] = field(default_factory=list)
+    dynamics_eval_every: int = 250
     output_dir: str = "runs"
 
     @classmethod

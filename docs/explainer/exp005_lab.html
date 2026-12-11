@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP-005 Research Lab · Decoder-Aware ASTC Compression</title>
+<style>
+:root{
+  --bg:#0b0d11; --panel:#12151b; --panel2:#171b22; --line:#242a35;
+  --text:#dfe3ea; --dim:#8b93a3; --acc:#6ea8fe; --warn:#ffb454; --ok:#4ec9a0; --neg:#f2777a;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.55;font-size:13.5px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+code,.mono{font-family:var(--mono)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 22px}
+.dim{color:var(--dim)}
+
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(11,13,17,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:14px}
+nav .brand{font-weight:700;white-space:nowrap}
+nav .brand span{color:var(--acc)}
+nav .links{display:flex;gap:12px;font-size:12.5px;flex-wrap:wrap;align-items:center}
+nav .links a{color:var(--dim)} nav .links a:hover{color:var(--text)}
+
+header{padding:22px 0 14px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--acc);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(20px,2.7vw,30px);margin:5px 0 6px}
+.lede{color:var(--dim);max-width:98ch;margin:0;font-size:13px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.tab-btn{background:#0e1116;border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s}
+.tab-btn:hover{color:var(--text);border-color:#3a4354}
+.tab-btn.on{background:#132033;border-color:#2b4a72;color:#a8c9f5}
+
+.page{display:none;flex-direction:column;gap:14px;padding:10px 0 50px}
+.page.on{display:flex}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 15px}
+.tb-g{display:flex;flex-direction:column;gap:4px}
+.tb-g label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:600}
+.tb-g select,.tb-g input[type=range],.tb-btn{background:#0e1116;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:12.5px}
+.tb-btn{cursor:pointer;font-weight:600} .tb-btn:hover{border-color:var(--acc);color:#fff}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.badge{font-family:var(--mono);font-size:11px;border-radius:12px;padding:2px 8px}
+.badge.real{background:#112721;color:var(--ok);border:1px solid #265446}
+.badge.sim{background:#291f10;color:var(--warn);border:1px solid #6b4b1c}
+.badge.ped{background:#181d2b;color:#b8c7e0;border:1px solid #323c54}
+
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.kpi-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:#0e1116;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.kpi .k{font-size:11px;color:var(--dim)}
+.kpi .v{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--acc);margin-top:2px}
+@media(max-width:980px){.split2,.split3{grid-template-columns:1fr}}
+
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:var(--mono)}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-weight:600;background:#0e1116;position:sticky;top:0}
+tr.hl td{background:#132033;color:#cfe2ff;font-weight:600}
+
+.img-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start}
+.img-box{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0e1116;border:1px solid var(--line);border-radius:8px;padding:8px}
+.img-box img,.img-box canvas{width:185px;height:185px;border-radius:5px;border:1px solid #262d3a;display:block;object-fit:cover;image-rendering:pixelated}
+.img-box small{font-size:11px;color:var(--dim);font-family:var(--mono)}
+
+.chip{background:#0e1116;border:1px solid var(--line);color:var(--dim);border-radius:16px;padding:4px 11px;font-size:12px;cursor:pointer}
+.chip.on{background:#132033;border-color:#2b4a72;color:#a8c9f5}
+.slider-row{display:grid;grid-template-columns:70px 1fr 64px;gap:8px;align-items:center;margin:3px 0;font-family:var(--mono);font-size:11.5px}
+.mat-box{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="brand">NTC-Lab · <span>EXP-005 Research Lab</span></div>
+    <div class="links">
+      <a href="fntc.html">← EXP-004 Explainer</a>
+      <a href="#" onclick="switchPage('A');return false">Page A · ASTC Block</a>
+      <a href="#" onclick="switchPage('B');return false">Page B · Jacobian</a>
+      <a href="#" onclick="switchPage('C');return false">Page C · Distortion Metric</a>
+      <a href="#" onclick="switchPage('D');return false">Page D · Latent Basis</a>
+      <a href="#" onclick="switchPage('E');return false">Page E · RD Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">EXP-005 · Decoder-Aware ASTC Compression for Lightweight Neural Textures</div>
+    <h1>面向轻量神经纹理的解码器感知 ASTC 压缩研究工作台</h1>
+    <p class="lede">
+      本页面完全基于 EXP-005 真实训练检查点、官方 <code>astcenc v5.3.0</code> 128-bit 码流解析、解析 Decoder Jacobian 与真实 PBR 重建资产驱动。
+      所有图表显式区分 <span class="badge real">实测 ASTC 比特流与像素数据</span>、<span class="badge sim">软件参考采样仿真（RTX 5060 无硬件 ASTC）</span> 与 <span class="badge ped">几何/等失真教学示意</span>。
+    </p>
+    <div class="tabs" id="pageTabs">
+      <button class="tab-btn on" data-p="A" onclick="switchPage('A')">Page A · ASTC Block Inspector</button>
+      <button class="tab-btn" data-p="B" onclick="switchPage('B')">Page B · Decoder Jacobian Inspector</button>
+      <button class="tab-btn" data-p="C" onclick="switchPage('C')">Page C · Decoder-Aware Distortion</button>
+      <button class="tab-btn" data-p="D" onclick="switchPage('D')">Page D · Latent Basis Transformation</button>
+      <button class="tab-btn" data-p="E" onclick="switchPage('E')">Page E · Rate-Distortion Dashboard</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="loadStatus" class="panel" style="margin-top:14px">正在加载 <code>exp005_data.json</code> ...</div>
+
+  <!-- PAGE A -->
+  <section id="page-A" class="page on">
+    <div class="toolbar">
+      <div class="tb-g"><label>代表材质</label><select id="aMat"></select></div>
+      <div class="tb-g"><label>Feature Texture</label>
+        <select id="aGrid"><option value="grid0">Feature Grid 0 (512×512 Full)</option><option value="grid1">Feature Grid 1 (256×256 Half)</option></select>
+      </div>
+      <div class="tb-g"><label>真实 6×6 ASTC 块 (按 MSE 降序/分位)</label><select id="aBlk"></select></div>
+      <span class="badge real">实测 128-bit 块结构 + astcenc 解码像素</span>
+    </div>
+
+    <div class="kpi-bar" id="aKpis"></div>
+
+    <div class="split2">
+      <div class="panel">
+        <div class="ph"><strong>6×6 块内四通道 (R, G, B, A) 压缩前后对比</strong><span class="badge real">Pre-ASTC Uint8 vs Post-ASTC Uint8</span></div>
+        <canvas id="aBlockCanvas" width="620" height="320" style="width:100%;height:auto;background:#090b0f;border-radius:8px"></canvas>
+      </div>
+      <div class="panel">
+        <div class="ph"><strong>128-bit 物理块头解析 &amp; 局部敏感度矩阵 M_block</strong><span class="badge real">astc_inspector.py 解析</span></div>
+        <div id="aMetaBox" class="mono" style="font-size:12px"></div>
+        <div style="margin-top:10px" id="aMatBox" class="mat-box"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><strong>Task 2 特征纹理图像级对比 &amp; 局部 ASTC 误差预测因子</strong><span class="badge real">GT vs Qual vs Perf</span></div>
+      <div class="split2">
+        <div class="img-row" id="aTexImgs"></div>
+        <div id="aPredChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE B -->
+  <section id="page-B" class="page">
+    <div class="toolbar">
+      <div class="tb-g"><label>材质</label><select id="bMat"></select></div>
+      <div class="tb-g"><label>UV 探测点 (点击右侧格点或下拉选择)</label><select id="bProbe"></select></div>
+      <button class="tb-btn" onclick="injectRealAstcErr()">注入真实 ASTC 误差 ε_ASTC</button>
+      <button class="tb-btn" onclick="resetJacSliders()">清零扰动 δz=0</button>
+      <span class="badge real">实测 81-param Hard-Swish Decoder 解析 Jacobian</span>
+    </div>
+
+    <div class="split2">
+      <div class="panel">
+        <div class="ph"><strong>空间 UV 探测点选择器 (64 个实测点)</strong><span class="badge real">背景: Grid 0 特征</span></div>
+        <canvas id="bUvCanvas" width="420" height="420" style="width:100%;max-width:400px;border-radius:8px;cursor:crosshair"></canvas>
+        <div id="bProbeInfo" class="mono" style="margin-top:8px;font-size:11.5px"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><strong>手动 / 真实扰动注入 δz 与一阶 Taylor vs 非线性真值误差</strong><span class="badge real">实时计算 D(z+δz)−D(z)</span></div>
+        <div id="bSliders"></div>
+        <canvas id="bErrCanvas" width="560" height="240" style="width:100%;height:auto;margin-top:10px;background:#090b0f;border-radius:8px"></canvas>
+      </div>
+    </div>
+
+    <div class="split2">
+      <div class="panel">
+        <div class="ph"><strong>Decoder Jacobian J_D(z) ∈ ℝ^{9×8} 热力图</strong></div>
+        <canvas id="bJacCanvas" width="540" height="270" style="width:100%;height:auto;background:#090b0f;border-radius:8px"></canvas>
+      </div>
+      <div class="panel">
+        <div class="ph"><strong>Jacobian 奇异值谱 σ₁..σ₈ 与主要敏感方向</strong></div>
+        <canvas id="bSvdCanvas" width="540" height="270" style="width:100%;height:auto;background:#090b0f;border-radius:8px"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE C -->
+  <section id="page-C" class="page">
+    <div class="toolbar">
+      <div class="tb-g"><label>材质</label><select id="cMat"></select></div>
+      <div class="tb-g"><label>失真度量切换</label>
+        <div class="strip" id="cMetricStrip">
+          <button class="chip on" data-m="euclid" onclick="setCMetric('euclid')">普通 Latent MSE (I)</button>
+          <button class="chip" data-m="gdiag" onclick="setCMetric('gdiag')">全局对角权重 (M4-A)</button>
+          <button class="chip" data-m="lfull" onclick="setCMetric('lfull')">局部完整二次型 (M4-B)</button>
+        </div>
+      </div>
+      <span class="badge ped">左图: 等失真椭圆几何示意</span>
+      <span class="badge real">右表: 实测 11 候选 ASTC 块排序翻转</span>
+    </div>
+
+    <div class="split2">
+      <div class="panel">
+        <div class="ph"><strong>等失真轮廓线 (Iso-Distortion Contours) 与各向异性效应</strong><span class="badge ped">几何对照实测 M_sub 特征角</span></div>
+        <canvas id="cEllipseCanvas" width="520" height="360" style="width:100%;height:auto;background:#090b0f;border-radius:8px"></canvas>
+      </div>
+      <div class="panel">
+        <div class="ph"><strong>最高误差块 11 个合法 ASTC 候选排序变化 (M4-C)</strong><span class="badge real">astcenc -cl 实测解码 + 真值 PBR 误差</span></div>
+        <div class="mat-box" style="max-height:360px;overflow-y:auto" id="cCandTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE D -->
+  <section id="page-D" class="page">
+    <div class="toolbar">
+      <div class="tb-g"><label>材质 (perf_512_6x6 s0)</label><select id="dMat"></select></div>
+      <span class="badge real">实测 M4-D 4×4 可逆基变换 (零额外运行时字节)</span>
+    </div>
+    <div class="kpi-bar" id="dKpis"></div>
+    <div class="split2">
+      <div class="panel">
+        <div class="ph"><strong>变换前 vs 变换后特征分布散点 (Ch0/Ch1 &amp; 通道 std)</strong><span class="badge real">400 实测采样点</span></div>
+        <canvas id="dScatterCanvas" width="540" height="300" style="width:100%;height:auto;background:#090b0f;border-radius:8px"></canvas>
+      </div>
+      <div class="panel">
+        <div class="ph"><strong>权重补偿 W' = W A⁻¹ 与 5 种基变换真实 ASTC 结果对比</strong><span class="badge real">Phase 2 M4-D 实测</span></div>
+        <div id="dBasisTable" class="mat-box"></div>
+        <div id="dMatrixCompare" class="mono" style="margin-top:10px;font-size:11.5px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE E -->
+  <section id="page-E" class="page">
+    <div class="toolbar">
+      <div class="tb-g"><label>分辨率</label>
+        <select id="eSize"><option value="512">512² (Main)</option><option value="1024">1024² (Ext)</option></select>
+      </div>
+      <div class="tb-g"><label>材质过滤</label><select id="eMat"><option value="ALL">全部 6 组材质均值</option></select></div>
+      <div class="tb-g"><label>码率口径 (X 轴)</label>
+        <select id="eBppKey">
+          <option value="bpp_runtime">Runtime GPU Payload (bpp)</option>
+          <option value="bpp_package">Total Asset Package (bpp)</option>
+          <option value="bpp_zlib9">Zlib-9 Secondary Compressed (bpp)</option>
+          <option value="bpp_mip_chain">Full Mip-Chain Payload (bpp)</option>
+        </select>
+      </div>
+      <div class="tb-g"><label>视觉对比材质</label><select id="eVisMat"></select></div>
+      <span class="badge real">真实 .astc + .npz 资产字节统计</span>
+      <span class="badge sim">软件仿真 (RTX 5060 无硬件 ASTC)</span>
+    </div>
+
+    <div class="split2">
+      <div class="panel">
+        <div class="ph"><strong>Rate-Distortion Pareto Frontier (Direct ASTC vs FNTC M0/M4/M6)</strong><span class="badge real">实测字节数 &amp; PSNR</span></div>
+        <svg id="eRdSvg" viewBox="0 0 640 370" style="width:100%;height:auto;background:#090b0f;border-radius:8px"></svg>
+      </div>
+      <div class="panel">
+        <div class="ph"><strong>M0..M6 完整消融实验与资产字节拆分 (3 Seeds Mean)</strong><span class="badge real">含 Normal 角度 &amp; PBR 渲染误差</span></div>
+        <div class="mat-box" style="max-height:370px;overflow-y:auto" id="eAblTable"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><strong>各材质真实重建结果与 8× 放大误差热力图 (perf_512_6x6, s0)</strong><span class="badge real">GT vs Direct 6×6 vs M0 vs M4 vs M6</span></div>
+      <div class="tb-g" style="max-width:260px;margin-bottom:10px">
+        <label>展示通道 / 渲染</label>
+        <select id="eVisMap" onchange="renderPageEVisuals()">
+          <option value="albedo">Albedo (sRGB)</option>
+          <option value="normal">Tangent NormalGL</option>
+          <option value="shaded">Cook-Torrance PBR 渲染</option>
+          <option value="errheat">8× 放大 RMSE 误差热力图</option>
+        </select>
+      </div>
+      <div class="img-row" id="eVisRow"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+let DATA = null;
+let curPage = 'A';
+let curCMetric = 'euclid';
+let curDeltaZ = [0,0,0,0,0,0,0,0];
+
+function switchPage(p) {
+  curPage = p;
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.toggle('on', el.dataset.p === p));
+  document.getElementById('page-' + p).classList.add('on');
+  if (DATA) renderAll();
+}
+
+function hardSwish(x) {
+  const gate = Math.min(Math.max(x + 3.0, 0.0), 6.0) / 6.0;
+  return x * gate;
+}
+function hardSwishGrad(x) {
+  if (x <= -3.0) return 0.0;
+  if (x >= 3.0) return 1.0;
+  return (2.0 * x + 3.0) / 6.0;
+}
+
+async function init() {
+  try {
+    const resp = await fetch('exp005_data.json');
+    DATA = await resp.json();
+    document.getElementById('loadStatus').style.display = 'none';
+    populateSelectors();
+    renderAll();
+  } catch (e) {
+    document.getElementById('loadStatus').innerHTML =
+      '<span style="color:var(--neg)">无法加载 <code>exp005_data.json</code>（请通过本地 HTTP 服务打开本页，例如 <code>python -m http.server</code>，或确保已运行 phase_explainer）：' + e + '</span>';
+  }
+}
+
+function populateSelectors() {
+  const inspMats = DATA.meta.inspector_materials || [];
+  const allMats = DATA.meta.materials || [];
+  for (const id of ['aMat','bMat','cMat','dMat','eVisMat']) {
+    const sel = document.getElementById(id);
+    sel.innerHTML = inspMats.map(m => `<option value="${m}">${m}</option>`).join('');
+    sel.onchange = renderAll;
+  }
+  const eMat = document.getElementById('eMat');
+  eMat.innerHTML = '<option value="ALL">全部 6 组材质均值</option>' + allMats.map(m => `<option value="${m}">${m}</option>`).join('');
+  eMat.onchange = renderPageE;
+  document.getElementById('aGrid').onchange = () => { populateBlockSelect(); renderPageA(); };
+  document.getElementById('aBlk').onchange = renderPageA;
+  document.getElementById('bProbe').onchange = () => { curDeltaZ = [0,0,0,0,0,0,0,0]; renderPageB(); };
+  document.getElementById('eSize').onchange = renderPageE;
+  document.getElementById('eBppKey').onchange = renderPageE;
+  populateBlockSelect();
+  populateProbeSelect();
+  buildSliders();
+}
+
+function populateBlockSelect() {
+  const m = document.getElementById('aMat').value;
+  const g = document.getElementById('aGrid').value;
+  const blks = (DATA.page_a_blocks[m] && DATA.page_a_blocks[m][g]) || [];
+  document.getElementById('aBlk').innerHTML = blks.map((b, i) =>
+    `<option value="${i}">Block (${b.bx},${b.by}) · MSE=${b.latent_mse.toFixed(5)} · Quad=${b.decoder_quad_err.toFixed(5)}</option>`
+  ).join('');
+}
+
+function populateProbeSelect() {
+  const m = document.getElementById('bMat').value;
+  const probes = (DATA.page_b_jacobian[m] && DATA.page_b_jacobian[m].probes) || [];
+  document.getElementById('bProbe').innerHTML = probes.map((p, i) =>
+    `<option value="${i}">#${i} UV=(${p.u.toFixed(2)}, ${p.v.toFixed(2)}) · dT_mse=${p.true_dT_mse.toFixed(5)}</option>`
+  ).join('');
+}
+
+function buildSliders() {
+  const box = document.getElementById('bSliders');
+  let html = '';
+  for (let i = 0; i < 8; i++) {
+    html += `<div class="slider-row"><span>δz[${i}]</span><input type="range" id="dz_${i}" min="-0.15" max="0.15" step="0.002" value="0" oninput="onSlider(${i}, this.value)"><span id="dzv_${i}">0.000</span></div>`;
+  }
+  box.innerHTML = html;
+}
+function onSlider(i, v) {
+  curDeltaZ[i] = parseFloat(v);
+  document.getElementById('dzv_' + i).textContent = curDeltaZ[i].toFixed(3);
+  renderPageBDynamic();
+}
+function resetJacSliders() {
+  curDeltaZ = [0,0,0,0,0,0,0,0];
+  for (let i = 0; i < 8; i++) {
+    document.getElementById('dz_' + i).value = 0;
+    document.getElementById('dzv_' + i).textContent = '0.000';
+  }
+  renderPageBDynamic();
+}
+function injectRealAstcErr() {
+  const m = document.getElementById('bMat').value;
+  const idx = parseInt(document.getElementById('bProbe').value || '0', 10);
+  const p = DATA.page_b_jacobian[m].probes[idx];
+  curDeltaZ = [...p.eps_astc];
+  for (let i = 0; i < 8; i++) {
+    const val = Math.max(-0.15, Math.min(0.15, curDeltaZ[i]));
+    document.getElementById('dz_' + i).value = val;
+    document.getElementById('dzv_' + i).textContent = curDeltaZ[i].toFixed(3);
+  }
+  renderPageBDynamic();
+}
+
+function renderAll() {
+  renderPageA();
+  renderPageB();
+  renderPageC();
+  renderPageD();
+  renderPageE();
+}
+
+function renderPageA() {
+  const m = document.getElementById('aMat').value;
+  const g = document.getElementById('aGrid').value;
+  const bi = parseInt(document.getElementById('aBlk').value || '0', 10);
+  const blks = (DATA.page_a_blocks[m] && DATA.page_a_blocks[m][g]) || [];
+  if (!blks.length) return;
+  const b = blks[Math.min(bi, blks.length - 1)];
+
+  document.getElementById('aKpis').innerHTML = [
+    ['Block 坐标', `(${b.bx}, ${b.by})`],
+    ['Partition / Dual-Plane', `${b.partition_count} Part / ${b.dual_plane ? 'Dual P'+b.plane2_component : 'Single-Plane'}`],
+    ['Weight Grid & Quant', `${b.weight_grid[0]}×${b.weight_grid[1]} · ${b.weight_quant} lv`],
+    ['Latent Block MSE', b.latent_mse.toFixed(6)],
+    ['Decoder Quad eᵀMe', b.decoder_quad_err.toFixed(6)],
+  ].map(([k,v]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+  const cv = document.getElementById('aBlockCanvas');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const cell = 18;
+  for (let ch = 0; ch < 4; ch++) {
+    const ox = 18 + ch * 150;
+    ctx.fillStyle = '#dfe3ea'; ctx.font = 'bold 12px monospace';
+    ctx.fillText(['Ch R','Ch G','Ch B','Ch A'][ch], ox, 20);
+    for (const [rowOff, arr, lbl] of [[32, b.pre_u8, 'Pre Uint8'], [178, b.post_u8, 'Post ASTC']]) {
+      ctx.fillStyle = '#8b93a3'; ctx.font = '11px monospace';
+      ctx.fillText(lbl, ox, rowOff - 4);
+      for (let y = 0; y < arr.length; y++) {
+        for (let x = 0; x < arr[y].length; x++) {
+          const v = arr[y][x][ch];
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+          ctx.fillRect(ox + x * cell, rowOff + y * cell, cell - 1, cell - 1);
+          ctx.fillStyle = v > 135 ? '#111' : '#eee';
+          ctx.font = '8px monospace';
+          ctx.fillText(String(v), ox + x * cell + 1, rowOff + y * cell + 12);
+        }
+      }
+    }
+  }
+
+  document.getElementById('aMetaBox').innerHTML =
+    `<div>128-bit Hex: <code>${b.hex_128bit}</code></div>` +
+    `<div>Block Mode: ${b.block_mode} | Endpoint Modes: [${b.endpoint_modes.join(', ')}] | Color Quant: ${b.color_quant} lv | VoidExtent: ${b.is_void_extent}</div>`;
+
+  let matHtml = '<table><thead><tr><th>M_block 4×4</th><th>C0</th><th>C1</th><th>C2</th><th>C3</th></tr></thead><tbody>';
+  for (let r = 0; r < 4; r++) {
+    matHtml += `<tr><td>C${r}</td>` + b.M_block_4x4[r].map(v => `<td>${v.toFixed(3)}</td>`).join('') + '</tr>';
+  }
+  matHtml += '</tbody></table>';
+  document.getElementById('aMatBox').innerHTML = matHtml;
+
+  document.getElementById('aTexImgs').innerHTML = [
+    [`exp005_assets/${m}__g0_pre_rgb.png`, 'Grid0 Pre-ASTC RGB'],
+    [`exp005_assets/${m}__g0_post_rgb.png`, 'Grid0 Post-ASTC RGB'],
+    [`exp005_assets/${m}__g1_pre_rgb.png`, 'Grid1 Pre-ASTC RGB'],
+    [`exp005_assets/${m}__g1_post_rgb.png`, 'Grid1 Post-ASTC RGB'],
+  ].map(([src, cap]) => `<div class="img-box"><img src="${src}" style="width:130px;height:130px"><small>${cap}</small></div>`).join('');
+
+  const t2 = (DATA.page_e_rd.task2_compressibility || []).filter(r => r.material === m && r.block === '6x6');
+  let phtml = '<table><thead><tr><th>Source (6×6)</th><th>EffRank</th><th>1-Line Res</th><th>ASTC PSNR</th><th>Spearman ρ(line1,MSE)</th></tr></thead><tbody>';
+  for (const r of t2) {
+    phtml += `<tr><td>${r.source}</td><td>${r.effective_rank.toFixed(2)}</td><td>${r.line1_residual.toFixed(5)}</td><td>${r.full_image_astc_psnr.toFixed(2)} dB</td><td>${r.corr_line1_spearman.toFixed(3)}</td></tr>`;
+  }
+  phtml += '</tbody></table>';
+  document.getElementById('aPredChart').innerHTML = phtml;
+}
+
+function renderPageB() {
+  populateProbeSelect();
+  const m = document.getElementById('bMat').value;
+  const jb = DATA.page_b_jacobian[m];
+  if (!jb) return;
+  const cv = document.getElementById('bUvCanvas');
+  const ctx = cv.getContext('2d');
+  const prev = jb.z_map_preview_g0;
+  const n = prev.length;
+  const cs = cv.width / n;
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      const p = prev[y][x];
+      const r = Math.min(255, Math.max(0, Math.round((p[0] + 0.5) * 255)));
+      const g = Math.min(255, Math.max(0, Math.round((p[1] + 0.5) * 255)));
+      const b = Math.min(255, Math.max(0, Math.round((p[2] + 0.5) * 255)));
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.fillRect(x * cs, y * cs, cs + 1, cs + 1);
+    }
+  }
+  const pidx = parseInt(document.getElementById('bProbe').value || '0', 10);
+  jb.probes.forEach((pr, idx) => {
+    ctx.beginPath();
+    ctx.arc(pr.u * cv.width, pr.v * cv.height, idx === pidx ? 6 : 3, 0, Math.PI * 2);
+    ctx.fillStyle = idx === pidx ? '#ffb454' : 'rgba(255,255,255,0.65)';
+    ctx.fill();
+    if (idx === pidx) { ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke(); }
+  });
+  cv.onclick = (ev) => {
+    const rect = cv.getBoundingClientRect();
+    const u = (ev.clientX - rect.left) / rect.width;
+    const v = (ev.clientY - rect.top) / rect.height;
+    let best = 0, bd = 999;
+    jb.probes.forEach((pr, idx) => {
+      const d = (pr.u - u) ** 2 + (pr.v - v) ** 2;
+      if (d < bd) { bd = d; best = idx; }
+    });
+    document.getElementById('bProbe').value = String(best);
+    renderPageB();
+  };
+  renderPageBDynamic();
+}
+
+function renderPageBDynamic() {
+  const m = document.getElementById('bMat').value;
+  const jb = DATA.page_b_jacobian[m];
+  if (!jb) return;
+  const pidx = parseInt(document.getElementById('bProbe').value || '0', 10);
+  const pr = jb.probes[pidx];
+  const W = jb.W_9x8, bv = jb.b_9;
+  const z = pr.z;
+
+  // Evaluate exact Hard-Swish forward at z and z + curDeltaZ
+  const y0 = [], y1 = [], dTay = [], dTrue = [];
+  for (let o = 0; o < 9; o++) {
+    let u0 = bv[o], u1 = bv[o];
+    for (let i = 0; i < 8; i++) {
+      u0 += W[o][i] * z[i];
+      u1 += W[o][i] * (z[i] + curDeltaZ[i]);
+    }
+    const f0 = Math.min(1, Math.max(0, hardSwish(u0)));
+    const f1 = Math.min(1, Math.max(0, hardSwish(u1)));
+    let tay = 0;
+    for (let i = 0; i < 8; i++) tay += pr.J_9x8[o][i] * curDeltaZ[i];
+    y0.push(f0); y1.push(f1); dTay.push(tay); dTrue.push(f1 - f0);
+  }
+  document.getElementById('bProbeInfo').innerHTML =
+    `UV=(${pr.u}, ${pr.v}) | z=[${z.map(x=>x.toFixed(2)).join(', ')}]<br>` +
+    `真实 ASTC 误差 ε_ASTC=[${pr.eps_astc.map(x=>x.toFixed(3)).join(', ')}]`;
+
+  // Draw Bar Chart: Taylor vs True dT
+  const ec = document.getElementById('bErrCanvas').getContext('2d');
+  ec.clearRect(0,0,560,240);
+  const names = ['Alb.R','Alb.G','Alb.B','Nrm.X','Nrm.Y','Nrm.Z','Rough','AO','Height'];
+  const maxAbs = Math.max(0.02, ...dTrue.map(Math.abs), ...dTay.map(Math.abs));
+  const midY = 120;
+  ec.strokeStyle = '#333b4d'; ec.beginPath(); ec.moveTo(30, midY); ec.lineTo(545, midY); ec.stroke();
+  for (let o = 0; o < 9; o++) {
+    const bx = 42 + o * 56;
+    const hT = (dTrue[o] / maxAbs) * 85;
+    const hL = (dTay[o] / maxAbs) * 85;
+    ec.fillStyle = '#4ec9a0'; ec.fillRect(bx, hT >= 0 ? midY - hT : midY, 18, Math.abs(hT));
+    ec.fillStyle = '#6ea8fe'; ec.fillRect(bx + 20, hL >= 0 ? midY - hL : midY, 18, Math.abs(hL));
+    ec.fillStyle = '#8b93a3'; ec.font = '10px monospace'; ec.fillText(names[o], bx + 2, 228);
+  }
+  ec.fillStyle = '#4ec9a0'; ec.fillText('■ True ΔT = D(z+δz)-D(z)', 35, 16);
+  ec.fillStyle = '#6ea8fe'; ec.fillText('■ 1st-Order J_D(z) δz', 240, 16);
+
+  // Draw Jacobian Heatmap
+  const jc = document.getElementById('bJacCanvas').getContext('2d');
+  jc.clearRect(0,0,540,270);
+  const jMax = Math.max(0.1, ...pr.J_9x8.flat().map(Math.abs));
+  for (let o = 0; o < 9; o++) {
+    jc.fillStyle = '#8b93a3'; jc.font = '10px monospace'; jc.fillText(names[o], 6, 36 + o * 24);
+    for (let i = 0; i < 8; i++) {
+      const val = pr.J_9x8[o][i];
+      const norm = Math.min(1, Math.abs(val) / jMax);
+      jc.fillStyle = val >= 0 ? `rgba(110,168,254,${norm})` : `rgba(242,119,122,${norm})`;
+      jc.fillRect(62 + i * 56, 20 + o * 24, 52, 20);
+      jc.fillStyle = norm > 0.55 ? '#0b0d11' : '#dfe3ea';
+      jc.fillText(val.toFixed(2), 68 + i * 56, 34 + o * 24);
+    }
+  }
+  // Draw Singular Values
+  const sc = document.getElementById('bSvdCanvas').getContext('2d');
+  sc.clearRect(0,0,540,270);
+  const sMax = Math.max(0.1, ...pr.singular_values);
+  pr.singular_values.forEach((sv, idx) => {
+    const bh = (sv / sMax) * 190;
+    sc.fillStyle = idx < 3 ? '#ffb454' : '#6ea8fe';
+    sc.fillRect(42 + idx * 60, 225 - bh, 40, bh);
+    sc.fillStyle = '#dfe3ea'; sc.font = '11px monospace';
+    sc.fillText(sv.toFixed(2), 45 + idx * 60, 218 - bh);
+    sc.fillStyle = '#8b93a3'; sc.fillText(`σ${idx+1}`, 54 + idx * 60, 245);
+  });
+}
+
+function setCMetric(m) {
+  curCMetric = m;
+  document.querySelectorAll('#cMetricStrip .chip').forEach(c => c.classList.toggle('on', c.dataset.m === m));
+  renderPageC();
+}
+
+function renderPageC() {
+  const m = document.getElementById('cMat').value;
+  const cd = DATA.page_c_distortion[m];
+  if (!cd) return;
+
+  // Draw iso-distortion contour schematic driven by real top2 eigenvalues & angle
+  const ctx = document.getElementById('cEllipseCanvas').getContext('2d');
+  ctx.clearRect(0,0,520,360);
+  const cx = 260, cy = 180;
+  const [l1, l2] = cd.ellipse_evals;
+  const ang = (cd.ellipse_angle_deg * Math.PI) / 180.0;
+  ctx.strokeStyle = '#242a35';
+  ctx.beginPath(); ctx.moveTo(40, cy); ctx.lineTo(480, cy); ctx.moveTo(cx, 25); ctx.lineTo(cx, 335); ctx.stroke();
+
+  for (const rScale of [35, 70, 105]) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (curCMetric !== 'euclid') ctx.rotate(curCMetric === 'lfull' ? ang : 0);
+    const rx = curCMetric === 'euclid' ? rScale : rScale / Math.sqrt(Math.max(0.2, l2 / Math.max(l1, 0.2)));
+    const ry = curCMetric === 'euclid' ? rScale : rScale * Math.sqrt(Math.max(0.2, l2 / Math.max(l1, 0.2)));
+    ctx.beginPath();
+    ctx.ellipse(0, 0, Math.min(180, rx), Math.min(130, ry), 0, 0, Math.PI * 2);
+    ctx.strokeStyle = curCMetric === 'euclid' ? '#8b93a3' : curCMetric === 'gdiag' ? '#6ea8fe' : '#4ec9a0';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.fillStyle = '#dfe3ea'; ctx.font = '12px monospace';
+  ctx.fillText(`M_sub evals: [${l1.toFixed(2)}, ${l2.toFixed(2)}] | angle=${cd.ellipse_angle_deg}°`, 20, 24);
+  ctx.fillStyle = '#8b93a3';
+  ctx.fillText('相同圆半径 ||ε||₂ 下，沿着高特征值轴的误差产生极大下游失真', 20, 344);
+
+  // Table of 11 ASTC candidates
+  const rows = [...(cd.candidates_top_block || [])];
+  const sortKey = curCMetric === 'euclid' ? 'latent_mse' : curCMetric === 'gdiag' ? 'global_diag_err' : 'local_quad_err';
+  rows.sort((a,b) => a[sortKey] - b[sortKey]);
+  const bestTrue = Math.min(...rows.map(r => r.true_total_mse));
+  let th = '<table><thead><tr><th>Rank</th><th>Candidate</th><th>Latent MSE</th><th>Global Diag</th><th>Local Quad</th><th>True PBR MSE</th></tr></thead><tbody>';
+  rows.forEach((r, i) => {
+    const isBest = Math.abs(r.true_total_mse - bestTrue) < 1e-9;
+    th += `<tr class="${isBest ? 'hl' : ''}"><td>#${i+1}</td><td>${r.tag}</td><td>${r.latent_mse.toFixed(6)}</td><td>${r.global_diag_err.toFixed(5)}</td><td>${r.local_quad_err.toFixed(5)}</td><td>${r.true_total_mse.toFixed(6)}</td></tr>`;
+  });
+  th += '</tbody></table>';
+  document.getElementById('cCandTable').innerHTML = th;
+}
+
+function renderPageD() {
+  const m = document.getElementById('dMat').value;
+  const bd = DATA.page_d_basis[m];
+  if (!bd) return;
+
+  document.getElementById('dKpis').innerHTML = [
+    ['Pre-Quant Max |ΔOut|', bd.pre_quant_max_output_diff.toExponential(2)],
+    ['cond(A₀) / cond(A₁)', `${bd.cond_A0} / ${bd.cond_A1}`],
+    ['Orig Std(G0)', `[${bd.channel_std_orig.map(v=>v.toFixed(3)).join(', ')}]`],
+    ['Xfm Std(G0)', `[${bd.channel_std_xfm.map(v=>v.toFixed(3)).join(', ')}]`],
+  ].map(([k,v]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+  const cv = document.getElementById('dScatterCanvas').getContext('2d');
+  cv.clearRect(0,0,540,300);
+  const drawPts = (pts, ox, clr, lbl) => {
+    cv.strokeStyle = '#242a35'; cv.strokeRect(ox, 30, 220, 220);
+    cv.fillStyle = '#dfe3ea'; cv.font = '12px monospace'; cv.fillText(lbl, ox, 20);
+    for (const [x, y] of pts) {
+      const px = ox + 110 + x * 190;
+      const py = 140 - y * 190;
+      cv.fillStyle = clr; cv.fillRect(px, py, 2.5, 2.5);
+    }
+  };
+  drawPts(bd.scatter_orig_ch01, 20, 'rgba(110,168,254,0.75)', '原始特征 (Ch0, Ch1)');
+  drawPts(bd.scatter_xfm_ch01, 285, 'rgba(78,201,160,0.75)', 'M4-D 变换后 (Ch0\', Ch1\')');
+
+  const rows = (DATA.page_e_rd.phase2_m4d || []).filter(r => r.material === m && r.config === 'perf_512_6x6');
+  const agg = {};
+  for (const r of rows) {
+    if (!agg[r.basis_method]) agg[r.basis_method] = {n:0, rgba8:0, def:0, cw:0, norm:0};
+    agg[r.basis_method].n++;
+    agg[r.basis_method].rgba8 += r.rgba8_psnr;
+    agg[r.basis_method].def += r.astc_default_psnr;
+    agg[r.basis_method].cw += r.astc_cw_psnr;
+    agg[r.basis_method].norm += r.astc_cw_normal_deg;
+  }
+  let th = '<table><thead><tr><th>Basis Method</th><th>RGBA8 PSNR</th><th>ASTC Default</th><th>ASTC +cw</th><th>Normal (°)</th></tr></thead><tbody>';
+  for (const [k, v] of Object.entries(agg)) {
+    th += `<tr class="${k==='decoder_metric_rotation'?'hl':''}"><td>${k}</td><td>${(v.rgba8/v.n).toFixed(2)}</td><td>${(v.def/v.n).toFixed(2)}</td><td>${(v.cw/v.n).toFixed(2)}</td><td>${(v.norm/v.n).toFixed(3)}°</td></tr>`;
+  }
+  th += '</tbody></table>';
+  document.getElementById('dBasisTable').innerHTML = th;
+  document.getElementById('dMatrixCompare').innerHTML =
+    `<div>A₀ (4×4): ${JSON.stringify(bd.A0[0])} ...</div><div>W' = W A⁻¹ 前两行: ${JSON.stringify(bd.W_comp_g0.slice(0,2))}</div>`;
+}
+
+function renderPageE() {
+  const sz = parseInt(document.getElementById('eSize').value, 10);
+  const matFilter = document.getElementById('eMat').value;
+  const bppKey = document.getElementById('eBppKey').value;
+
+  const abl = (DATA.page_e_rd.ablation || []).filter(r => r.size === sz && (matFilter === 'ALL' || r.material === matFilter));
+  const dir = (DATA.page_e_rd.direct_astc || []).filter(r => r.size === sz && (matFilter === 'ALL' || r.material === matFilter));
+
+  // Aggregate by (codec/method, block/config)
+  function meanGroup(arr, keys) {
+    const map = {};
+    for (const r of arr) {
+      const k = keys.map(c => r[c]).join('|');
+      if (!map[k]) { map[k] = {...r, _n: 0, _sums: {}}; }
+      const g = map[k]; g._n++;
+      for (const col of ['bpp_runtime','bpp_package','bpp_zlib9','bpp_mip_chain','channel_weighted_psnr','normal_ang_mean_deg','normal_ang_p95_deg','render_mean_psnr','total_runtime_bytes','albedo_psnr','roughness_psnr']) {
+        if (typeof r[col] === 'number' && !isNaN(r[col])) g._sums[col] = (g._sums[col] || 0) + r[col];
+      }
+    }
+    return Object.values(map).map(g => {
+      const out = {...g};
+      for (const [c, s] of Object.entries(g._sums)) out[c] = s / g._n;
+      return out;
+    });
+  }
+
+  const dirPacked = meanGroup(dir.filter(r => r.layout === 'packed'), ['codec']).sort((a,b) => a[bppKey] - b[bppKey]);
+  const dirMixed = meanGroup(dir.filter(r => r.layout === 'mixed_packed'), ['codec']).sort((a,b) => a[bppKey] - b[bppKey]);
+  const ablAgg = meanGroup(abl, ['config','method']);
+
+  // Draw SVG RD chart
+  const svg = document.getElementById('eRdSvg');
+  const allPts = [...dirPacked, ...dirMixed, ...ablAgg];
+  if (allPts.length) {
+    const xs = allPts.map(r => r[bppKey]).filter(x => isFinite(x));
+    const ys = allPts.map(r => r.channel_weighted_psnr).filter(y => isFinite(y));
+    const minX = Math.max(0.5, Math.min(...xs) - 0.5), maxX = Math.min(18, Math.max(...xs) + 0.8);
+    const minY = Math.floor(Math.min(...ys) - 1), maxY = Math.ceil(Math.max(...ys) + 1);
+    const px = x => 58 + ((x - minX) / Math.max(0.1, maxX - minX)) * 555;
+    const py = y => 325 - ((y - minY) / Math.max(1, maxY - minY)) * 290;
+
+    let s = '';
+    for (let t = 0; t <= 4; t++) {
+      const yy = minY + (t / 4) * (maxY - minY);
+      s += `<line x1="58" y1="${py(yy)}" x2="613" y2="${py(yy)}" stroke="#1e2430"/>`;
+      s += `<text x="8" y="${py(yy)+4}" fill="#8b93a3" font-size="11" font-family="monospace">${yy.toFixed(1)}</text>`;
+    }
+    const drawLine = (pts, clr, dash='') => {
+      if (!pts.length) return '';
+      const d = pts.map((p,i) => `${i===0?'M':'L'}${px(p[bppKey]).toFixed(1)},${py(p.channel_weighted_psnr).toFixed(1)}`).join(' ');
+      let out = `<path d="${d}" fill="none" stroke="${clr}" stroke-width="2.2" stroke-dasharray="${dash}"/>`;
+      for (const p of pts) out += `<circle cx="${px(p[bppKey]).toFixed(1)}" cy="${py(p.channel_weighted_psnr).toFixed(1)}" r="4" fill="${clr}"/>`;
+      return out;
+    };
+    s += drawLine(dirPacked, '#9aa4b2');
+    s += drawLine(dirMixed, '#3498db', '4,3');
+    for (const [mtag, clr] of [['M0','#f2777a'], ['M4','#ffb454'], ['M6','#4ec9a0']]) {
+      const pts = ablAgg.filter(r => r.method === mtag).sort((a,b) => a[bppKey] - b[bppKey]);
+      s += drawLine(pts, clr);
+    }
+    s += `<text x="240" y="356" fill="#8b93a3" font-size="11" font-family="monospace">${bppKey} (bits/texel)</text>`;
+    s += `<text x="72" y="22" fill="#9aa4b2" font-size="11" font-family="monospace">■ Direct Packed  ■ Direct Mixed  ■ FNTC M0  ■ M4  ■ M6</text>`;
+    svg.innerHTML = s;
+  }
+
+  // Ablation table
+  let ah = '<table><thead><tr><th>Config</th><th>Method</th><th>bpp_rt</th><th>CW PSNR</th><th>Normal (°)</th><th>Render PSNR</th></tr></thead><tbody>';
+  for (const r of ablAgg.sort((a,b) => (a.config > b.config ? 1 : -1) || (a.channel_weighted_psnr - b.channel_weighted_psnr))) {
+    ah += `<tr class="${r.method==='M6'?'hl':''}"><td>${r.config}</td><td>${r.method}</td><td>${r[bppKey].toFixed(2)}</td><td>${r.channel_weighted_psnr.toFixed(2)}</td><td>${r.normal_ang_mean_deg.toFixed(3)}°</td><td>${(r.render_mean_psnr||0).toFixed(2)}</td></tr>`;
+  }
+  ah += '</tbody></table>';
+  document.getElementById('eAblTable').innerHTML = ah;
+  renderPageEVisuals();
+}
+
+function renderPageEVisuals() {
+  const m = document.getElementById('eVisMat').value;
+  const ch = document.getElementById('eVisMap').value;
+  const specs = ch === 'errheat'
+    ? [['direct6x6','Direct ASTC 6×6'], ['M0','FNTC M0'], ['M4','FNTC M4'], ['M6','FNTC M6 (Joint)']]
+    : [['gt','GT 原图'], ['direct6x6','Direct ASTC 6×6'], ['M0','FNTC M0'], ['M4','FNTC M4'], ['M6','FNTC M6 (Joint)']];
+  document.getElementById('eVisRow').innerHTML = specs.map(([tag, lbl]) =>
+    `<div class="img-box"><img src="exp005_assets/${m}__${tag}__${ch}.png"><small>${lbl}</small></div>`
+  ).join('');
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+name: exp003_pbr
+description: 'EXP-003: Multi-channel PBR material joint neural representation. Investigates
+  why multiple PBR texture maps can share a Feature Grid and MLP (2x2 factorial: Model
+  A independent [equal & proportional], Model B shared grid, Model C shared conditional
+  MLP, Model D fully shared NTC-like model), contrasted against raw/BCn/PCA/linear-grid
+  baselines, statistical/MI/PCA/spectral channel correlations, synthetic control groups,
+  loss weighting ablation, and an exact 11-step single-iteration dataflow trace (EXP-003-C).
+
+  '
+pbr_root: C:\Users\linkkzhu\Desktop\Projs\ntc_learning\datasets\pbr_exp003
+primary_size: 256
+spot_size: 512
+data_seed: 0
+real_materials:
+- wood_098
+- stone_paving070
+- brick_092
+- metal_plates013
+- fabric_084
+- leather_037
+- ground_068
+- composite_rusty_metal
+- composite_planks037a
+synthetic_controls:
+- ctrl_high_corr
+- ctrl_nonlinear_rel
+- ctrl_indep_matched
+models:
+- name: model_a_equal
+  params:
+    grid_ratio: 0.75
+    head_depth: 2
+    grid_lr_mult: 10.0
+    init_scale: 0.1
+    grid_pref: resolution
+    use_grid_sample: true
+- name: model_a_prop
+  params:
+    grid_ratio: 0.75
+    head_depth: 2
+    grid_lr_mult: 10.0
+    init_scale: 0.1
+    grid_pref: resolution
+    use_grid_sample: true
+- name: model_b
+  params:
+    grid_ratio: 0.75
+    head_depth: 2
+    grid_lr_mult: 10.0
+    init_scale: 0.1
+    grid_pref: resolution
+    use_grid_sample: true
+- name: model_c
+  params:
+    grid_ratio: 0.75
+    head_depth: 2
+    grid_lr_mult: 10.0
+    init_scale: 0.1
+    grid_pref: resolution
+    use_grid_sample: true
+- name: model_d
+  params:
+    grid_ratio: 0.75
+    head_depth: 2
+    grid_lr_mult: 10.0
+    init_scale: 0.1
+    grid_pref: resolution
+    use_grid_sample: true
+budgets_bpp:
+- 2.0
+- 4.0
+- 8.0
+- 16.0
+- 24.0
+primary_bpp: 8.0
+seeds:
+- 0
+- 1
+- 2
+sweep_seed: 99
+rd_materials:
+- wood_098
+- stone_paving070
+- metal_plates013
+- composite_planks037a
+corr_materials:
+- brick_092
+- fabric_084
+- leather_037
+- ground_068
+- composite_rusty_metal
+corr_budgets_bpp:
+- 8.0
+control_budgets_bpp:
+- 4.0
+- 8.0
+- 16.0
+sweep_anchors:
+- wood_098
+- stone_paving070
+rd_candidates:
+- grid_ratio: 0.6
+  head_depth: 2
+  lr: 0.012
+  grid_lr_mult: 10.0
+- grid_ratio: 0.75
+  head_depth: 2
+  lr: 0.01
+  grid_lr_mult: 10.0
+- grid_ratio: 0.85
+  head_depth: 2
+  lr: 0.006
+  grid_lr_mult: 10.0
+loss_ablation_materials:
+- stone_paving070
+- metal_plates013
+loss_ablation_models:
+- model_a_prop
+- model_b
+- model_d
+long_cells:
+- - stone_paving070
+  - model_a_prop
+  - 8.0
+- - stone_paving070
+  - model_b
+  - 8.0
+- - stone_paving070
+  - model_c
+  - 8.0
+- - stone_paving070
+  - model_d
+  - 8.0
+- - composite_planks037a
+  - model_a_prop
+  - 8.0
+- - composite_planks037a
+  - model_d
+  - 8.0
+- - ctrl_indep_matched
+  - model_a_prop
+  - 8.0
+- - ctrl_indep_matched
+  - model_d
+  - 8.0
+long_mult: 3
+spot_512_materials:
+- stone_paving070
+- composite_planks037a
+spot_512_models:
+- model_a_prop
+- model_d
+spot_512_bpp: 8.0
+explainer_materials:
+- stone_paving070
+- wood_098
+- composite_planks037a
+- metal_plates013
+explainer_bpp: 8.0
+explainer_checkpoints:
+- 0
+- 200
+- 600
+- 1500
+trace_material: stone_paving070
+trace_bpp: 8.0
+train:
+  optimizer: adam
+  lr: 0.01
+  steps: 1500
+  samples_per_step: 8192
+  lr_schedule: cosine
+  lr_min_ratio: 0.01
+  grad_clip: null
+  log_every: 25
+  eval_every: 300
+  device: cuda
+output_dir: runs

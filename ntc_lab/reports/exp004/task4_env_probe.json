@@ -1,0 +1,6 @@
+{
+  "simulation_mode": "software_reference_simulation",
+  "hardware_astc_tmu_available": false,
+  "probe_method": "vulkaninfo_check",
+  "probe_details": "returncode=0"
+}

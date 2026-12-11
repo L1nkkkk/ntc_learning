@@ -1,0 +1,128 @@
+name: exp003_pbr
+description: >
+  EXP-003: Multi-channel PBR material joint neural representation.
+  Investigates why multiple PBR texture maps can share a Feature Grid and MLP
+  (2x2 factorial: Model A independent [equal & proportional], Model B shared grid,
+  Model C shared conditional MLP, Model D fully shared NTC-like model),
+  contrasted against raw/BCn/PCA/linear-grid baselines, statistical/MI/PCA/spectral
+  channel correlations, synthetic control groups, loss weighting ablation,
+  and an exact 11-step single-iteration dataflow trace (EXP-003-C).
+
+pbr_root: ../datasets/pbr_exp003
+primary_size: 256
+spot_size: 512
+data_seed: 0
+
+real_materials:
+  - wood_098
+  - stone_paving070
+  - brick_092
+  - metal_plates013
+  - fabric_084
+  - leather_037
+  - ground_068
+  - composite_rusty_metal
+  - composite_planks037a
+
+synthetic_controls:
+  - ctrl_high_corr
+  - ctrl_nonlinear_rel
+  - ctrl_indep_matched
+
+models:
+  - name: model_a_equal
+    params: {grid_ratio: 0.75, head_depth: 2, grid_lr_mult: 10.0, init_scale: 0.1, grid_pref: resolution, use_grid_sample: true}
+  - name: model_a_prop
+    params: {grid_ratio: 0.75, head_depth: 2, grid_lr_mult: 10.0, init_scale: 0.1, grid_pref: resolution, use_grid_sample: true}
+  - name: model_b
+    params: {grid_ratio: 0.75, head_depth: 2, grid_lr_mult: 10.0, init_scale: 0.1, grid_pref: resolution, use_grid_sample: true}
+  - name: model_c
+    params: {grid_ratio: 0.75, head_depth: 2, grid_lr_mult: 10.0, init_scale: 0.1, grid_pref: resolution, use_grid_sample: true}
+  - name: model_d
+    params: {grid_ratio: 0.75, head_depth: 2, grid_lr_mult: 10.0, init_scale: 0.1, grid_pref: resolution, use_grid_sample: true}
+
+# Total bpp = 8 * TotalBytes_fp32 / (H * W); covers low-bpp up to BC1/BC7 operating points (20-28 bpp)
+budgets_bpp: [2.0, 4.0, 8.0, 16.0, 24.0]
+primary_bpp: 8.0
+seeds: [0, 1, 2]
+sweep_seed: 99
+
+# EXP-003-A: Full 5-budget RD curves across all 5 architectures
+rd_materials:
+  - wood_098
+  - stone_paving070
+  - metal_plates013
+  - composite_planks037a
+
+# EXP-003-B: Additional materials & synthetic controls at key budgets to test correlation vs compression gain
+corr_materials:
+  - brick_092
+  - fabric_084
+  - leather_037
+  - ground_068
+  - composite_rusty_metal
+corr_budgets_bpp: [8.0]
+control_budgets_bpp: [4.0, 8.0, 16.0]
+
+# Per-budget hyper-parameter sweep on validation seed 99 (using representative 4-map & 6-map anchors)
+sweep_anchors:
+  - wood_098
+  - stone_paving070
+rd_candidates:
+  - {grid_ratio: 0.60, head_depth: 2, lr: 0.012, grid_lr_mult: 10.0}
+  - {grid_ratio: 0.75, head_depth: 2, lr: 0.010, grid_lr_mult: 10.0}
+  - {grid_ratio: 0.85, head_depth: 2, lr: 0.006, grid_lr_mult: 10.0}
+
+# Loss weighting ablation (uniform_channel vs equal_map) at primary_bpp
+loss_ablation_materials:
+  - stone_paving070
+  - metal_plates013
+loss_ablation_models:
+  - model_a_prop
+  - model_b
+  - model_d
+
+# Extended 3x training check on key cells
+long_cells:
+  - [stone_paving070, model_a_prop, 8.0]
+  - [stone_paving070, model_b, 8.0]
+  - [stone_paving070, model_c, 8.0]
+  - [stone_paving070, model_d, 8.0]
+  - [composite_planks037a, model_a_prop, 8.0]
+  - [composite_planks037a, model_d, 8.0]
+  - [ctrl_indep_matched, model_a_prop, 8.0]
+  - [ctrl_indep_matched, model_d, 8.0]
+long_mult: 3
+
+# 512x512 resolution spot verification
+spot_512_materials:
+  - stone_paving070
+  - composite_planks037a
+spot_512_models:
+  - model_a_prop
+  - model_d
+spot_512_bpp: 8.0
+
+# EXP-003-C + Interactive Explainer real checkpoint exports
+explainer_materials:
+  - stone_paving070
+  - wood_098
+  - composite_planks037a
+  - metal_plates013
+explainer_bpp: 8.0
+explainer_checkpoints: [0, 200, 600, 1500]
+trace_material: stone_paving070
+trace_bpp: 8.0
+
+train:
+  optimizer: adam
+  lr: 0.01
+  steps: 1500
+  samples_per_step: 8192
+  lr_schedule: cosine
+  lr_min_ratio: 0.01
+  log_every: 25
+  eval_every: 300
+  device: cuda
+
+output_dir: runs

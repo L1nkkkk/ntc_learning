@@ -1,0 +1,85 @@
+name: exp005_decoder_aware_astc
+description: >
+  EXP-005: Decoder-Aware ASTC Compression for Lightweight Neural Textures.
+  Phased experimental suite:
+    - Phase 1: Task 2 ASTC compressibility diagnostics, Task 3 Jacobian & real ASTC error propagation,
+               M0 vs M1 (post-ASTC decoder fine-tune + Affine LS), M4-A (global -cw + controls), small M2 sweep.
+    - Phase 2: Mechanism validation — M4-B local block-aware metric, M4-C block candidate selection
+               (+ equal-budget MSE baseline), M4-D invertible latent basis transform, M3 ASTC-in-the-loop.
+    - Phase 3: Full 6-material x 3-seed x {512 perf 6x6, 512 perf 8x8, 512 qual 6x6, 1024 perf 6x6}
+               M0-M6 ablation, complete Direct ASTC Pareto frontier (4x4..12x12 + rectangular + mixed),
+               Mip 1-4 filtering regression, and EXP-005 interactive Research Lab asset export.
+
+pbr_root: ../datasets/pbr_exp003
+exp004_root: runs/exp004_fntc
+output_dir: runs
+data_seed: 0
+
+phase1_materials:
+  - stone_paving070
+  - composite_rusty_metal
+  - ground_068
+
+all_materials:
+  - ground_068
+  - stone_paving070
+  - brick_092
+  - fabric_084
+  - composite_rusty_metal
+  - metal_plates013
+
+seeds: [0, 1, 2]
+astc_quality: medium
+
+main_configs:
+  - {name: perf_512_6x6, size: 512, preset: performance, block: "6x6"}
+  - {name: perf_512_8x8, size: 512, preset: performance, block: "8x8"}
+  - {name: qual_512_6x6, size: 512, preset: quality, block: "6x6"}
+
+ext_configs:
+  - {name: perf_1024_6x6, size: 1024, preset: performance, block: "6x6"}
+
+# Training defaults matching EXP-004 for fair M0 parity
+train_by_size:
+  512:
+    steps: 3500
+    samples_per_step: 16384
+    lr_grid0: 0.005
+    lr_grid1: 0.010
+    lr_decoder: 0.005
+    lr_schedule: cosine
+    lr_min_ratio: 0.05
+    subpixel_enable: true
+    subpixel_ratio: 0.5
+    subpixel_jitter: 0.5
+    eval_every: 1750
+    log_every: 350
+  1024:
+    steps: 4500
+    samples_per_step: 32768
+    lr_grid0: 0.005
+    lr_grid1: 0.010
+    lr_decoder: 0.005
+    lr_schedule: cosine
+    lr_min_ratio: 0.05
+    subpixel_enable: true
+    subpixel_ratio: 0.5
+    subpixel_jitter: 0.5
+    eval_every: 2250
+    log_every: 450
+
+# Direct ASTC Pareto Frontier configurations
+direct_astc_blocks:
+  - "4x4"
+  - "5x4"
+  - "5x5"
+  - "6x5"
+  - "6x6"
+  - "8x5"
+  - "8x6"
+  - "8x8"
+  - "10x6"
+  - "10x8"
+  - "10x10"
+  - "12x10"
+  - "12x12"

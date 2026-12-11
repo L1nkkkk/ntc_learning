@@ -1,0 +1,118 @@
+name: exp004_fntc
+description: >
+  EXP-004: Full Fast Neural Texture Compression (FNTC) Reproduction & Staged Compression Analysis.
+  Includes source-vs-shader discrepancy checks, 256->512->1024 scaling, lightweight decoder ablation
+  (Affine / LeakyReLU / Hard-GELU / Hard-Swish / EXP-003 MLP), closed-loop staged asset compression
+  (FP32 -> RGBA8 -> ASTC 4x4 -> ASTC 6x6 -> ASTC 8x8 via official ARM astcenc v5.3.0),
+  software-simulated filtering & Mipmap verification, unified Rate-Distortion curves,
+  and Task 6 interactive FNTC explainer data export.
+
+pbr_root: ../datasets/pbr_exp003
+output_dir: runs
+data_seed: 0
+
+# Strictly native 9-channel sets + 1 native 10-channel metal set (NO fabricated missing channels!)
+materials_9ch:
+  - ground_068
+  - stone_paving070
+  - brick_092
+  - fabric_084
+  - composite_rusty_metal
+
+materials_10ch:
+  - metal_plates013
+
+# Subset for exhaustive ablations / heatmaps / filtering
+core_materials:
+  - stone_paving070
+  - composite_rusty_metal
+  - ground_068
+  - brick_092
+
+seeds: [0, 1, 2]
+seeds_1024: [0, 1]
+
+presets:
+  - quality
+  - performance
+
+stages:
+  - fp32
+  - rgba8
+  - astc4x4
+  - astc6x6
+  - astc8x8
+
+astc_quality: medium
+
+# Training hyperparameters calibrated on RTX 5060
+train_by_size:
+  256:
+    steps: 2500
+    samples_per_step: 16384
+    lr_grid0: 0.005
+    lr_grid1: 0.010
+    lr_decoder: 0.005
+    lr_schedule: cosine
+    lr_min_ratio: 0.05
+    subpixel_enable: true
+    subpixel_ratio: 0.5
+    subpixel_jitter: 0.5
+    eval_every: 2500
+    log_every: 250
+  512:
+    steps: 3500
+    samples_per_step: 16384
+    lr_grid0: 0.005
+    lr_grid1: 0.010
+    lr_decoder: 0.005
+    lr_schedule: cosine
+    lr_min_ratio: 0.05
+    subpixel_enable: true
+    subpixel_ratio: 0.5
+    subpixel_jitter: 0.5
+    eval_every: 1750
+    log_every: 350
+  1024:
+    steps: 4500
+    samples_per_step: 32768
+    lr_grid0: 0.005
+    lr_grid1: 0.010
+    lr_decoder: 0.005
+    lr_schedule: cosine
+    lr_min_ratio: 0.05
+    subpixel_enable: true
+    subpixel_ratio: 0.5
+    subpixel_jitter: 0.5
+    eval_every: 2250
+    log_every: 450
+
+model_init_scale: 0.05
+qat_warmup_frac: 0.1
+qat_mult_start: 1.0
+qat_mult_end: 0.25
+wrap_interval: 16
+wrap_strength: 1.0
+
+# Task 2 decoder ablation
+ablation_activations:
+  - affine
+  - leaky_relu
+  - hard_gelu
+  - hard_swish
+  - exp003_mlp
+
+# Task 5 EXP-003 Model D baseline budgets (matched on 512^2)
+model_d_budgets_bpp: [4.0, 8.0, 16.0]
+model_d_steps: 2500
+model_d_samples_per_step: 16384
+direct_astc_blocks: ["4x4", "6x6", "8x8", "10x10", "12x12"]
+
+# Task 6 Explainer materials & checkpoints
+explainer_materials:
+  - stone_paving070
+  - composite_rusty_metal
+  - ground_068
+  - metal_plates013
+explainer_size: 512
+explainer_checkpoints: [0, 350, 1400, 3500]

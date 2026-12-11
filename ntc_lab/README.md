@@ -13,14 +13,16 @@ ntc_lab/
 ├── src/ntc_lab/
 │   ├── config.py            配置 dataclass + YAML 读写
 │   ├── registry.py          通用注册表
-│   ├── data/                合成信号生成 + 坐标/取值张量
-│   ├── models/              四种神经表达 + 预算求解器
+│   ├── data/                合成信号生成 + 坐标/取值张量（EXP-002 增加结构信号与真实材质裁切）
+│   ├── codecs/              EXP-002 传统编码基线（稀疏 Fourier / DCT / Haar / db2 / 双线性网格 / BC4）
+│   ├── models/              神经表达 + 预算求解器（EXP-002 增加 6 种网格容量分配变体）
 │   ├── train.py             可复现训练循环
 │   ├── storage.py           参数量 / 理论存储 / 实际文件大小
 │   ├── metrics.py           MSE / PSNR / SSIM
 │   ├── analysis/            2D FFT 频谱、频带误差、全部图表
 │   ├── runner.py            单次 trial 执行、归档、聚合
 │   ├── exp001.py            EXP-001 流水线（sweep → main → rd → conv）
+│   ├── exp002.py            EXP-002 流水线（codecs → ablation → rdsweep → rdmain → long → dynamics）
 │   ├── envcheck.py          环境检测 + CUDA 训练验证
 │   └── cli.py               命令行入口
 ├── tests/                   单元测试（预算对齐、指标、确定性）
@@ -65,6 +67,17 @@ uv sync --frozen --extra validation
 # 把汇总表格与图表拷进 reports/（纳入版本管理）
 .venv/Scripts/python.exe -m ntc_lab.cli publish \
     --config configs/exp001_representation.yaml --dest reports/exp001
+
+# EXP-002：信号结构 / 传统编码基线 / 网格容量分配 / 每预算选参 / 频谱学习过程
+.venv/Scripts/python.exe -m ntc_lab.cli exp002 --config configs/exp002_structure.yaml
+
+# 只重跑某几个阶段（已归档的 trial 自动跳过）
+.venv/Scripts/python.exe -m ntc_lab.cli exp002 \
+    --config configs/exp002_structure.yaml --phases codecs,ablation
+
+# 发布 EXP-002 汇总产物
+.venv/Scripts/python.exe -m ntc_lab.cli publish \
+    --config configs/exp002_structure.yaml --dest reports/exp002 --exp exp002
 ```
 
 ## 归档约定

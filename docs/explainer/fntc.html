@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP-004 交互式 FNTC 全链路与分阶段压缩实验室 · ntc_learning</title>
+<style>
+:root{
+  --bg:#0b0d11; --panel:#12151b; --panel2:#171b22; --line:#242a35;
+  --text:#dfe3ea; --dim:#8b93a3; --acc:#6ea8fe; --warn:#ffb454; --ok:#4ec9a0; --neg:#f2777a;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.58;font-size:14px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+code,.mono{font-family:var(--mono)}
+code{font-size:.86em;background:#1c212b;padding:1px 5px;border-radius:4px;color:#c9d6e8}
+.wrap{max-width:1320px;margin:0 auto;padding:0 22px}
+.dim{color:var(--dim)}
+
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(11,13,17,.92);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:14px}
+nav .brand{font-weight:700;white-space:nowrap}
+nav .brand span{color:var(--acc)}
+nav .links{display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
+nav .links a{color:var(--dim)} nav .links a:hover{color:var(--text)}
+
+header{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--acc);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(22px,3vw,32px);margin:6px 0 8px}
+.lede{color:var(--dim);max-width:92ch;margin:0;font-size:13.5px}
+
+.shell{padding:18px 0 60px;display:flex;flex-direction:column;gap:16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.tb-g{display:flex;flex-direction:column;gap:4px}
+.tb-g label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:600}
+.tb-g select,.tb-g input[type=range]{background:#0e1116;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:12.5px}
+
+.strip{display:flex;gap:5px;flex-wrap:wrap}
+.chip{background:#0e1116;border:1px solid var(--line);color:var(--dim);border-radius:16px;padding:4px 11px;font-size:12px;cursor:pointer;transition:.15s}
+.chip:hover{color:var(--text);border-color:#3a4354}
+.chip.on{background:#132033;border-color:#2b4a72;color:#a8c9f5}
+
+.kpi-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.kpi .k{font-size:11px;color:var(--dim)}
+.kpi .v{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--acc);margin-top:2px}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.badge{font-family:var(--mono);font-size:11px;border-radius:12px;padding:2px 8px}
+.badge.real{background:#112721;color:var(--ok);border:1px solid #265446}
+.badge.sim{background:#291f10;color:var(--warn);border:1px solid #6b4b1c}
+.badge.ped{background:#181d2b;color:#b8c7e0;border:1px solid #323c54}
+
+.pipe-nodes{display:flex;align-items:center;gap:5px;overflow-x:auto;padding-bottom:5px}
+.pipe-arr{color:#465268;font-size:14px;flex:0 0 auto}
+.pipe-node{flex:0 0 auto;background:#0e1116;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--text);cursor:pointer;text-align:left}
+.pipe-node.on{background:#112036;border-color:var(--acc)}
+.pn-top{display:flex;align-items:center;gap:5px;font-size:12px}
+.pn-s{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#1e2d44;color:var(--acc);font-family:var(--mono);font-size:10px}
+.pn-sub{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:2px}
+.tag-real{font-size:9.5px;padding:0 5px;border-radius:8px;background:#112721;color:var(--ok)}
+.tag-sim{font-size:9.5px;padding:0 5px;border-radius:8px;background:#291f10;color:var(--warn)}
+
+.drawer{margin-top:10px;background:#0e1218;border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:10px 13px}
+.drawer-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.eq{background:#161d28;padding:2px 8px;border-radius:5px;color:#a8c9f5;font-size:12px}
+
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arch-card{background:#0e1116;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:12.5px}
+.arch-card.hl{border-color:#2b4a72;background:#101927}
+.arch-card h4{margin:0 0 6px;font-size:13.5px}
+.arch-card ul{margin:0;padding-left:18px}
+
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:980px){.split2,.split3,.arch-grid{grid-template-columns:1fr}}
+
+.img-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.img-box{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0e1116;border:1px solid var(--line);border-radius:8px;padding:8px}
+.img-box img,.img-box canvas{width:170px;height:170px;border-radius:5px;border:1px solid #262d3a;display:block;object-fit:cover}
+.img-box small{font-size:11px;color:var(--dim);font-family:var(--mono)}
+
+.lat-row{display:grid;grid-template-columns:110px 1fr 170px;gap:8px;align-items:center;margin:4px 0;font-size:11.5px}
+.lat-bar{position:relative;height:10px;background:#1a202c;border-radius:5px;overflow:hidden}
+.lat-bar i{position:absolute;top:0;height:100%}
+
+.gemv-eq{background:#0e1116;border:1px solid var(--line);border-radius:7px;padding:7px 10px;margin-bottom:7px;font-size:11.5px;color:#b8d0f8}
+.gemv-row{display:grid;grid-template-columns:205px 1fr 75px;gap:8px;align-items:center;font-size:11px;margin:3px 0}
+.gbar{height:7px;background:#181e28;border-radius:4px;overflow:hidden}
+.gbar i{display:block;height:100%}
+
+.sb-bar{display:flex;height:16px;border-radius:6px;overflow:hidden;background:#1a202c;margin-bottom:8px}
+.sb-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px}
+.sb-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-size:10.5px}
+
+#loadBanner{background:#1c1710;border:1px solid #6b4b1c;color:var(--warn);padding:10px 14px;border-radius:8px;font-size:13px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">NTC-Lab <span>·</span> EXP-004 交互式 FNTC 全链路实验室</div>
+  <div class="links">
+    <a href="index.html">EXP-003 NTC 实验室</a>
+    <a href="../../ntc_explainer.html">FNTC 入门概览</a>
+    <a href="../fntc_reference.md">源码差异对照</a>
+    <a href="../../ntc_lab/reports/exp004/REPORT.md">EXP-004 报告</a>
+    <a href="exp005_lab.html" style="color:var(--ok);font-weight:700">EXP-005 Decoder-Aware Lab →</a>
+  </div>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="eyebrow">EXP-004 · Fast Neural Texture Compression Interactive Pipeline</div>
+  <h1>FNTC 全链路与分阶段压缩交互实验室</h1>
+  <p class="lede">
+    从真实 PBR 材质、两张 4 通道 Feature Textures、双线性采样、8 维潜在特征、<code>8→9</code> 单层矩阵乘法 + Hard-Swish，到 <code>FP32 → RGBA8 → ASTC 4×4/6×6/8×8</code> 真资产导出重建与软件参考纹理过滤（明确区分<b>真实实验导出数据</b>与<b>教学示意/软件模拟</b>）。
+  </p>
+</div></header>
+
+<main class="wrap shell">
+  <div id="loadBanner">正在加载真实导出实验数据 <code>fntc_data.json</code> ...</div>
+
+  <!-- 1. Global Interactive Control Bar -->
+  <section class="toolbar">
+    <div class="tb-g"><label>架构对比模式</label>
+      <div class="strip">
+        <button class="chip on" data-arch="fntc">FNTC 主视窗</button>
+        <button class="chip" data-arch="ntc_compare">NTC vs FNTC 对比</button>
+      </div>
+    </div>
+    <div class="tb-g"><label>真实材质 (Native 9/10ch)</label><select id="selMaterial"></select></div>
+    <div class="tb-g"><label>预设方案</label>
+      <div class="strip">
+        <button class="chip on" data-preset="quality">Quality (H+H)</button>
+        <button class="chip" data-preset="performance">Performance (H+H/2)</button>
+      </div>
+    </div>
+    <div class="tb-g"><label>训练 Checkpoint</label>
+      <div class="strip">
+        <button class="chip" data-ckpt="0">Step 0</button>
+        <button class="chip" data-ckpt="350">Step 350</button>
+        <button class="chip" data-ckpt="1400">Step 1400</button>
+        <button class="chip on" data-ckpt="3500">Step 3500 (Final)</button>
+      </div>
+    </div>
+    <div class="tb-g"><label>压缩阶段 (Stage)</label>
+      <div class="strip">
+        <button class="chip" data-stage="fp32">FP32</button>
+        <button class="chip" data-stage="rgba8">RGBA8</button>
+        <button class="chip" data-stage="astc4x4">ASTC 4×4</button>
+        <button class="chip on" data-stage="astc6x6">ASTC 6×6</button>
+        <button class="chip" data-stage="astc8x8">ASTC 8×8</button>
+      </div>
+    </div>
+    <div class="tb-g"><label>ASTC Block Size</label>
+      <div class="strip">
+        <button class="chip" data-block="4x4">4×4</button>
+        <button class="chip on" data-block="6x6">6×6</button>
+        <button class="chip" data-block="8x8">8×8</button>
+      </div>
+    </div>
+    <div class="tb-g"><label>显示贴图通道</label>
+      <select id="selMapVis">
+        <option value="albedo">Albedo</option>
+        <option value="normal">NormalGL</option>
+        <option value="roughness">Roughness</option>
+        <option value="ao">AO</option>
+        <option value="height">Height</option>
+        <option value="metalness">Metalness (仅 10ch 金属)</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- 2. Linked KPIs + Optional NTC vs FNTC Comparison -->
+  <section class="kpi-bar">
+    <div class="kpi"><div class="k">总打包码率 (Package bpp)</div><div class="v" id="kpiBpp">--</div></div>
+    <div class="kpi"><div class="k">总压缩比 (vs Raw U8)</div><div class="v" id="kpiRatio">--</div></div>
+    <div class="kpi"><div class="k">通道加权 PSNR</div><div class="v" id="kpiPsnr">--</div></div>
+    <div class="kpi"><div class="k">法线误差 (Mean / P95)</div><div class="v" id="kpiNormal">--</div></div>
+    <div class="kpi"><div class="k">潜空间量化 MSE</div><div class="v" id="kpiLatentMse">--</div></div>
+  </section>
+
+  <section id="archCompareBox" class="arch-grid" style="display:none"></section>
+
+  <!-- 3. Complete Interactive Pipeline Strip -->
+  <section class="panel">
+    <div class="ph">
+      <div><b>全链路交互计算图</b> <span class="dim">（点击任一节点查看公式与数据来源标记）</span></div>
+      <span class="badge real">PBR → Grid → Bilinear → 8D → Decoder → Backprop → RGBA8 → ASTC → Filtering → Recon</span>
+    </div>
+    <div id="pipeNodes" class="pipe-nodes"></div>
+    <div class="drawer">
+      <div class="drawer-top">
+        <b id="tdTitle">Step 5</b>
+        <span id="tdTag" class="badge real">真实</span>
+        <code id="tdEq" class="eq"></code>
+      </div>
+      <div id="tdBody" class="dim" style="font-size:13px"></div>
+    </div>
+  </section>
+
+  <!-- 4. Storage Breakdown + Visual Reconstructions + Both Real RGBA Feature Textures -->
+  <section class="panel">
+    <div class="ph">
+      <div><b>实际资产存储分解与真导出纹理重建对比</b></div>
+      <span class="badge real">真实导出资产 (.astc / .png / .npz) 磁盘重加载</span>
+    </div>
+    <div id="storageBreakdown"></div>
+    <div class="split2" style="margin-top:12px">
+      <div>
+        <div class="dim" style="font-size:12px;margin-bottom:6px"><b>材质重建对比</b>（GT vs 当前 FNTC 阶段 vs Direct ASTC 6×6）</div>
+        <div class="img-row">
+          <div class="img-box"><img id="imgGtMap" alt="GT"><small>GT 原图 (512²)</small></div>
+          <div class="img-box"><img id="imgReconMap" alt="FNTC"><small>FNTC 实测重加载</small></div>
+          <div class="img-box"><img id="imgDirectAstc" alt="ASTC"><small>Direct ASTC 6×6</small></div>
+        </div>
+      </div>
+      <div>
+        <div class="dim" style="font-size:12px;margin-bottom:6px"><b>两张真实 4 通道 RGBA Feature Texture</b>（Linear UNORM 可视化）</div>
+        <div class="img-row">
+          <div class="img-box"><img id="imgGrid0Rgb" alt="G0 RGB"><small>Grid 0 RGB (ch 0..2)</small></div>
+          <div class="img-box"><img id="imgGrid0A" alt="G0 A"><small>Grid 0 Alpha (ch 3)</small></div>
+          <div class="img-box"><img id="imgGrid1Rgb" alt="G1 RGB"><small>Grid 1 RGB (ch 4..6)</small></div>
+          <div class="img-box"><img id="imgGrid1A" alt="G1 A"><small>Grid 1 Alpha (ch 7)</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. UV Sampling + Bilinear Weights + 8D Latent Vector -->
+  <section class="panel">
+    <div class="ph">
+      <div><b>UV 采样位置、双线性四邻域权重与 8 维潜在特征向量</b></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <label class="mono" style="font-size:12px">pxX: <input id="rngPxX" type="range" min="1" max="62" step="0.1" value="24.4"></label>
+        <label class="mono" style="font-size:12px">pxY: <input id="rngPxY" type="range" min="1" max="62" step="0.1" value="18.7"></label>
+        <span id="uvReadout" class="mono" style="font-size:12px;color:#a8c9f5"></span>
+      </div>
+    </div>
+    <div class="split2">
+      <div>
+        <div class="img-row">
+          <div class="img-box">
+            <canvas id="cvGrid0Zoom" width="180" height="180"></canvas>
+            <small id="grid0WeightsText"></small>
+          </div>
+          <div class="img-box">
+            <canvas id="cvGrid1Zoom" width="180" height="180"></canvas>
+            <small id="grid1WeightsText"></small>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="dim" style="font-size:12px;margin-bottom:6px"><b>8 维潜在向量 z ∈ [-0.498, +0.5]⁸</b>（实时对比当前压缩阶段 vs FP32 漂移）</div>
+        <div id="latent8Box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Expanded 8->9 Matrix-Vector Multiplication + Interactive Hard-Swish + Backprop -->
+  <section class="split2">
+    <div class="panel">
+      <div class="ph">
+        <div><b>展开 8→9 / 8→10 矩阵向量乘法</b></div>
+        <span class="badge real">真实导出 Decoder W, b</span>
+      </div>
+      <div id="gemvChTabs" class="strip" style="margin-bottom:8px"></div>
+      <div id="gemvExpandBox"></div>
+      <div class="drawer" style="margin-top:10px">
+        <div class="drawer-top"><b>反向传播实录</b><span class="badge real">真实训练梯度快照</span></div>
+        <div id="bpTraceSummary" style="font-size:12px"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph">
+        <div><b>Hard-Swish 函数交互演示与实测工作点</b></div>
+        <span class="badge ped">教学函数曲线 + 实测工作点圆点</span>
+      </div>
+      <canvas id="cvHardSwish" width="560" height="260" style="width:100%;background:#0e1116;border:1px solid var(--line);border-radius:8px"></canvas>
+      <div style="margin-top:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <label class="mono" style="font-size:12px">探针 x: <input id="rngHswishProbe" type="range" min="-3.8" max="3.8" step="0.05" value="-0.8"></label>
+        <span id="hswishProbeReadout" class="mono" style="font-size:11.5px;color:#c7cfdd"></span>
+      </div>
+      <div class="dim" style="font-size:11.5px;margin-top:4px">
+        蓝实线：Hard-Swish；橙虚线：Hard-GELU；绿虚线：LeakyReLU(0.01)；灰虚线：Affine；绿底带：[0, 1] 合法物理输出域；白/橙实心点为当前 UV 全部通道实测输出。
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Filtering Order & Mipmap Level Verification (Software Simulation) -->
+  <section class="panel">
+    <div class="ph">
+      <div><b>纹理过滤顺序与 Mipmap 级别交互对比</b></div>
+      <span class="badge sim">软件参考模拟（本地 RTX 5060 无硬件 ASTC TMU）</span>
+    </div>
+    <div class="toolbar" style="padding:10px 12px;margin-bottom:12px;background:#0e1116">
+      <div class="tb-g"><label>过滤与解码顺序</label>
+        <div class="strip">
+          <button class="chip on" data-forder="method_b">Method B: 先过滤潜在特征 → 单次神经解码</button>
+          <button class="chip" data-forder="method_a">Method A: 先逐纹素解码 → 再过滤材质属性</button>
+        </div>
+      </div>
+      <div class="tb-g"><label>Mip Level</label>
+        <div class="strip">
+          <button class="chip on" data-mip="0">Mip 0</button>
+          <button class="chip" data-mip="1">Mip 1</button>
+          <button class="chip" data-mip="2">Mip 2</button>
+          <button class="chip" data-mip="3">Mip 3</button>
+          <button class="chip" data-mip="4">Mip 4</button>
+        </div>
+      </div>
+    </div>
+    <div class="split2">
+      <div>
+        <div id="filterOrderSummary" class="mono" style="font-size:12px;color:#a8c9f5;margin-bottom:6px"></div>
+        <table id="filterOrderTable"></table>
+      </div>
+      <div>
+        <div id="mipMetricsText" class="mono" style="font-size:11.5px;color:#ffb454;margin-bottom:6px"></div>
+        <div class="img-row">
+          <div class="img-box"><img id="imgMipGt" alt="Mip GT"><small>物理正确 GT Mip</small></div>
+          <div class="img-box"><img id="imgMipA" alt="Mip A"><small>Method A (Decode→Filter)</small></div>
+          <div class="img-box"><img id="imgMipB" alt="Mip B"><small>Method B (Filter→Decode)</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Linked Rate-Distortion Curve -->
+  <section class="panel">
+    <div class="ph">
+      <div><b>率失真曲线联动 (512² 全部 6 种真实材质均值)</b></div>
+      <span class="badge real">实际导出字节口径 (Direct ASTC vs Model D vs FNTC Q/P)</span>
+    </div>
+    <canvas id="cvRdCurve" width="980" height="320" style="width:100%;background:#0e1116;border:1px solid var(--line);border-radius:8px"></canvas>
+    <div class="sb-legend mono" style="margin-top:8px">
+      <span><i style="background:#4ec9a0"></i>Direct ASTC (packed 4/6/8/10/12)</span>
+      <span><i style="background:#98df8a"></i>Direct ASTC (per-map)</span>
+      <span><i style="background:#b589d6"></i>EXP-003 Model D (FP32)</span>
+      <span><i style="background:#6ea8fe"></i>FNTC Quality (ASTC 4/6/8)</span>
+      <span><i style="background:#ffb454"></i>FNTC Performance (ASTC 4/6/8)</span>
+      <span><i style="border:2px solid #fff;background:transparent"></i>当前选定工作点</span>
+    </div>
+  </section>
+</main>
+
+<script src="fntc_lab.js"></script>
+</body>
+</html>

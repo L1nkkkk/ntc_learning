@@ -1,0 +1,8 @@
+01_atrium_ground (np.int64(572), np.int64(576), np.int64(892), np.int64(896))
+02_upper_gallery (np.int64(1066), np.int64(672), np.int64(1386), np.int64(992))
+03_door_detail (np.int64(348), np.int64(164), np.int64(668), np.int64(484))
+04_gallery_reverse (np.int64(676), np.int64(124), np.int64(996), np.int64(444))
+05_floor_column_detail (np.int64(1854), np.int64(136), np.int64(2174), np.int64(456))
+06_ceiling_detail (np.int64(1158), np.int64(708), np.int64(1478), np.int64(1028))
+07_stone_surface_closeup (np.int64(440), np.int64(0), np.int64(760), np.int64(320))
+08_stone_closeup (np.int64(1852), np.int64(264), np.int64(2172), np.int64(584))

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import List, Optional
 
-from . import envcheck, exp001, runner
+from . import envcheck, exp001, exp002, exp003, exp004, exp005, runner
 from .config import ExperimentConfig, Trial
 
 
@@ -28,6 +28,61 @@ def _cmd_exp001(args: argparse.Namespace) -> int:
     )
     print(f"artifacts: {result['root']}")
     print(f"figures: {[str(p) for p in result['figures']]}")
+    return 0
+
+
+def _cmd_exp002(args: argparse.Namespace) -> int:
+    cfg = ExperimentConfig.load(args.config)
+    phases = tuple(p.strip() for p in args.phases.split(",") if p.strip())
+    unknown = set(phases) - set(exp002.PHASES)
+    if unknown:
+        raise SystemExit(f"unknown phases {sorted(unknown)}; valid: {exp002.PHASES}")
+    result = exp002.run_pipeline(
+        cfg, phases=phases, skip_existing=not args.force, make_figures=not args.no_figures
+    )
+    print(f"artifacts: {result['root']}")
+    print(f"figures: {[str(p) for p in result['figures']]}")
+    return 0
+
+
+def _cmd_exp003(args: argparse.Namespace) -> int:
+    cfg = exp003.PBRConfig.load(args.config)
+    phases = tuple(p.strip() for p in args.phases.split(",") if p.strip())
+    unknown = set(phases) - set(exp003.PHASES)
+    if unknown:
+        raise SystemExit(f"unknown phases {sorted(unknown)}; valid: {exp003.PHASES}")
+    result = exp003.run_pipeline(
+        cfg, phases=phases, skip_existing=not args.force, make_figures=not args.no_figures
+    )
+    print(f"artifacts: {result['root']}")
+    print(f"figures: {[str(p) for p in result['figures']]}")
+    return 0
+
+
+def _cmd_exp004(args: argparse.Namespace) -> int:
+    cfg = exp004.FNTCConfig.load(args.config)
+    phases = tuple(p.strip() for p in args.phases.split(",") if p.strip())
+    unknown = set(phases) - set(exp004.PHASES)
+    if unknown:
+        raise SystemExit(f"unknown phases {sorted(unknown)}; valid: {exp004.PHASES}")
+    result = exp004.run_pipeline(
+        cfg, phases=phases, skip_existing=not args.force, make_figs=not args.no_figures
+    )
+    print(f"artifacts: {result['root']}")
+    print(f"figures: {result['figures']}")
+    return 0
+
+
+def _cmd_exp005(args: argparse.Namespace) -> int:
+    cfg = exp005.EXP005Config.load(args.config)
+    phases = tuple(p.strip() for p in args.phases.split(",") if p.strip())
+    unknown = set(phases) - set(exp005.PHASES)
+    if unknown:
+        raise SystemExit(f"unknown phases {sorted(unknown)}; valid: {exp005.PHASES}")
+    result = exp005.run_pipeline(
+        cfg, phases=phases, skip_existing=not args.force
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -54,8 +109,19 @@ def _cmd_trial(args: argparse.Namespace) -> int:
 
 
 def _cmd_publish(args: argparse.Namespace) -> int:
+    if args.exp == "exp004":
+        cfg4 = exp004.FNTCConfig.load(args.config)
+        copied = exp004.publish(cfg4, args.dest)
+        print(f"copied {len(copied)} files to {args.dest}")
+        return 0
+    if args.exp == "exp003":
+        cfg3 = exp003.PBRConfig.load(args.config)
+        copied = exp003.publish(cfg3, args.dest)
+        print(f"copied {len(copied)} files to {args.dest}")
+        return 0
     cfg = ExperimentConfig.load(args.config)
-    copied = exp001.publish(cfg, args.dest)
+    module = exp002 if args.exp == "exp002" else exp001
+    copied = module.publish(cfg, args.dest)
     print(f"copied {len(copied)} files to {args.dest}")
     return 0
 
@@ -75,6 +141,34 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--force", action="store_true", help="ignore archived results")
     p.set_defaults(func=_cmd_exp001)
 
+    p = sub.add_parser("exp002", help="run the EXP-002 pipeline (codecs / ablation / RD / dynamics)")
+    p.add_argument("--config", required=True)
+    p.add_argument("--phases", default="codecs,ablation,rdsweep,rdmain,long,dynamics")
+    p.add_argument("--no-figures", action="store_true")
+    p.add_argument("--force", action="store_true", help="ignore archived results")
+    p.set_defaults(func=_cmd_exp002)
+
+    p = sub.add_parser("exp003", help="run the EXP-003 multi-channel PBR pipeline")
+    p.add_argument("--config", required=True)
+    p.add_argument("--phases", default=",".join(exp003.PHASES))
+    p.add_argument("--no-figures", action="store_true")
+    p.add_argument("--force", action="store_true", help="ignore archived results")
+    p.set_defaults(func=_cmd_exp003)
+
+    p = sub.add_parser("exp004", help="run the EXP-004 FNTC reproduction & staged compression pipeline")
+    p.add_argument("--config", required=True)
+    p.add_argument("--phases", default=",".join(exp004.PHASES))
+    p.add_argument("--no-figures", action="store_true")
+    p.add_argument("--force", action="store_true", help="ignore archived results")
+    p.set_defaults(func=_cmd_exp004)
+
+    p = sub.add_parser("exp005", help="run the EXP-005 Decoder-Aware ASTC research pipeline")
+    p.add_argument("--config", required=True)
+    p.add_argument("--phases", default="phase1_diag,phase1_baselines")
+    p.add_argument("--no-figures", action="store_true")
+    p.add_argument("--force", action="store_true", help="ignore archived results")
+    p.set_defaults(func=_cmd_exp005)
+
     p = sub.add_parser("trial", help="run one trial (debugging)")
     p.add_argument("--config", required=True)
     p.add_argument("--signal", required=True)
@@ -87,10 +181,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     p = sub.add_parser("publish", help="copy aggregated tables/figures into reports/")
     p.add_argument("--config", required=True)
     p.add_argument("--dest", default="reports/exp001")
+    p.add_argument("--exp", default="exp001", choices=["exp001", "exp002", "exp003", "exp004"])
     p.set_defaults(func=_cmd_publish)
 
     args = parser.parse_args(argv)
     return int(args.func(args))
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

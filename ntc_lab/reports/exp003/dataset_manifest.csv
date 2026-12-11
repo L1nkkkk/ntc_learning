@@ -1,0 +1,13 @@
+material,category,is_synthetic_control,source,asset_id,license,source_url,maps,num_maps,num_channels,tensor_shape_256,raw_u8_kb_256,normal_post_norm_max_dev
+wood_098,wood,False,ambientCG,Wood098,CC0 1.0 Public Domain,https://ambientcg.com/view?id=Wood098,"albedo,normal,roughness,height",4,8,"(256, 256, 8)",512.0,2.220446049250313e-16
+stone_paving070,stone,False,ambientCG (via RTXNTC assets),PavingStones070,CC0 1.0 Public Domain,https://ambientcg.com/view?id=PavingStones070,"albedo,normal,roughness,ao,height",5,9,"(256, 256, 9)",576.0,2.220446049250313e-16
+brick_092,brick,False,ambientCG,Bricks092,CC0 1.0 Public Domain,https://ambientcg.com/view?id=Bricks092,"albedo,normal,roughness,ao,height",5,9,"(256, 256, 9)",576.0,2.220446049250313e-16
+metal_plates013,metal,False,ambientCG (via RTXNTC assets),MetalPlates013,CC0 1.0 Public Domain,https://ambientcg.com/view?id=MetalPlates013,"albedo,normal,roughness,metalness,ao,height",6,10,"(256, 256, 10)",640.0,2.220446049250313e-16
+fabric_084,fabric,False,ambientCG,Fabric084,CC0 1.0 Public Domain,https://ambientcg.com/view?id=Fabric084,"albedo,normal,roughness,ao,height",5,9,"(256, 256, 9)",576.0,2.220446049250313e-16
+leather_037,leather,False,ambientCG,Leather037,CC0 1.0 Public Domain,https://ambientcg.com/view?id=Leather037,"albedo,normal,roughness,height",4,8,"(256, 256, 8)",512.0,2.220446049250313e-16
+ground_068,ground,False,ambientCG (via FNTC assets),Ground068,CC0 1.0 Public Domain,https://ambientcg.com/view?id=Ground068,"albedo,normal,roughness,ao,height",5,9,"(256, 256, 9)",576.0,2.220446049250313e-16
+composite_rusty_metal,composite,False,Poly Haven,rusty_painted_metal,CC0 1.0 Public Domain,https://polyhaven.com/a/rusty_painted_metal,"albedo,normal,roughness,ao,height",5,9,"(256, 256, 9)",576.0,2.220446049250313e-16
+composite_planks037a,composite,False,ambientCG,Planks037A,CC0 1.0 Public Domain,https://ambientcg.com/view?id=Planks037A,"albedo,normal,roughness,metalness,ao,height",6,10,"(256, 256, 10)",640.0,2.220446049250313e-16
+ctrl_high_corr,synthetic_control,True,NTC-Lab Procedural Control,ctrl_high_corr,MIT (synthetic),internal,"albedo,attr_1,attr_2,attr_3",4,6,"(256, 256, 6)",384.0,
+ctrl_nonlinear_rel,synthetic_control,True,NTC-Lab Procedural Control,ctrl_nonlinear_rel,MIT (synthetic),internal,"albedo,attr_1,attr_2,attr_3",4,6,"(256, 256, 6)",384.0,
+ctrl_indep_matched,synthetic_control,True,NTC-Lab Procedural Control,ctrl_indep_matched,MIT (synthetic),internal,"albedo,attr_1,attr_2,attr_3",4,6,"(256, 256, 6)",384.0,

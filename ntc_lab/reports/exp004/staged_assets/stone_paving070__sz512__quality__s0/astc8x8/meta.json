@@ -1,0 +1,52 @@
+{
+  "format": "ntc_lab_fntc_v1",
+  "height": 512,
+  "width": 512,
+  "out_channels": 9,
+  "preset": "quality",
+  "activation": "hard_swish",
+  "mlp_hidden": 64,
+  "mlp_depth": 2,
+  "extra_const_one": false,
+  "output_clamp": "ste_01",
+  "quantize_bits": 8,
+  "quant_min": -0.498046875,
+  "quant_max": 0.5,
+  "grid_shapes": [
+    [
+      512,
+      512,
+      4
+    ],
+    [
+      512,
+      512,
+      4
+    ]
+  ],
+  "stage": "astc8x8",
+  "color_mode": "linear",
+  "astc_quality": "medium",
+  "astc_headers": [
+    {
+      "block_x": 8,
+      "block_y": 8,
+      "block_z": 1,
+      "width": 512,
+      "height": 512,
+      "depth": 1,
+      "payload_bytes": 65536,
+      "file_bytes": 65552
+    },
+    {
+      "block_x": 8,
+      "block_y": 8,
+      "block_z": 1,
+      "width": 512,
+      "height": 512,
+      "depth": 1,
+      "payload_bytes": 65536,
+      "file_bytes": 65552
+    }
+  ]
+}

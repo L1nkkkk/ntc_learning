@@ -1,0 +1,212 @@
+name: exp002_structure
+description: 'EXP-002：信号结构、归纳偏置与压缩效率。 在 EXP-001 的 4 个信号之上加入单一周期音（4/16/32/60 cycles/image）、
+  局部高频非平稳信号、二维 Chirp、硬边分段函数、重复图案+局部随机扰动， 以及 5 张真实材质灰度纹理（来自 references/ 的建筑渲染裁切）。 同时加入传统编码基线（稀疏
+  Fourier / DCT 截断 / Haar / db2 小波 / 低分辨率网格+双线性 / BC4）， 按“实际写盘载荷字节数”计量，与神经表达的 npz
+  载荷同口径比较。 所有新代码与产物位于 runs/exp002_structure 与 reports/exp002，EXP-001 保持不动。
+
+  '
+image_size:
+- 256
+- 256
+data_seed: 0
+signals: []
+models:
+- name: relu_mlp
+  params:
+    depth: 3
+- name: fourier_mlp
+  params:
+    num_freqs: 32
+    sigma: 10.0
+    depth: 3
+- name: siren
+  params:
+    omega0: 30.0
+    depth: 3
+- name: feature_grid
+  params:
+    grid_ratio: 0.9
+    grid_pref: resolution
+    head_depth: 1
+    per_level_scale: 2.0
+    init_scale: 0.1
+- name: grid_single_highres
+  params:
+    head_depth: 1
+- name: grid_single_channel
+  params:
+    channels: 4
+    head_depth: 1
+- name: grid_multires
+  params:
+    levels_range:
+    - 3
+    channels: 1
+    head_depth: 1
+- name: grid_uv_pe
+  params:
+    head_depth: 1
+- name: grid_fourier_pe
+  params:
+    posenc_freqs: 8
+    posenc_sigma: 8.0
+    head_depth: 1
+- name: grid_sine_head
+  params:
+    omega0: 30.0
+    head_depth: 1
+- name: grid_multires_linear
+  params:
+    levels_range:
+    - 3
+    channels: 1
+primary_budget: 4096
+budgets:
+- 1024
+- 2048
+- 4096
+- 8192
+seeds:
+- 0
+- 1
+sweep_seed: 99
+train:
+  optimizer: adam
+  lr: 0.001
+  steps: 6000
+  samples_per_step: null
+  lr_schedule: cosine
+  lr_min_ratio: 0.01
+  grad_clip: null
+  log_every: 25
+  eval_every: 500
+  device: cuda
+sweep: {}
+sensitivity: {}
+codec_signals:
+- smooth_lowfreq
+- highfreq_periodic
+- multifreq_mix
+- random_noise
+- tone_4cpi
+- tone_16cpi
+- tone_32cpi
+- tone_60cpi
+- local_highfreq
+- chirp_2d
+- chirp_radial
+- piecewise_edges
+- pattern_plus_noise
+- texture:marble_column
+- texture:stone_inscription
+- texture:stone_blocks
+- texture:stone_wall
+- texture:mossy_brick
+codec_budgets_bpp:
+- 0.25
+- 0.5
+- 1.0
+- 2.0
+- 4.0
+codec_primary_bpp: 2.0
+analytic_signals:
+- highfreq_periodic
+- tone_32cpi
+analytic_terms:
+- 1
+- 2
+- 3
+- 4
+- 8
+ablation_signals:
+- tone_32cpi
+- local_highfreq
+- chirp_radial
+- piecewise_edges
+- pattern_plus_noise
+- texture:stone_wall
+ablation_models:
+- grid_single_highres
+- grid_single_channel
+- grid_multires
+- grid_uv_pe
+- grid_fourier_pe
+- grid_sine_head
+- grid_multires_linear
+ablation_seeds:
+- 0
+ablation_hp:
+  default:
+    lr: 0.01
+    grid_lr_mult: 10.0
+rd_signals:
+- tone_32cpi
+- local_highfreq
+- chirp_radial
+- piecewise_edges
+- texture:stone_wall
+rd_models:
+- relu_mlp
+- fourier_mlp
+- siren
+- feature_grid
+rd_candidates:
+  relu_mlp:
+  - lr: 0.01
+  fourier_mlp:
+  - sigma: 10.0
+    num_freqs: 32
+    lr: 0.01
+  - sigma: 3.0
+    num_freqs: 32
+    lr: 0.01
+  siren:
+  - omega0: 30.0
+    lr: 0.0003
+  - omega0: 120.0
+    lr: 0.0001
+  - omega0: 240.0
+    lr: 0.0003
+  feature_grid:
+  - grid_ratio: 0.9
+    lr: 0.01
+    grid_lr_mult: 10.0
+  - grid_ratio: 0.75
+    lr: 0.01
+    grid_lr_mult: 10.0
+siren_signals:
+- highfreq_periodic
+siren_seeds:
+- 0
+- 1
+- 2
+- 3
+long_cells:
+- - highfreq_periodic
+  - siren
+- - tone_32cpi
+  - siren
+- - chirp_radial
+  - siren
+- - piecewise_edges
+  - feature_grid
+- - local_highfreq
+  - feature_grid
+- - texture:stone_wall
+  - feature_grid
+long_mult: 3
+dynamics_cells:
+- - highfreq_periodic
+  - relu_mlp
+- - highfreq_periodic
+  - siren
+- - highfreq_periodic
+  - feature_grid
+- - chirp_radial
+  - siren
+- - local_highfreq
+  - feature_grid
+- - texture:stone_wall
+  - feature_grid
+dynamics_eval_every: 250
+output_dir: runs

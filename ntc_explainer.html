@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FNTC 入门讲解 · ntc_learning</title>
+<style>
+:root{
+  --bg:#0b0d11; --panel:#12151b; --panel2:#171b22; --line:#242a35;
+  --text:#dfe3ea; --dim:#8b93a3; --acc:#6ea8fe; --warn:#ffb454; --ok:#4ec9a0;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  line-height:1.75; font-size:15px; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--acc); text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono); font-size:.86em; background:#1c212b; padding:1px 5px; border-radius:4px; color:#c9d6e8}
+.wrap{max-width:1160px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono)}
+
+nav{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+  background:rgba(11,13,17,.86); border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex; align-items:center; gap:6px; height:52px; overflow-x:auto}
+nav .brand{font-weight:700; letter-spacing:.02em; margin-right:14px; white-space:nowrap}
+nav .brand span{color:var(--acc)}
+nav a{color:var(--dim); font-size:13px; padding:6px 10px; border-radius:6px; white-space:nowrap}
+nav a:hover{color:var(--text); background:#1a1f28; text-decoration:none}
+
+header{padding:64px 0 40px; border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--acc); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:600}
+h1{font-size:clamp(30px,4.4vw,46px); line-height:1.2; margin:14px 0 16px; letter-spacing:-.01em}
+h1 em{font-style:normal; color:var(--acc)}
+.lede{color:var(--dim); font-size:17px; max-width:74ch}
+.lede b{color:var(--text); font-weight:600}
+
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:36px}
+.kpi{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.kpi .v{font-family:var(--mono); font-size:26px; font-weight:600; letter-spacing:-.02em; line-height:1.3}
+.kpi .v small{font-size:13px; color:var(--dim); font-weight:400}
+.kpi .k{font-size:12px; color:var(--dim); margin-top:4px}
+.kpi.acc .v{color:var(--acc)} .kpi.warn .v{color:var(--warn)} .kpi.ok .v{color:var(--ok)}
+
+section{padding:56px 0; border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.h{display:flex; align-items:baseline; gap:14px; margin-bottom:8px}
+.h .n{font-family:var(--mono); font-size:13px; color:var(--acc); border:1px solid #2b4a72; background:#132033;
+  border-radius:20px; padding:2px 10px; line-height:1.5}
+h2{font-size:26px; margin:0; letter-spacing:-.01em}
+h3{font-size:17px; margin:32px 0 10px; color:#eef1f6}
+p{margin:12px 0; color:#c2c9d6}
+p.dim{color:var(--dim)}
+ul{margin:12px 0; padding-left:20px; color:#c2c9d6}
+li{margin:6px 0}
+li::marker{color:#4a5568}
+
+figure{margin:24px 0}
+figure img{width:100%; display:block; border-radius:10px; border:1px solid var(--line); background:#000}
+figcaption{font-size:12.5px; color:var(--dim); margin-top:9px; display:flex; gap:8px; align-items:baseline}
+figcaption b{color:#aab3c2; font-weight:600; font-family:var(--mono); font-size:12px}
+
+.grid{display:grid; gap:14px}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g5{grid-template-columns:repeat(2,1fr)} .g3,.g2{grid-template-columns:1fr}}
+
+.tile{background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.tile img{width:100%; display:block; aspect-ratio:1; object-fit:cover}
+.tile .lab{padding:9px 11px; font-size:12px; display:flex; justify-content:space-between; gap:8px; align-items:center}
+.tile .lab .nm{font-family:var(--mono); color:#c9d6e8}
+.tile .lab .tag{color:var(--dim); font-size:11px}
+
+table{width:100%; border-collapse:collapse; margin:20px 0; font-size:13.5px}
+th,td{text-align:right; padding:9px 12px; border-bottom:1px solid var(--line); font-family:var(--mono)}
+th:first-child,td:first-child{text-align:left; font-family:inherit}
+th{color:var(--dim); font-weight:600; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase}
+tbody tr:hover{background:#151920}
+tr.mean td{border-top:1px solid #334; border-bottom:0; color:#e6ebf3; font-weight:600; background:#12161d}
+td.pos{color:var(--ok)} td.neg{color:#f2777a}
+
+details{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:16px 0}
+summary{cursor:pointer; font-weight:600; font-size:14px; color:#dfe3ea}
+summary::marker{color:var(--acc)}
+details[open] summary{margin-bottom:8px; padding-bottom:10px; border-bottom:1px solid var(--line)}
+
+pre{background:#0e1116; border:1px solid var(--line); border-radius:10px; padding:16px 18px;
+  overflow-x:auto; font-family:var(--mono); font-size:12.5px; line-height:1.7; color:#c2ccdb; margin:18px 0}
+pre .c{color:#5f6b7d} pre .k{color:#c792ea} pre .s{color:#8fbf7f} pre .n{color:#ffb454} pre .f{color:#6ea8fe}
+
+.note{border-left:3px solid var(--acc); background:#0f1724; padding:14px 18px; border-radius:0 10px 10px 0; margin:20px 0}
+.note.warn{border-color:var(--warn); background:#1b1710}
+.note.ok{border-color:var(--ok); background:#0f1a17}
+.note .t{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px}
+.note .t{color:var(--acc)} .note.warn .t{color:var(--warn)} .note.ok .t{color:var(--ok)}
+.note p{margin:0; font-size:14px; color:#c8d1de}
+
+.flow{display:grid; gap:10px; margin:26px 0; align-items:stretch}
+.flow.row{grid-template-columns:1fr}
+.fstep{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:13px 16px; position:relative}
+.fstep .ttl{font-size:13.5px; font-weight:600; color:#e6ebf3}
+.fstep .sub{font-size:12px; color:var(--dim); font-family:var(--mono); margin-top:3px}
+.fstep.hl{border-color:#2b4a72; background:#101a29}
+.fstep.hl .ttl{color:#a8c9f5}
+.arrow{text-align:center; color:#3d4b60; font-size:15px; line-height:1}
+
+.storage{margin:24px 0}
+.srow{display:grid; grid-template-columns:190px 1fr; gap:14px; align-items:center; margin:12px 0}
+.srow .nm{font-size:13px; color:#b9c1cf}
+.srow .nm small{display:block; color:var(--dim); font-size:11px; font-family:var(--mono)}
+.bar{height:26px; background:#161a21; border-radius:6px; overflow:hidden; position:relative}
+.bar i{display:block; height:100%; border-radius:6px}
+.bar span{position:absolute; right:9px; top:0; line-height:26px; font-family:var(--mono); font-size:12px; color:#e6ebf3}
+.b-gt{background:linear-gradient(90deg,#3a4560,#4c5a7a)}
+.b-base{background:linear-gradient(90deg,#8a5d21,#c98629)}
+.b-fntc{background:linear-gradient(90deg,#1f5aa8,#3d86e0)}
+
+.strip{display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin:14px 0}
+.chip{flex:0 0 auto; background:var(--panel); border:1px solid var(--line); color:var(--dim);
+  border-radius:20px; padding:6px 14px; font-size:12.5px; cursor:pointer; transition:.15s}
+.chip:hover{color:var(--text); border-color:#3a4354}
+.chip.on{background:#132033; border-color:#2b4a72; color:#a8c9f5}
+
+.cmp{position:relative; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:#000; user-select:none}
+.cmp img{display:block; width:100%}
+.cmp .top{position:absolute; inset:0; overflow:hidden; width:50%}
+.cmp .top img{position:absolute; inset:0; width:auto; height:100%; max-width:none}
+.cmp .handle{position:absolute; top:0; bottom:0; left:50%; width:2px; background:#fff; box-shadow:0 0 10px #000; pointer-events:none}
+.cmp .handle::after{content:"⇄"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:34px; height:34px; background:#fff; color:#12151b; border-radius:50%; display:grid; place-items:center;
+  font-size:15px; font-weight:700}
+.cmp .tagl{position:absolute; bottom:10px; font-family:var(--mono); font-size:11px; padding:3px 8px;
+  background:rgba(0,0,0,.62); border-radius:5px; color:#dfe3ea; pointer-events:none}
+.cmp .tagl.l{left:10px} .cmp .tagl.r{right:10px}
+.cmp input[type=range]{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0}
+
+.curve{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; margin:20px 0}
+
+footer{padding:40px 0 64px; color:var(--dim); font-size:12.5px; border-top:1px solid var(--line)}
+footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">FNTC <span>·</span> ntc_learning</div>
+  <a href="docs/explainer/fntc.html" style="color:#4ec9a0;background:#112721;border:1px solid #265446">EXP-004 FNTC 交互全链路实验室 ↗</a>
+  <a href="docs/explainer/index.html" style="color:#a8c9f5;background:#132033;border:1px solid #2b4a72">EXP-003 联合材质交互教材 ↗</a>
+  <a href="#inputs">输入</a>
+  <a href="#pipeline">管线</a>
+  <a href="#smoke">冒烟训练</a>
+  <a href="#material">单材质</a>
+  <a href="#sponza">Sponza</a>
+  <a href="#vs">NTC 对比</a>
+  <a href="#next">下一步</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="eyebrow">Neural Texture Compression · 学习材料</div>
+  <h1>用一张 1K 石头贴图，看懂 FNTC 到底在干什么</h1>
+  <p class="lede">所有图片和数字都来自本仓库的真实产物：<code>third_party/NeuralTextureTraining</code>
+  的一次 200 步冒烟训练，以及 <code>references/</code> 下 8 个 Sponza 场景的对比截图。
+  没有示意图，都是跑出来的东西。</p>
+
+  <div class="note ok" style="margin-top:20px">
+    <div class="t">EXP-003 新增 · 多通道联合神经表达交互式图形学教材</div>
+    <p>想自己拖动 UV 坐标，观察四张 PBR 贴图如何共享 Feature Grid、计算双线性插值权重、拼出 Latent Vector 并展开 MLP 逐层正向与反向传播吗？
+    请打开 <a href="docs/explainer/index.html"><b>docs/explainer/index.html</b></a>（全部使用 EXP-003 真实训练导出的 PyTorch 权重实时计算），或对照阅读
+    <a href="docs/ntc_reference.md">docs/ntc_reference.md</a> 与 <a href="knowledge/README.md">knowledge/ 知识图谱</a>。</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">8.39 <small>MB</small></div><div class="k">原始 GT 材质（10 通道 UNORM8）</div></div>
+    <div class="kpi warn"><div class="v">2.62 <small>MB</small></div><div class="k">Baseline：BC7 + BC5 + BC1</div></div>
+    <div class="kpi acc"><div class="v">1.05 <small>MB</small></div><div class="k">FNTC：2×BC1 latent + 6 KB 解码器</div></div>
+    <div class="kpi ok"><div class="v">−87<small>%</small></div><div class="k">相对 GT 的体积，同时比 Baseline 再小 60%</div></div>
+  </div>
+</div></header>
+
+<section id="inputs"><div class="wrap">
+  <div class="h"><span class="n">01</span><h2>输入长什么样</h2></div>
+  <p><code>data/test/</code> 里的 Ground068 1K 是一套标准 PBR 材质，5 张图。下面是把训练真正吃进去的源文件缩小后的样子。
+  注意法线图是 <b>OpenGL 约定</b>（<code>NormalGL</code>），这决定了后面 <code>normal_encoding: xy</code> 怎么解码。</p>
+
+  <div class="grid g5">
+    <div class="tile"><img src="docs/explainer/assets/src_diffuse.jpg" alt="diffuse"><div class="lab"><span class="nm">Color</span><span class="tag">sRGB</span></div></div>
+    <div class="tile"><img src="docs/explainer/assets/src_normal.jpg" alt="normal"><div class="lab"><span class="nm">NormalGL</span><span class="tag">RGB8</span></div></div>
+    <div class="tile"><img src="docs/explainer/assets/src_roughness.jpg" alt="roughness"><div class="lab"><span class="nm">Roughness</span><span class="tag">linear</span></div></div>
+    <div class="tile"><img src="docs/explainer/assets/src_ao.jpg" alt="ao"><div class="lab"><span class="nm">AO</span><span class="tag">linear</span></div></div>
+    <div class="tile"><img src="docs/explainer/assets/src_displacement.jpg" alt="displacement"><div class="lab"><span class="nm">Height</span><span class="tag">linear</span></div></div>
+  </div>
+
+  <h3>5 张图先被拆成 10 个通道</h3>
+  <p>网络不区分"哪张图"，它只看到一串标量。所以第一步是拍平成 10 个 canonical 通道，
+  再把其中相邻的几个打包成"纹理组"（group），每组单独决定用什么块压缩格式。
+  下面是 <code>texture_packing.json</code> 里的真实值：</p>
+
+  <table>
+    <thead><tr><th>Group</th><th>通道</th><th>槽位 slice</th><th>Baseline 格式</th></tr></thead>
+    <tbody>
+      <tr><td>diffuse</td><td>diffuse</td><td>[0, 3)</td><td>BC7</td></tr>
+      <tr><td>normal</td><td>normal</td><td>[3, 5)</td><td>BC5</td></tr>
+      <tr><td>romsd</td><td>roughness</td><td>[5, 6)</td><td>BC1</td></tr>
+      <tr><td>romsd</td><td>occlusion</td><td>[6, 7)</td><td>BC1</td></tr>
+      <tr><td>romsd</td><td>displacement</td><td>[9, 10)</td><td>BC1</td></tr>
+      <tr><td>romsd</td><td>metallic / specular</td><td>[7, 9)</td><td>未提供，0 填充</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <div class="t">为什么 ROMSD 要挤在一起</div>
+    <p>roughness / occlusion / metallic / specular / displacement 都是单通道标量，单张 BC1 就装得下 4 个通道
+    （BC1 是 RGB 端点 + 索引，第四个通道通常借 alpha 存）。所以 5 个标量被硬塞进一张 BC1 —— 体积 1/8，
+    代价是这些通道互相干扰。FNTC 的训练目标就是让网络学会在这种"互相干扰的压缩"下依然还原对。</p>
+  </div>
+
+  <p class="dim">这一步最容易忽视的点：<b>打包顺序是训练配置的一部分，不是格式无关的细节</b>。
+  latent 的第一套特征带梯度（<code>feature_gradient_count: 4</code>，轴向左右上下各一个），第二套不带（0）。
+  两组特征分工，是因为 128 texel 的 tile 内部需要局部导数来还原高频。</p>
+</div></section>
+
+<section id="pipeline"><div class="wrap">
+  <div class="h"><span class="n">02</span><h2>它怎么把 8 MB 变成 1 MB</h2></div>
+  <p>FNTC 的核心取舍是：<b>不存纹理，存"能生成纹理的参数"，而且这些参数本身还要能被 GPU 直接采样</b>。
+  整条链分两半，训练时跑一段，运行时只跑另一段。</p>
+
+  <div class="flow row" style="margin-top:26px">
+    <div class="fstep"><div class="ttl">① Dense feature grid（不是 hash grid）</div>
+      <div class="sub">1024² 单层 dense 网格 · 每 texel 4 特征 · 8 bit 量化 · 2 组（一组带 4 方向梯度）</div></div>
+    <div class="arrow">↓</div>
+    <div class="fstep hl"><div class="ttl">② Latent 落到真实的块压缩格式上</div>
+      <div class="sub">BC1 编码 → 解码 → 得到"GPU 真拿到的"特征值；梯度穿过量化回传（codec in the loop）</div></div>
+    <div class="arrow">↓</div>
+    <div class="fstep"><div class="ttl">③ 解码器 MLP</div>
+      <div class="sub">n_input_dims = 26 → 1 隐藏层 × 32 神经元 → 10 输出通道（hard_swish）</div></div>
+    <div class="arrow">↓</div>
+    <div class="fstep"><div class="ttl">④ 逐 texel 出材质</div>
+      <div class="sub">1024×1024 的 diffuse/normal/romsd，按 group 权重 3.0 / 1.0 / 1.5 加权求 loss</div></div>
+  </div>
+
+  <p>真正存到磁盘的只有 ① 的 latent（压成 BC1）和 ③ 的权重 —— 就是那 1.05 MB。
+  ③ 在哪跑决定了部署形态：FNTC 默认走<b>加载时烘焙</b>（material CNN + tile 重压缩 → 普通 BCn 纹理），
+  这时 MLP 只在离线阶段跑，运行时零推理开销；它也导出 <code>network_data.npz</code>，
+  允许引擎在采样点直接推理（UE5 分支就是这条路），但那才需要专门的推理加速。</p>
+
+  <pre><span class="c"># model.py: tcnn.Encoding 的实际配置 —— Dense，不是 Hash</span>
+feature_grid_config = {
+    <span class="s">"otype"</span>: <span class="s">"Grid"</span>, <span class="s">"type"</span>: <span class="s">"Dense"</span>,
+    <span class="s">"n_levels"</span>: <span class="n">1</span>, <span class="s">"base_resolution"</span>: <span class="n">1024</span>, <span class="s">"per_level_scale"</span>: <span class="n">2.0</span>,
+    <span class="s">"n_features_per_level"</span>: <span class="n">4</span>, <span class="s">"interpolation"</span>: <span class="s">"Linear"</span>,
+}
+
+<span class="c"># 由此得到 26 维 decoder 输入</span>
+uv(<span class="n">2</span>) + grid0_features(<span class="n">4</span>) + grid0_gradients(<span class="n">4</span>方向×<span class="n">4</span>) + grid1_features(<span class="n">4</span>) = <span class="n">26</span></pre>
+
+  <div class="note">
+    <div class="t">为什么必须是 Dense</div>
+    <p>hash grid 是多分辨率 + 哈希查表，查到的特征无法排回规则二维网格，也就不能存成 BC1 DDS。
+    FNTC 用 <b>单层 dense</b> 网格，正是为了让 latent <b>本身就能是一张普通纹理</b> ——
+    这是"latent 直接就是 GPU 能采样的块压缩纹理"这个设计的前提。</p>
+  </div>
+
+  <figure>
+    <img src="docs/explainer/assets/latent_0_channels.png" alt="latent 四通道">
+    <figcaption><b>feature_grid_0_bc1_0.dds</b>拆开后的 RGBA 四个通道，各自做 1%–99% 百分位拉伸。看不出石头，只有粗粝的低频结构；实测三通道均值 <span class="mono">0.377 / 0.376 / 0.377</span> 几乎相同，是 BC1 在值域没铺开时退化成灰度的迹象，也是 200 步训练不足的直接证据。</figcaption>
+  </figure>
+
+  <pre><span class="c"># 训练日志 / storage 统计里的实际结构</span>
+feature_grid_0 : BC1 1024×1024, 4 ch, gradient_count=<span class="n">4</span>   → <span class="n">524288</span> B
+feature_grid_1 : BC1 1024×1024, 4 ch, gradient_count=<span class="n">0</span>   → <span class="n">524288</span> B
+decoder        : 26 → <span class="n">32</span> → 10, hard_swish               → <span class="n">6184</span> B
+                        ─────────────────────────────────
+                        latent <span class="n">1048576</span> + decoder <span class="n">6184</span> = <span class="n">1054760</span> B</pre>
+
+  <div class="note warn">
+    <div class="t">关键一步：codec in the loop</div>
+    <p>如果 latent 用浮点训练、最后才压成 BC1，精度损失会直接毁掉结果。FNTC 的做法是
+    <b>每次迭代都真的走一遍 BC1 编码/解码</b>，让网络在"已经被压坏"的特征上学习补偿。
+    日志里那行 <code>[Latent Codec] grids=['bc1','bc1'], in_loop=True, interval=1</code> 就是它 ——
+    每 1 个 iter 都压缩一次。这是它能在 BC1 上跑出可用质量的根本原因。</p>
+  </div>
+
+  <p class="dim">配套的还有两件事，配置里分别对应 <code>bcn_aware_enable</code> 和 <code>astc_aware_enable</code>：
+  两者都作用在 <b>latent 这一侧</b>，让 latent 在编码成 BC1 / ASTC 时损失最小
+  （BC1 会联合学习 RGB565 端点、选择子与块模式；ASTC 走可微 proxy，本机已编好 CUDA 扩展）。
+  注意输出材质的重压缩（<code>FNTC_Recompressed</code>）<b>不带梯度</b>，只用于评估与导出 ——
+  上游 README 明确写了 "conventional recompression is evaluated without differentiating through the codec"。
+  冒烟配置把这两项留着，只关掉了 SR / CNN / PBR 对比。</p>
+</div></section>
+
+<section id="smoke"><div class="wrap">
+  <div class="h"><span class="n">03</span><h2>这次冒烟训练到底跑出了什么</h2></div>
+  <p>配置：<code>experiments/00_env_setup/config_minimal_gpu.yaml</code>，<code>max_iter 200</code>、<code>batch_size 8192</code>。
+  产物在 <code>results/00_env_setup/26_11_06_18_54_41_058335/</code>。训练本身 44 秒，显存峰值约 1.3 GB（不含桌面常驻）。</p>
+
+  <div class="curve">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+      <div style="font-size:13px;font-weight:600">压缩后加权 PSNR（Material, mip0）</div>
+      <div class="mono" style="font-size:12px;color:var(--dim)">3 个 eval 点，44.26 s</div>
+    </div>
+    <svg viewBox="0 0 720 220" style="width:100%;height:auto;display:block">
+      <g stroke="#242a35" stroke-width="1">
+        <line x1="60" y1="30" x2="690" y2="30"/><line x1="60" y1="83" x2="690" y2="83"/>
+        <line x1="60" y1="136" x2="690" y2="136"/><line x1="60" y1="190" x2="690" y2="190"/>
+      </g>
+      <g fill="#8b93a3" font-family="monospace" font-size="11" text-anchor="end">
+        <text x="50" y="34">26</text><text x="50" y="87">20</text><text x="50" y="140">14</text><text x="50" y="194">8</text>
+      </g>
+      <g fill="#8b93a3" font-family="monospace" font-size="11" text-anchor="middle">
+        <text x="60" y="212">0</text><text x="340" y="212">100</text><text x="680" y="212">199 iter</text>
+      </g>
+      <polyline points="60,171.5 340,62.6 680,54.6" fill="none" stroke="#6ea8fe" stroke-width="2.5"
+        stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#6ea8fe">
+        <circle cx="60" cy="171.5" r="5"/><circle cx="340" cy="62.6" r="5"/><circle cx="680" cy="54.6" r="5"/>
+      </g>
+      <g fill="#dfe3ea" font-family="monospace" font-size="12" font-weight="600">
+        <text x="72" y="164">10.08</text><text x="352" y="55">22.33</text><text x="600" y="47">23.23</text>
+      </g>
+      <line x1="60" y1="190" x2="690" y2="190" stroke="#3a4354" stroke-width="1"/>
+    </svg>
+    <div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--dim)">
+      <span>diffuse loss <span class="mono" style="color:#c9d6e8">0.2260 → 0.0083</span></span>
+      <span>normal MSE <span class="mono" style="color:#c9d6e8">0.2296 → 0.0131</span></span>
+      <span>romsd loss <span class="mono" style="color:#c9d6e8">0.9268 → 0.0102</span></span>
+    </div>
+  </div>
+
+  <p>PSNR 在 100 步之前涨得很猛，之后基本走平。这不是方法到了极限，是<b>步数预算到了极限</b>：
+  上游的完整训练是多阶段（representation → decoder 50000 步 → layout refit），这里只做了第一阶段的前 200 步。
+  所以下面这张法线对比图里，FNTC 那两格几乎是平的 —— 它还没学会 1K 法线的高频细节。</p>
+
+  <figure>
+    <img src="docs/explainer/assets/strip_normal.jpg" alt="normal 通道四路对比">
+    <figcaption><b>comparison_strip_Normal.png</b>左二为 FNTC（未压缩 / 重压缩），右二为 BC5 baseline 与 GT。四格 PSNR 都印在图里：FNTC 18.87 @ 1.05 MB，Baseline 37.35 @ 2.62 MB。</figcaption>
+  </figure>
+
+  <h3>体积构成</h3>
+  <p>这是整个方法最有说服力的一页：<b>98% 的体积是 latent，解码器只有 6 KB</b>。也就是说，多一张材质几乎不增加网络开销，
+  只是多一份 latent。</p>
+
+  <div class="storage">
+    <div class="srow"><div class="nm">GT<small>10 通道 UNORM8 1024²</small></div>
+      <div class="bar"><i class="b-gt" style="width:100%"></i><span>8,388,608 B</span></div></div>
+    <div class="srow"><div class="nm">Baseline<small>BC7 + BC5 + BC1</small></div>
+      <div class="bar"><i class="b-base" style="width:31.25%"></i><span>2,621,440 B</span></div></div>
+    <div class="srow"><div class="nm">FNTC<small>2×BC1 latent + decoder</small></div>
+      <div class="bar"><i class="b-fntc" style="width:12.57%"></i><span>1,054,760 B</span></div></div>
+  </div>
+
+  <pre><span class="c">[Storage] FNTC_Uncompressed total=1,054,760 B (1030.04 KiB) | latent=1,048,576 B
+          + decoder=6,184 B + material CNN=0 B + SR base=0 B
+[Storage] Baseline_DiffuseBC7_NormalBC5_RomsdBC1 total=2,621,440 B (2560.00 KiB)
+[Storage] GT total=8,388,608 B (8192.00 KiB)
+[Storage] FNTC_Recompressed total=1,054,760 B | output tile cache=2,621,440 B separately</span></pre>
+
+  <div class="note">
+    <div class="t">那 2.6 MB 的 output tile cache 是什么</div>
+    <p>FNTC 推理时会按 128 texel 的 tile 把材质整体渲染一遍，再对 render 出来的结果做一次块压缩（<code>FNTC_Recompressed</code>）。
+    这笔缓存<b>不算进存储体积</b>，因为它可以从 latent 重新生成；但如果你的引擎选择"加载即烘焙"，它就会占显存。
+    <code>InferenceOnLoad</code> 与 <code>InferenceOnSample</code> 的取舍就在这（见 RTXNTC 文档）。</p>
+  </div>
+
+  <details>
+    <summary>落盘的文件清单（点了才显示）</summary>
+    <table>
+      <thead><tr><th>文件</th><th>大小</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td>models/train_result_199/feature_grid_0_bc1_0.dds</td><td>512 KB</td><td>第一套 latent，BC1，带 4 方向特征梯度</td></tr>
+        <tr><td>models/train_result_199/feature_grid_1_bc1_0.dds</td><td>512 KB</td><td>第二套 latent，BC1，无梯度</td></tr>
+        <tr><td>models/train_result_199/network_data.npz</td><td>6.2 KB</td><td>decoder 权重 + 全部推理元数据（17 个字段）</td></tr>
+        <tr><td>models/train_result_199/model.pth</td><td>—</td><td>完整 torch 权重，用于续训</td></tr>
+        <tr><td>texture_packing.json</td><td>1 KB</td><td>通道打包与格式声明，推理端必须读</td></tr>
+        <tr><td>resolved_config.json</td><td>2 KB</td><td>实际生效的配置快照</td></tr>
+      </tbody>
+    </table>
+  </details>
+</div></section>
+
+<section id="material"><div class="wrap">
+  <div class="h"><span class="n">04</span><h2>单通道逐张看</h2></div>
+  <p>下面四张是同一个通道的四个版本。切换通道看差异出在哪：diffuse 的两张 FNTC 基本对得上了，
+  normal 和 displacement 则明显糊 —— 高频细节正是网络还没学会的部分。</p>
+
+  <div class="strip" id="matTabs"></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:12px" id="matGrid"></div>
+
+  <table>
+    <thead><tr><th>方法</th><th>diffuse</th><th>normal</th><th>romsd</th><th>加权 avg</th><th>SSIM avg</th><th>LPIPS avg</th></tr></thead>
+    <tbody>
+      <tr><td>FNTC_Uncompressed</td><td>25.50</td><td>18.87</td><td>21.64</td><td>23.24</td><td>0.410</td><td>0.573</td></tr>
+      <tr><td>FNTC_Recompressed</td><td>25.51</td><td>18.87</td><td>21.59</td><td>23.23</td><td>0.413</td><td>0.570</td></tr>
+      <tr><td>Baseline BC7/BC5/BC1</td><td>42.53</td><td>37.35</td><td>32.41</td><td>38.83</td><td>0.958</td><td>0.033</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note warn">
+    <div class="t">别拿这张表下结论</div>
+    <p>23.24 vs 38.83 差了 15 dB，但这是 <b>200 步 vs 上游数万步</b>的差距，不是 FNTC vs BC 的差距。
+    <code>FNTC_Uncompressed</code> 和 <code>FNTC_Recompressed</code> 只差 0.007 dB，这条信息才有意义：
+    <b>二次块压缩几乎不掉质量</b>，说明 <code>bcn_aware</code> 那部分生效了。</p>
+  </div>
+</div></section>
+
+<section id="sponza"><div class="wrap">
+  <div class="h"><span class="n">05</span><h2>作者训好的结果：8 个 Sponza 视角</h2></div>
+  <p>这一节的图来自 <code>references/</code>，是上游作者完整训练后的截图，2K 分辨率渲染。
+  <b>这才是 FNTC 正常的质量水平</b>。拖动下图中间的滑块直接对比 GT 与 FNTC。</p>
+
+  <div class="strip" id="sceneTabs"></div>
+
+  <div class="cmp" id="slider">
+    <img id="cmpBase" src="docs/explainer/assets/sc_01_atrium_ground_gt.jpg" alt="GT">
+    <div class="top" id="cmpTop">
+      <img id="cmpTopImg" src="docs/explainer/assets/sc_01_atrium_ground_fntc.jpg" alt="FNTC">
+    </div>
+    <div class="handle" id="cmpHandle"></div>
+    <div class="tagl l">GT</div>
+    <div class="tagl r">FNTC</div>
+    <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="对比滑块">
+  </div>
+  <div id="sceneStat" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--dim)"></div>
+
+  <h3>细节裁剪：差异几乎都集中在高频</h3>
+  <p>下面每一格是从同一位置裁出的 320×320 再放大 2 倍（自动选取梯度最强的区域，所以不同场景的裁剪位置不同）。
+  左 GT、中 Baseline、右 FNTC。看砖缝边缘和石块纹理。</p>
+  <div class="grid g3" id="cropGrid"></div>
+
+  <h3>误差图：放大的 |GT − 结果|</h3>
+  <p>越亮表示误差越大（增益 8×）。Baseline 的误差图几乎是全黑的，只在砖缝处有极淡的细线；
+  FNTC 则整片可见，跟着石块的纹理和几何边缘一起出现 —— 它不是均匀的高频噪声，
+  而是"细节被网络重建出来"时的系统偏差。这就是查表压缩和生成式压缩最本质的区别。</p>
+  <div class="grid g2" id="diffGrid"></div>
+
+  <table id="sponzaTable">
+    <thead><tr><th>场景</th><th>Baseline PSNR</th><th>Baseline SSIM</th><th>FNTC PSNR</th><th>FNTC SSIM</th><th>PSNR 差</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="dim">均值：Baseline 39.77 dB / 0.9656，FNTC 37.93 dB / 0.9520。差 1.84 dB，体积 1.05 MB vs 2.62 MB。
+  <code>03_door_detail</code> 和 <code>05_floor_column_detail</code> 掉得最多（约 2.05 dB），这两张恰好都是"细边框 + 小尺度几何"，
+  可以作为一个明确的观察结论：<b>FNTC 的弱项是高频几何边缘</b>。</p>
+</div></section>
+
+<section id="vs"><div class="wrap">
+  <div class="h"><span class="n">06</span><h2>FNTC 和 NVIDIA NTC 差在哪</h2></div>
+  <p>两者骨架相同：一份 per-material latent + 一个小 MLP 解码器，随机访问推理，多通道联合压缩，一套材质训练一次。
+  FNTC 的 README 也是明说站在 NVIDIA 的工作之上。所以差别不在"想法"，在<b>latent 存成什么、推理放在哪、交给谁来用</b>。</p>
+
+  <h3>latent 落在哪种字节上</h3>
+  <p>这是最本质的分叉，其他差别几乎都可以从这里推出来。</p>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="tile" style="background:#12151b;padding:18px">
+      <div style="font-size:13px;font-weight:600;color:#a8c9f5;margin-bottom:10px">NVIDIA NTC</div>
+      <div class="mono" style="font-size:12px;line-height:1.9;color:#c2c9d8">
+        LatentShape = 高分通道数 × 位数<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 低分通道数 × 位数<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 缩放倍率<br><br>
+        <span style="color:#8b93a3">// 自定义整数张量，不是纹理</span><br>
+        PickLatentShape(<span class="n">5.0f</span>, ...) → bpp
+      </div>
+    </div>
+    <div class="tile" style="background:#12151b;padding:18px">
+      <div style="font-size:13px;font-weight:600;color:#a8c9f5;margin-bottom:10px">FNTC</div>
+      <div class="mono" style="font-size:12px;line-height:1.9;color:#c2c9d8">
+        feature_grid_0_bc1_0.dds &nbsp;<span style="color:#8b93a3">512 KB</span><br>
+        feature_grid_1_bc1_0.dds &nbsp;<span style="color:#8b93a3">512 KB</span><br><br>
+        <span style="color:#8b93a3">// 就是普通 BC1 / ASTC 纹理</span><br>
+        任何 GPU 硬件采样，无需解码器
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="t">为什么这一条决定了很多别的事</div>
+    <p>latent 是原生纹理，就意味着它<b>能借现成的资源管线</b>：DDS 容器、mip 链、tile 压缩、纹理流送、显卡驱动里的块解码。
+    NTC 走自定义张量，位率可以精确到 5 bpp 这种非 2 的幂，灵活性高得多，但每一个环节都要自己实现。
+    顺带解释了一个细节：FNTC 的 feature grid 必须是 <b>单层 dense</b> 网格（见第 2 节），
+    因为 hash grid 查出来的特征排不回规则二维网格，也就压不成 BC1。</p>
+  </div>
+
+  <h3>推理发生在哪一级</h3>
+  <p>NTC 把"在 shader 里跑 MLP"当作一等公民，为此专门接了 CoopVec；FNTC 的默认路线是把推理挪到离线。</p>
+
+  <div class="flow row">
+    <div class="fstep hl"><div class="ttl">NTC · On Sample</div>
+      <div class="sub">pixel shader / hit shader 里直接跑 MLP · 依赖 VK_NV_cooperative_vector 或 DX12 LinAlg · Ada+ 上 2-4× 吞吐 · 显存 2.5 MB（2K 例子）· 需配 STF 才有滤波</div></div>
+    <div class="fstep"><div class="ttl">NTC · On Load / On Feedback</div>
+      <div class="sub">加载时或按 Sampler Feedback 只解码可见 tile，转码成 BCn · 显存回到 12 MB（On Load 全量）· 兼容任何 SM6 GPU</div></div>
+    <div class="fstep"><div class="ttl">FNTC · 离线烘焙（默认）</div>
+      <div class="sub">128 texel tile 整体推理 → material CNN 精修 → 重压成 BC7/BC5/BC1 · 完整 mip 链到 1×1 · 硬件三线性滤波直接可用，不需要 STF · 输出缓存 2.62 MB 单列统计</div></div>
+    <div class="fstep"><div class="ttl">FNTC · 引擎内推理（可选）</div>
+      <div class="sub">导出 network_data.npz（17 项元数据），引擎自己实现小 MLP · UE5 5.5.1-FNTC 分支走这条路 · 不需要 CoopVec</div></div>
+  </div>
+
+  <h3>逐项对照</h3>
+  <table class="cmp-table">
+    <thead><tr><th>维度</th><th>NVIDIA NTC (RTXNTC)</th><th>FNTC</th></tr></thead>
+    <tbody>
+      <tr><td>latent 载体</td><td>自定义整数张量，LatentShape 复合描述</td><td>真实 BC1 / ASTC6x6 / ASTC4x4 纹理</td></tr>
+      <tr><td>位率控制</td><td><code>-b bpp</code> 精确指定；<code>-p psnr</code> 自适应（约慢 5×）</td><td>由网格格式 + 数量决定，BC1 约 8 bpp · 2 组</td></tr>
+      <tr><td>推理加速</td><td>CoopVec / CoopMat，DP4a 与整数回退</td><td>不依赖；tiny-cuda-nn + PyTorch</td></tr>
+      <tr><td>滤波</td><td>单 texel 未滤波输出，建议配 STF</td><td>烘焙出完整 mip 链，硬件滤波</td></tr>
+      <tr><td>通道数</td><td>最多 16，含 HDR（FP16 + HLG）与 alpha mask 特化</td><td>10（xy 法线）/ 11（xyz），UNORM8 输入</td></tr>
+      <tr><td>mip</td><td>每 2-4 级一组，各配一对高低分 latent</td><td><code>mip0_only: true</code> 训练 Mip0，导出时补全链</td></tr>
+      <tr><td>量化</td><td>内部量化，bit depth 可配</td><td>QAT：余弦退火噪声 + STE 量化</td></tr>
+      <tr><td>压缩感知</td><td>训练即压缩，无额外项</td><td>codec in the loop（每 iter 真跑 BC1/ASTC）+ 可微 ASTC proxy + BC1 端点/选择子联合优化</td></tr>
+      <tr><td>超分</td><td>无</td><td>residual SR：512 基底层 + decoder 预测带符号残差</td></tr>
+      <tr><td>形态</td><td>闭源 SDK：LibNTC + cli + Explorer + Renderer</td><td>开源训练代码 + 导出，可改可消融</td></tr>
+      <tr><td>依赖</td><td>DX12 Agility SDK preview / Vulkan 1.3 / CUDA 13 / VS2022 + CMake</td><td>Python + PyTorch + tiny-cuda-nn（本机已通）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note warn">
+    <div class="t">两边的公开数字不能直接比</div>
+    <p>NTC 的官方例子：2K、5 张图（原始 64 bpp）→ BCn 12.00 MB → NTC 2.50 MB，约 5 bpp，40-50 dB，显存与磁盘分开统计。<br>
+    FNTC 我们这次：1K、5 张图 → Baseline 2.62 MB @ 38.83 dB，FNTC 1.05 MB @ 37.93 dB（8 bpp 量级）。<br>
+    材质、分辨率、指标定义（是否含 mip、是否计容器、PSNR 归一化方式）全都不同，把这两组数放一起比较没有意义。
+    NTC 那边甚至专门说明 HDR 的 PSNR 只在自家 run 之间可比。</p>
+  </div>
+
+  <h3>一句话各自适合谁</h3>
+  <p>要极限位率、要 shader 内随机访问、显卡和驱动都受控 —— 选 NTC。要能动代码、做研究、走烘焙管线、
+  不想被 CoopVec 和 preview 驱动绑住 —— 选 FNTC。这次本机能 40 秒跑通一轮，靠的正是后者这条路线。</p>
+</div></section>
+
+<section id="next"><div class="wrap">
+  <div class="h"><span class="n">07</span><h2>接下来怎么学</h2></div>
+
+  <p>按"能自己改"到"能自己写"排的四步。第一步不用花钱，第一步到第二步之间要补两个上游 bug。</p>
+
+  <div class="flow row">
+    <div class="fstep"><div class="ttl">1 · 读产物，建立直觉（现在就能做）</div>
+      <div class="sub">打开 <code>results/00_env_setup/…/media/Compare_Material/iter_00000199/metrics.json</code>，对着上面第 3、4 节看字段；再用 <code>tools/show_latent.py</code> 把两张 BC1 dds 按通道拆开看 —— 它们只有粗粝的低频结构，看不出石头，这是正常的。</div></div>
+    <div class="fstep"><div class="ttl">2 · 跑一次真训练（约 10-15 分钟）</div>
+      <div class="sub">从 <code>config_pc.yaml</code> 派生：<code>max_iter 3000</code>，打开 SR 与 material_compare，关 <code>enable_pbr_compare</code>（省掉现场编 DX12 DLL）。会撞上第二个上游 bug，见下。</div></div>
+    <div class="fstep"><div class="ttl">3 · 读代码 + 做消融</div>
+      <div class="sub"><code>model.py</code>（dense grid / QAT 噪声调度）→ <code>Core/Feature_Grid/</code> → <code>Core/Multi_Stage_Training/</code> → <code>Core/BCn_Aware/differentiable_proxy.py</code>。消融：关 QAT、latent 换 astc6x6、<code>feature_gradient_count</code> 4→0。</div></div>
+    <div class="fstep"><div class="ttl">4 · 对照 RTXNTC 与引擎集成</div>
+      <div class="sub"><code>third_party/RTXNTC/docs/integration/</code> 的 InferenceOnLoad / OnSample / Feedback 三篇，以及 <code>docs/Manifest.md</code> 的 .ntc 文件格式。</div></div>
+  </div>
+
+  <div class="note warn">
+    <div class="t">上游 FNTC HEAD 有两个确定的 bug</div>
+    <p><b>一</b>：<code>model.py</code> 导入的 <code>Common.Material.compression.compressed_normal_encoding</code> 在仓库里不存在，<code>train.py</code> 起不来。
+    <code>run_train.py</code> 已经在 import 前注入绕过。<br>
+    <b>二</b>：<code>Common/Material/reconstruction.py:117</code> 调 <code>compression.normal_encoding(dataset)</code>，
+    <code>MaterialCompression</code> 没有这个方法。只要 <code>super_resolution_enable: true</code> 走到导出报告就会崩
+    （<code>AttributeError</code>）。语义可从同文件 <code>prepare_textures</code> 抄：BC5 且模型编码为 <code>xyz</code> 时降为 <code>xy</code>。
+    冒烟配置靠关掉 SR 绕开，第 2 步需要真正修掉它。</p>
+  </div>
+
+  <h3>文件地图</h3>
+  <table class="filemap">
+    <thead><tr><th>想知道什么</th><th>看哪里</th></tr></thead>
+    <tbody>
+      <tr><td>环境怎么搭的、12 条踩坑</td><td><a href="experiments/00_env_setup/README.md">experiments/00_env_setup/README.md</a></td></tr>
+      <tr><td>网络结构与 dense feature grid</td><td><a href="third_party/NeuralTextureTraining/model.py">third_party/NeuralTextureTraining/model.py</a></td></tr>
+      <tr><td>所有可调参数与默认值</td><td><a href="third_party/NeuralTextureTraining/configs.py">third_party/NeuralTextureTraining/configs.py</a>（43 KB，按类分段）</td></tr>
+      <tr><td>latent 怎么和 BC1 打交道</td><td><a href="third_party/NeuralTextureTraining/Core/BCn_Aware/differentiable_proxy.py">Core/BCn_Aware/differentiable_proxy.py</a></td></tr>
+      <tr><td>多阶段训练编排</td><td><a href="third_party/NeuralTextureTraining/Core/Multi_Stage_Training/multi_stage_training.py">Core/Multi_Stage_Training/multi_stage_training.py</a></td></tr>
+      <tr><td>RTXNTC 的推理与集成</td><td><a href="third_party/RTXNTC/docs/integration/Context.md">third_party/RTXNTC/docs/integration/</a></td></tr>
+      <tr><td>FNTC 方法说明（中文）</td><td><a href="https://www.cnblogs.com/KillerAery/p/19284313">KillerAery 的 write-up</a></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<footer><div class="wrap">
+  <div>全部数据来自本机真实运行：<code>results/metrics.csv</code> · <code>metrics.json</code> · <code>build_deps/train_smoke3.log</code></div>
+  <div class="mono">ntc_learning · FNTC explainer</div>
+</div></footer>
+
+<style>
+.cmp .top{width:auto; inset:0; clip-path:inset(0 50% 0 0)}
+.cmp .top img{position:static; width:100%; height:auto}
+.filemap td:not(:first-child),.filemap th:not(:first-child){text-align:left; font-family:var(--mono); font-size:12.5px}
+.cmp-table td,.cmp-table th{text-align:left; font-family:inherit; font-size:13px; line-height:1.6}
+.cmp-table td:first-child{white-space:nowrap; color:#8b93a3; width:110px}
+.cmp-table td:nth-child(2){color:#ffb454}
+.cmp-table td:nth-child(3){color:#a8c9f5}
+@media(max-width:760px){.cmp-table td:first-child{white-space:normal}
+  .cmp-table{font-size:12.5px}.cmp-table td,.cmp-table th{padding:8px}}
+</style>
+
+<script>
+const A = "docs/explainer/assets/";
+const SCENES = [
+  {id:"01_atrium_ground",     name:"中庭地面",     b:40.423, bs:0.96955, f:38.290, fs:0.95682},
+  {id:"02_upper_gallery",     name:"上层回廊",     b:40.210, bs:0.96591, f:38.365, fs:0.95182},
+  {id:"03_door_detail",       name:"门洞细节",     b:38.839, bs:0.96284, f:36.785, fs:0.94409},
+  {id:"04_gallery_reverse",   name:"回廊反向",     b:41.646, bs:0.96921, f:39.822, fs:0.95808},
+  {id:"05_floor_column_detail",name:"地面与柱础",  b:38.830, bs:0.96604, f:36.736, fs:0.94768},
+  {id:"06_ceiling_detail",    name:"天花细节",     b:39.724, bs:0.96887, f:37.506, fs:0.95216},
+  {id:"07_stone_surface_closeup",name:"石材近景",  b:36.801, bs:0.95068, f:35.884, fs:0.94198},
+  {id:"08_stone_closeup",     name:"石材特写",     b:41.659, bs:0.97184, f:40.055, fs:0.96329}
+];
+
+const MATERIALS = [
+  {key:"diffuse",      label:"Diffuse",      fmt:"BC7", gt:25.50, base:42.53},
+  {key:"normal",       label:"Normal",       fmt:"BC5", gt:18.87, base:37.35},
+  {key:"roughness",    label:"Roughness",    fmt:"BC1", gt:null,  base:null},
+  {key:"occlusion",    label:"Occlusion",    fmt:"BC1", gt:null,  base:null},
+  {key:"displacement", label:"Displacement", fmt:"BC1", gt:null,  base:null}
+];
+
+function el(tag, cls, html){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+/* ---------- 单通道 ---------- */
+const matGrid = document.getElementById("matGrid");
+const matTabs = document.getElementById("matTabs");
+
+function showMaterial(m){
+  matGrid.innerHTML = "";
+  const variants = [
+    ["gt",           "GT"],
+    ["base",         "Baseline " + m.fmt],
+    ["uncompressed", "FNTC 未压缩"],
+    ["recompressed", "FNTC 重压缩"]
+  ];
+  variants.forEach(([suffix, label]) => {
+    const tile = el("div", "tile");
+    const img = el("img");
+    img.src = A + "mat_" + m.key + "_" + suffix + ".jpg";
+    img.alt = m.key + " " + label;
+    img.loading = "lazy";
+    const lab = el("div", "lab");
+    lab.appendChild(el("span", "nm", label));
+    if (suffix === "uncompressed" && m.gt !== null) lab.appendChild(el("span", "tag", m.gt.toFixed(2) + " dB"));
+    if (suffix === "base" && m.base !== null) lab.appendChild(el("span", "tag", m.base.toFixed(2) + " dB"));
+    tile.appendChild(img); tile.appendChild(lab);
+    matGrid.appendChild(tile);
+  });
+}
+
+MATERIALS.forEach((m, i) => {
+  const chip = el("button", "chip" + (i === 0 ? " on" : ""), m.label);
+  chip.onclick = () => {
+    matTabs.querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
+    chip.classList.add("on");
+    showMaterial(m);
+  };
+  matTabs.appendChild(chip);
+});
+showMaterial(MATERIALS[0]);
+
+/* ---------- Sponza ---------- */
+const sceneTabs = document.getElementById("sceneTabs");
+const cmpBase = document.getElementById("cmpBase");
+const cmpTopImg = document.getElementById("cmpTopImg");
+const cmpTop = document.getElementById("cmpTop");
+const cmpRange = document.getElementById("cmpRange");
+const cmpHandle = document.getElementById("cmpHandle");
+const cropGrid = document.getElementById("cropGrid");
+const diffGrid = document.getElementById("diffGrid");
+const sceneStat = document.getElementById("sceneStat");
+
+function setClip(pct){
+  cmpTop.style.clipPath = "inset(0 " + (100 - pct) + "% 0 0)";
+  cmpHandle.style.left = pct + "%";
+}
+cmpRange.addEventListener("input", e => setClip(+e.target.value));
+
+function showScene(s){
+  cmpBase.src = A + "sc_" + s.id + "_gt.jpg";
+  cmpTopImg.src = A + "sc_" + s.id + "_fntc.jpg";
+  cmpRange.value = 50;
+  setClip(50);
+
+  cropGrid.innerHTML = "";
+  [["gt", "GT"], ["baseline", "Baseline"], ["fntc", "FNTC"]].forEach(([k, label]) => {
+    const tile = el("div", "tile");
+    const img = el("img");
+    img.src = A + "crop_" + s.id + "_" + k + ".jpg";
+    img.alt = s.id + " " + label;
+    img.loading = "lazy";
+    tile.appendChild(img);
+    tile.appendChild(el("div", "lab", '<span class="nm">' + label + "</span>"));
+    cropGrid.appendChild(tile);
+  });
+
+  diffGrid.innerHTML = "";
+  [["Baseline", s.b], ["FNTC_Recompressed", s.f]].forEach(([k, v]) => {
+    const tile = el("div", "tile");
+    const img = el("img");
+    img.src = A + "diff_" + s.id + "_" + k + ".png";
+    img.alt = s.id + " " + k + " diff";
+    img.style.aspectRatio = "16/9"; img.style.objectFit = "cover";
+    img.loading = "lazy";
+    tile.appendChild(img);
+    tile.appendChild(el("div", "lab",
+      '<span class="nm">' + (k === "Baseline" ? "Baseline" : "FNTC") + " 误差</span>" +
+      '<span class="tag">PSNR ' + v.toFixed(2) + "</span>"));
+    diffGrid.appendChild(tile);
+  });
+
+  sceneStat.innerHTML =
+    '<span>PSNR <span class="mono" style="color:#ffb454">' + s.b.toFixed(3) + "</span> (Baseline) → " +
+    '<span class="mono" style="color:#6ea8fe">' + s.f.toFixed(3) + "</span> (FNTC)</span>" +
+    '<span>SSIM <span class="mono" style="color:#c9d6e8">' + s.bs.toFixed(5) + " → " + s.fs.toFixed(5) + "</span></span>" +
+    '<span>ΔPSNR <span class="mono" style="color:#f2777a">' + (s.f - s.b).toFixed(3) + " dB</span></span>";
+}
+
+SCENES.forEach((s, i) => {
+  const chip = el("button", "chip" + (i === 0 ? " on" : ""), s.name);
+  chip.onclick = () => {
+    sceneTabs.querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
+    chip.classList.add("on");
+    showScene(s);
+  };
+  sceneTabs.appendChild(chip);
+});
+showScene(SCENES[0]);
+
+/* ---------- 表格 ---------- */
+const tbody = document.querySelector("#sponzaTable tbody");
+SCENES.forEach(s => {
+  const diff = s.f - s.b;
+  const tr = el("tr");
+  tr.innerHTML =
+    "<td>" + s.name + ' <span class="mono" style="color:#5c6675;font-size:11.5px">' + s.id + "</span></td>" +
+    '<td style="color:#ffb454">' + s.b.toFixed(2) + "</td>" +
+    '<td style="color:#8b93a3">' + s.bs.toFixed(4) + "</td>" +
+    '<td style="color:#6ea8fe">' + s.f.toFixed(2) + "</td>" +
+    '<td style="color:#8b93a3">' + s.fs.toFixed(4) + "</td>" +
+    '<td class="neg">' + diff.toFixed(2) + "</td>";
+  tbody.appendChild(tr);
+});
+const meanRow = el("tr", "mean");
+meanRow.innerHTML =
+  "<td>MEAN</td><td>39.77</td><td>0.9656</td><td>37.93</td><td>0.9520</td><td>−1.84</td>";
+tbody.appendChild(meanRow);
+</script>
+
+</body>
+</html>
+

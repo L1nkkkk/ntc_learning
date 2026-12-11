@@ -18,6 +18,8 @@ dependencies = [
 [project.optional-dependencies]
 # Used only to cross-check our own SSIM implementation in tests/validation.
 validation = ["scikit-image>=0.24", "pytest>=8.0"]
+# Real hardware-standard BC1/BC4/BC5/BC7 block compression baselines for EXP-003.
+bcn = ["ispc-texcomp==1.0.1", "texture2ddecoder==1.0.6"]
 
 [project.scripts]
 ntc-lab = "ntc_lab.cli:main"

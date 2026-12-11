@@ -52,10 +52,17 @@ def load_field(name: str, height: int = 256, width: int = 256, seed: int = 0) ->
 
     * a registered synthetic signal (`smooth_lowfreq`, ...) is generated;
     * `image:<path>` loads a real image, converts it to grayscale and resizes it
-      to (height, width) with bicubic interpolation.
+      to (height, width) with bicubic interpolation;
+    * `texture:<name>` loads one of the registered real material crops
+      (see `ntc_lab.data.structures.TEXTURES`).
     """
     if name.startswith("image:"):
         return load_image_field(name[len("image:") :], height, width)
+    if name.startswith("texture:"):
+        from .structures import load_texture
+
+        texture = name[len("texture:") :]
+        return Field(name=texture, image=load_texture(texture, height, width))
     return Field(name=name, image=make_signal(name, height=height, width=width, seed=seed))
 
 

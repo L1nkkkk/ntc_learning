@@ -1,0 +1,8 @@
+model,levels,base_res,channels,resolutions,finest_res,grid_nyquist_cpi,grid_scalars,head_width,head_depth,head_scalars,pe_scalars,scalars,decoder_params,grid_share
+grid_fourier_pe,1,60,1,[60],60,30.0,3600,25,1,476,16,4092,476,0.8797653958944281
+grid_multires,3,13,1,"[13, 26, 52]",52,26.0,3549,109,1,546,0,4095,546,0.8666666666666667
+grid_multires_linear,3,13,1,"[13, 26, 52]",52,26.0,3549,0,0,4,0,3553,4,0.9988741908246552
+grid_sine_head,1,60,1,[60],60,30.0,3600,165,1,496,0,4096,496,0.87890625
+grid_single_channel,1,30,4,[30],30,15.0,3600,82,1,493,0,4093,493,0.8795504519912045
+grid_single_highres,1,60,1,[60],60,30.0,3600,165,1,496,0,4096,496,0.87890625
+grid_uv_pe,1,60,1,[60],60,30.0,3600,99,1,496,0,4096,496,0.87890625

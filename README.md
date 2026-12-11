@@ -34,6 +34,9 @@ git -C third_party/RTXNTC submodule update --init --recursive
 python tools/compare.py --diff results/diff
 ```
 
+学习入口：[ntc_explainer.html](ntc_explainer.html) —— 带真实训练产物与 Sponza 对比图的图文讲解，
+浏览器直接双击打开。图片素材由 `tools/make_explainer_assets.py` 从 `references/` 与 `results/` 生成。
+
 ## Learning path
 
 1. Read the FNTC write-up: https://www.cnblogs.com/KillerAery/p/19284313

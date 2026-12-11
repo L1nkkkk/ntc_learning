@@ -26,6 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 from .base import MODEL_REGISTRY, MLP
 from .budget import grid_scalars, solve_grid_config, solve_width
@@ -40,6 +41,7 @@ class FeatureGrid2D(nn.Module):
         per_level_scale: float = 2.0,
         init_scale: float = 0.1,
         seed: int = 0,
+        use_grid_sample: bool = False,
     ) -> None:
         super().__init__()
         gen = torch.Generator().manual_seed(int(seed))
@@ -51,8 +53,19 @@ class FeatureGrid2D(nn.Module):
         self.grids = nn.ParameterList(grids)
         self.resolutions = [int(g.shape[0]) for g in grids]
         self.channels = int(channels)
+        self.use_grid_sample = bool(use_grid_sample)
 
     def forward(self, coords: torch.Tensor) -> torch.Tensor:
+        if self.use_grid_sample:
+            grid_xy = coords.view(1, 1, -1, 2)
+            feats = []
+            for grid in self.grids:
+                g4 = grid.permute(2, 0, 1).unsqueeze(0)
+                out = F.grid_sample(
+                    g4, grid_xy, mode="bilinear", padding_mode="border", align_corners=True
+                )
+                feats.append(out.squeeze(0).squeeze(1).t())
+            return torch.cat(feats, dim=-1)
         feats = []
         for grid in self.grids:
             res = grid.shape[0]

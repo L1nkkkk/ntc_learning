@@ -1,0 +1,11 @@
+{
+  "rtxntc_available_locally": false,
+  "rtxntc_source_path": "C:\\Users\\linkkzhu\\Desktop\\Projs\\ntc_learning\\third_party\\RTXNTC",
+  "empty_external_submodules": [
+    "donut",
+    "implot",
+    "lodepng",
+    "optix"
+  ],
+  "reason": "third_party/RTXNTC is source-only with empty uninitialized submodules (donut, implot, lodepng, optix) and requires CMake build with Donut, AgilitySDK NuGet, DirectStorage, OptiX, and DXC/Slang shaders. Prebuilt ntc-cli.exe does not exist in workspace. Per scientific fidelity constraints, no unverified RTXNTC numbers are fabricated."
+}

@@ -6,7 +6,7 @@ import math
 import random
 import time
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Callable, Dict, List, Optional
 
 import numpy as np
 import torch
@@ -77,7 +77,14 @@ def train_model(
     values: torch.Tensor,
     spec: TrainSpec,
     seed: int,
+    on_eval: Optional[Callable[[int, torch.Tensor], None]] = None,
 ) -> TrainOutcome:
+    """Fit one image. `on_eval(step, pred)` is called after every full evaluation.
+
+    The callback exists so that EXP-002 can record per-band error energy *during*
+    training without duplicating the training loop; the default (`None`) keeps the
+    EXP-001 behaviour bit-for-bit identical.
+    """
     device = torch.device(spec.device)
     model = model.to(device)
     coords = coords.to(device)
@@ -102,6 +109,8 @@ def train_model(
             history["eval_step"].append(step)
             history["eval_mse"].append(float(F.mse_loss(pred, values).item()))
             history["eval_psnr"].append(_clamped_psnr(pred, values))
+            if on_eval is not None:
+                on_eval(step, pred)
         model.train()
 
     # Warm-up (excluded from the timer): loads CUDA kernels and allocates buffers.

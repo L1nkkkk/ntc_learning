@@ -35,6 +35,23 @@ def git_commit() -> str:
         return "unknown"
 
 
+_UNSAFE_CHARS = str.maketrans({c: "-" for c in ':\\/*?"<>|'})
+
+
+def safe_dirname(name: str) -> str:
+    """A Windows-safe directory name for a trial id.
+
+    Signal names may contain ':' (`texture:stone_wall`) or other characters that are
+    legal in a string but not in a Windows path.  Only the *directory* is sanitised;
+    the archived `trial_id` keeps its original spelling.
+    """
+    return name.translate(_UNSAFE_CHARS).rstrip(" .")
+
+
+def trial_dir(out_dir: Path, trial: Trial) -> Path:
+    return Path(out_dir) / safe_dirname(trial.trial_id)
+
+
 def env_info() -> Dict[str, Any]:
     info: Dict[str, Any] = {
         "python": sys.version.split()[0],
@@ -77,7 +94,7 @@ def history_frame(history: Dict[str, List[float]]) -> pd.DataFrame:
 
 def run_trial(trial: Trial, out_dir: Path, skip_existing: bool = True) -> Dict[str, Any]:
     """Train one model on one signal and archive everything under out_dir/trial_id."""
-    trial_dir = Path(out_dir) / trial.trial_id
+    trial_dir = Path(out_dir) / safe_dirname(trial.trial_id)
     metrics_path = trial_dir / "metrics.json"
     if skip_existing and metrics_path.exists():
         with open(metrics_path, "r", encoding="utf-8") as fh:
