@@ -1,0 +1,107 @@
+name: exp006_rd_optimization
+description: >
+  EXP-006: Systematic Rate-Distortion Optimization for FNTC.
+  Phased execution:
+    - Task 0: Unified accounting (exact per-material param count 72/81/90, FP16/FP32, GPU vs package,
+              Mip 0 vs Mip Chain, Zlib-9, 4 PSNR definitions) & verified M6 regeneration.
+    - Phase 1: Task 1 (Asymmetric 14x14 ASTC block allocation + adaptive predictor),
+               Task 3 (9-way latent transform mechanism ablation + real-ASTC Givens/ES/Cayley/Random search),
+               Task 4 (Iterative alternating ASTC block <-> decoder optimization 1,2,4,8,16 rounds).
+    - Phase 2: Task 2 (8 feature grid resolution pairs x ASTC block size equal-rate tradeoff),
+               Task 6 (Track A & Track B lightweight decoders under full ASTC + M6 pipeline).
+    - Phase 3: Task 5 (Direct legal 128-bit ASTC block endpoint/weight/mode fine-tuning from M6).
+    - Phase 4: Task 7 (Multi-scale & per-mip ASTC feature optimization for Mip 0..4 & trilinear),
+               Task 8 & 9 (Automatic FNTC Optimizer + Fast/Balanced/MaxQ presets + full 6+3 material validation),
+               Task 10 (Interactive EXP-006 Lab + figures + REPORT.md).
+
+pbr_root: ../datasets/pbr_exp003
+exp004_root: runs/exp004_fntc
+exp005_root: runs/exp005_decoder_aware_astc
+output_dir: runs
+data_seed: 0
+
+phase1_materials:
+  - stone_paving070
+  - composite_rusty_metal
+  - ground_068
+
+all_materials:
+  - ground_068
+  - stone_paving070
+  - brick_092
+  - fabric_084
+  - composite_rusty_metal
+  - metal_plates013
+
+# Unseen held-out materials for §13 Extended Validation (never used in hyperparam/config selection)
+unseen_materials:
+  - wood_098
+  - leather_037
+  - composite_planks037a
+
+seeds: [0, 1, 2]
+astc_quality: medium
+
+# Exact 14 legal 2D ASTC formats from Task 1.1
+all_14_astc_blocks:
+  - "4x4"
+  - "5x4"
+  - "5x5"
+  - "6x5"
+  - "6x6"
+  - "8x5"
+  - "8x6"
+  - "8x8"
+  - "10x5"
+  - "10x6"
+  - "10x8"
+  - "10x10"
+  - "12x10"
+  - "12x12"
+
+# Exact 8 resolution pairs from Task 2: (grid0_scale, grid1_scale)
+resolution_pairs:
+  - [1.0, 1.0]
+  - [1.0, 0.75]
+  - [1.0, 0.5]
+  - [1.0, 0.25]
+  - [0.75, 0.75]
+  - [0.75, 0.5]
+  - [0.5, 0.5]
+  - [0.5, 0.25]
+
+main_configs:
+  - {name: perf_512_8x8, size: 512, preset: performance, block: "8x8"}
+  - {name: perf_512_6x6, size: 512, preset: performance, block: "6x6"}
+  - {name: qual_512_6x6, size: 512, preset: quality, block: "6x6"}
+
+ext_configs:
+  - {name: perf_1024_6x6, size: 1024, preset: performance, block: "6x6"}
+
+train_by_size:
+  512:
+    steps: 3500
+    samples_per_step: 16384
+    lr_grid0: 0.005
+    lr_grid1: 0.010
+    lr_decoder: 0.005
+    lr_schedule: cosine
+    lr_min_ratio: 0.05
+    subpixel_enable: true
+    subpixel_ratio: 0.5
+    subpixel_jitter: 0.5
+    eval_every: 1750
+    log_every: 350
+  1024:
+    steps: 4500
+    samples_per_step: 32768
+    lr_grid0: 0.005
+    lr_grid1: 0.010
+    lr_decoder: 0.005
+    lr_schedule: cosine
+    lr_min_ratio: 0.05
+    subpixel_enable: true
+    subpixel_ratio: 0.5
+    subpixel_jitter: 0.5
+    eval_every: 2250
+    log_every: 450

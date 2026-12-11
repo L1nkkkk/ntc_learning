@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import List, Optional
 
-from . import envcheck, exp001, exp002, exp003, exp004, exp005, runner
+from . import envcheck, exp001, exp002, exp003, exp004, exp005, exp006, runner
 from .config import ExperimentConfig, Trial
 
 
@@ -81,6 +81,21 @@ def _cmd_exp005(args: argparse.Namespace) -> int:
         raise SystemExit(f"unknown phases {sorted(unknown)}; valid: {exp005.PHASES}")
     result = exp005.run_pipeline(
         cfg, phases=phases, skip_existing=not args.force
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_exp006(args: argparse.Namespace) -> int:
+    cfg = exp006.EXP006Config.load(args.config)
+    phases = tuple(p.strip() for p in args.phases.split(",") if p.strip())
+    unknown = set(phases) - set(exp006.PHASES)
+    if unknown:
+        raise SystemExit(f"unknown phases {sorted(unknown)}; valid: {exp006.PHASES}")
+    mats = [m.strip() for m in args.materials.split(",") if m.strip()] if args.materials else None
+    seeds = [int(s.strip()) for s in args.seeds.split(",") if s.strip()] if args.seeds else None
+    result = exp006.run_pipeline(
+        cfg, phases=phases, materials=mats, seeds=seeds, skip_existing=not args.force
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
@@ -168,6 +183,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--no-figures", action="store_true")
     p.add_argument("--force", action="store_true", help="ignore archived results")
     p.set_defaults(func=_cmd_exp005)
+
+    p = sub.add_parser("exp006", help="run the EXP-006 systematic FNTC rate-distortion optimization pipeline")
+    p.add_argument("--config", required=True)
+    p.add_argument("--phases", default="task0_baseline,phase1_rate,phase1_latent,phase1_alt")
+    p.add_argument("--materials", default="", help="comma-separated materials override (default: phase1_materials)")
+    p.add_argument("--seeds", default="", help="comma-separated seeds override (default: 0)")
+    p.add_argument("--force", action="store_true", help="ignore archived results")
+    p.set_defaults(func=_cmd_exp006)
 
     p = sub.add_parser("trial", help="run one trial (debugging)")
     p.add_argument("--config", required=True)

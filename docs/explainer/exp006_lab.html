@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP-006 Optimization Lab · FNTC 系统性率失真优化实验室</title>
+<style>
+:root{
+  --bg:#0b0d11; --panel:#12151b; --panel2:#171b22; --line:#242a35;
+  --text:#dfe3ea; --dim:#8b93a3; --acc:#6ea8fe; --warn:#ffb454; --ok:#4ec9a0; --neg:#f2777a;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.55;font-size:13.5px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+code,.mono{font-family:var(--mono)}
+.wrap{max-width:1380px;margin:0 auto;padding:0 22px}
+.dim{color:var(--dim)}
+
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(11,13,17,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:14px}
+nav .brand{font-weight:700;white-space:nowrap}
+nav .brand span{color:var(--ok)}
+nav .links{display:flex;gap:11px;font-size:12.2px;flex-wrap:wrap;align-items:center}
+nav .links a{color:var(--dim)} nav .links a:hover{color:var(--text)}
+
+header{padding:20px 0 12px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--ok);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(20px,2.7vw,29px);margin:5px 0 6px}
+.lede{color:var(--dim);max-width:100ch;margin:0;font-size:13px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.tab-btn{background:#0e1116;border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s}
+.tab-btn:hover{color:var(--text);border-color:#3a4354}
+.tab-btn.on{background:#122521;border-color:#265b4c;color:#9de8cf}
+
+.page{display:none;flex-direction:column;gap:14px;padding:10px 0 50px}
+.page.on{display:flex}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 15px}
+.tb-g{display:flex;flex-direction:column;gap:4px}
+.tb-g label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:600}
+.tb-g select,.tb-g input[type=range],.tb-btn{background:#0e1116;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:12.5px}
+.tb-btn{cursor:pointer;font-weight:600} .tb-btn:hover{border-color:var(--ok);color:#fff}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.badge{font-family:var(--mono);font-size:11px;border-radius:12px;padding:2px 8px}
+.badge.real{background:#112721;color:var(--ok);border:1px solid #265446}
+.badge.sim{background:#291f10;color:var(--warn);border:1px solid #6b4b1c}
+.badge.warn{background:#2d1619;color:var(--neg);border:1px solid #6b2931}
+
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.kpi-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.kpi{background:#0e1116;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.kpi .k{font-size:11px;color:var(--dim)}
+.kpi .v{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--acc);margin-top:2px;overflow-wrap:anywhere;line-height:1.3}
+@media(max-width:980px){.split2,.split3{grid-template-columns:1fr}}
+
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:var(--mono)}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-weight:600;background:#0e1116;position:sticky;top:0}
+tr.hl td{background:#122521;color:#bcf3e0;font-weight:600}
+
+.img-row{display:flex;gap:10px;flex-wrap:wrap}
+.img-box{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0e1116;border:1px solid var(--line);border-radius:8px;padding:8px}
+.img-box img{width:180px;height:180px;border-radius:5px;border:1px solid #262d3a;object-fit:cover}
+.img-box small{font-size:11px;color:var(--dim);font-family:var(--mono)}
+canvas{background:#0b0e14;border:1px solid var(--line);border-radius:8px;max-width:100%}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="brand">NTC-Lab · <span>EXP-006 RD Optimization Lab</span></div>
+    <div class="links">
+      <a href="exp005_lab.html">← EXP-005 Lab</a>
+      <a href="#" onclick="switchPage('A');return false">Page A · Rate Alloc</a>
+      <a href="#" onclick="switchPage('B');return false">Page B · Latent Transform</a>
+      <a href="#" onclick="switchPage('C');return false">Page C · Alternating Opt</a>
+      <a href="#" onclick="switchPage('D');return false">Page D · 128-bit ASTC Block</a>
+      <a href="#" onclick="switchPage('E');return false">Page E · Decoders A/B</a>
+      <a href="#" onclick="switchPage('F');return false">Page F · Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">EXP-006 · Systematic Rate-Distortion Optimization (Real astcenc v5.3.0 Bitstreams)</div>
+    <h1>FNTC 系统性率失真优化交互实验室</h1>
+    <p class="lede">
+      全页严格使用真实测得数据（<code>exp006_data.js</code>）驱动；未实际测试的分辨率 / Block 组合仅展示精确理论存储载荷，绝不外推或伪造 PSNR。
+      <span id="simNote" class="badge sim">Loading...</span>
+    </p>
+    <div class="tabs">
+      <button class="tab-btn on" data-page="A" onclick="switchPage('A')">A · Rate Allocation Explorer</button>
+      <button class="tab-btn" data-page="B" onclick="switchPage('B')">B · Latent Transformation</button>
+      <button class="tab-btn" data-page="C" onclick="switchPage('C')">C · Alternating Optimization</button>
+      <button class="tab-btn" data-page="D" onclick="switchPage('D')">D · ASTC Block Optimization</button>
+      <button class="tab-btn" data-page="E" onclick="switchPage('E')">E · Decoder Architecture</button>
+      <button class="tab-btn" data-page="F" onclick="switchPage('F')">F · Optimization Dashboard</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<!-- PAGE A -->
+<section id="page-A" class="page on">
+  <div class="toolbar">
+    <div class="tb-g"><label>Material</label><select id="aMat" onchange="renderPageA()"></select></div>
+    <div class="tb-g"><label>Grid 0 Res</label><select id="aRes0" onchange="renderPageA()"><option value="1.0">1.0R (512²)</option><option value="0.75">0.75R (384²)</option><option value="0.5">0.5R (256²)</option></select></div>
+    <div class="tb-g"><label>Grid 1 Res</label><select id="aRes1" onchange="renderPageA()"><option value="1.0">1.0R (512²)</option><option value="0.75">0.75R (384²)</option><option value="0.5" selected>0.5R (256²)</option><option value="0.25">0.25R (128²)</option></select></div>
+    <div class="tb-g"><label>Grid 0 ASTC Block</label><select id="aBlk0" onchange="renderPageA()"></select></div>
+    <div class="tb-g"><label>Grid 1 ASTC Block</label><select id="aBlk1" onchange="renderPageA()"></select></div>
+    <div class="tb-g"><label>Budget Ceiling: <span id="aBudVal">5.0</span> bpp</label><input id="aBudget" type="range" min="1.5" max="16.0" step="0.25" value="5.0" oninput="document.getElementById('aBudVal').textContent=this.value;renderPageA()"></div>
+  </div>
+  <div id="aKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>14×14 Asymmetric Block Heatmap (1.0R, 0.5R)</strong><span class="badge real">Measured M2+M4D</span></div>
+      <canvas id="aHeatmap" width="600" height="450"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>Rate-Distortion Pareto Frontier (Within Budget Highlighted)</strong><span class="badge real">Measured M6 + Res</span></div>
+      <canvas id="aPareto" width="600" height="450"></canvas>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><strong>Adaptive Predictor vs Unified Fixed vs Per-Material Oracle</strong></div>
+    <div id="aAdaptTable"></div>
+  </div>
+</section>
+
+<!-- PAGE B -->
+<section id="page-B" class="page">
+  <div class="toolbar">
+    <div class="tb-g"><label>Material</label><select id="bMat" onchange="renderPageB()"></select></div>
+    <div class="tb-g"><label>Inspect Mechanism / Search</label><select id="bMech" onchange="renderPageB()"></select></div>
+  </div>
+  <div id="bKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>9-Way Mechanism Isolation + Search Optimizers (Real ASTC 6×6)</strong></div>
+      <canvas id="bChart" width="600" height="390"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>Surrogate Correlation & Decoder FP16 Precision Table</strong></div>
+      <div id="bTables"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE C -->
+<section id="page-C" class="page">
+  <div class="toolbar">
+    <div class="tb-g"><label>Material</label><select id="cMat" onchange="renderPageC()"></select></div>
+    <div class="tb-g"><label>Strategy</label><select id="cStrat" onchange="renderPageC()"><option value="all">All Strategies</option><option value="fixed_initial">fixed_initial</option><option value="refresh_cw">refresh_cw</option><option value="keep_history_best">keep_history_best</option><option value="high_error_region">high_error_region</option></select></div>
+  </div>
+  <div id="cKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>Alternating Optimization Convergence (Iter 0 → 16)</strong></div>
+      <canvas id="cConv" width="600" height="370"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>Quality Gain vs Offline Encode Time (seconds)</strong></div>
+      <canvas id="cTime" width="600" height="370"></canvas>
+    </div>
+  </div>
+  <div class="panel"><div class="ph"><strong>Monotonic Step A / Step B Acceptance Log</strong></div><div id="cLog"></div></div>
+</section>
+
+<!-- PAGE D -->
+<section id="page-D" class="page">
+  <div class="toolbar">
+    <div class="tb-g"><label>Material</label><select id="dMat" onchange="populateDBlocks();renderPageD()"></select></div>
+    <div class="tb-g"><label>Modified 6×6 Block</label><select id="dBlkIdx" onchange="renderPageD()"></select></div>
+  </div>
+  <div id="dKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>M6 vs Task 5 Legal 128-bit Block Inspector (Endpoints, Weights, Hex)</strong><span class="badge real">128-bit Legal ASTC</span></div>
+      <div id="dBlockDetail"></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>Task 5 Ablation (Free Grid vs Non-Legal Prototype vs Legal Block Opt)</strong></div>
+      <div id="dAblTable"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE E -->
+<section id="page-E" class="page">
+  <div class="toolbar">
+    <div class="tb-g"><label>Material</label><select id="eMat" onchange="renderPageE()"></select></div>
+    <div class="tb-g"><label>ASTC Block</label><select id="eBlk" onchange="renderPageE()"><option value="6x6">6x6</option><option value="8x8">8x8</option></select></div>
+    <div class="tb-g"><label>Architecture</label><select id="eVar" onchange="renderPageE()"></select></div>
+  </div>
+  <div id="eKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>Decoder Dataflow Diagram (Dynamic SVG)</strong></div>
+      <div id="eSvgBox"></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>Track A vs Track B Cost-Quality Frontier (Real ASTC)</strong></div>
+      <canvas id="eScatter" width="600" height="370"></canvas>
+    </div>
+  </div>
+  <div class="panel"><div class="ph"><strong>Full Track A & Track B Benchmark (FP32 vs Direct ASTC vs M6 & Compressibility Drop)</strong></div><div id="eTable"></div></div>
+</section>
+
+<!-- PAGE F -->
+<section id="page-F" class="page">
+  <div class="toolbar">
+    <div class="tb-g"><label>Material</label><select id="fMat" onchange="renderPageF()"></select></div>
+    <div class="tb-g"><label>Validation Scope</label><select id="fGroup" onchange="renderPageF()"><option value="core_512">Core 6 (512², 3 seeds)</option><option value="core_512_asym">Core 6 Asymmetric 5x5/10x8</option><option value="core_1024">Core 6 (1024²)</option><option value="unseen_512">Unseen 3 Held-Out (512²)</option></select></div>
+  </div>
+  <div id="fKpis" class="kpi-bar"></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="ph"><strong>Master Rate-Distortion Frontier vs Direct ASTC & M0/M6</strong></div>
+      <canvas id="fMasterRD" width="600" height="390"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ph"><strong>Task 7 Mip 0..4 & Trilinear Filtering Stability</strong></div>
+      <canvas id="fMipChart" width="600" height="390"></canvas>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><strong>Real Reconstructed Albedo, Normal Error Heatmap & PBR Specular Render (512² 6×6)</strong></div>
+    <div id="fVisuals" class="img-row"></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><strong>Automatic FNTC Optimizer Presets (Fast / Balanced / Max Quality)</strong></div>
+    <div id="fPresetsTable"></div>
+  </div>
+</section>
+</div>
+
+<script src="exp006_data.js"></script>
+<script>
+const D = window.EXP006_DATA || {};
+function switchPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('on', b.dataset.page===id));
+  const el = document.getElementById('page-'+id);
+  if(el) el.classList.add('on');
+  if(id==='A') renderPageA();
+  if(id==='B') renderPageB();
+  if(id==='C') renderPageC();
+  if(id==='D') renderPageD();
+  if(id==='E') renderPageE();
+  if(id==='F') renderPageF();
+}
+function fmt(v, d=2){ return (v===null||v===undefined||Number.isNaN(Number(v))) ? '—' : Number(v).toFixed(d); }
+function mean(arr){ const f=arr.filter(x=>Number.isFinite(x)); return f.length ? f.reduce((a,b)=>a+b,0)/f.length : NaN; }
+function blockArea(b){ const [x,y]=String(b).split('x').map(Number); return x*y; }
+
+function init(){
+  document.getElementById('simNote').textContent = D.meta?.simulation_note || 'Software ASTC Ref';
+  const mats = D.meta?.phase1_materials || D.meta?.materials || [];
+  const allMats = ['__ALL__', ...(D.meta?.materials || mats)];
+  const blks = D.meta?.all_14_blocks || ['4x4','6x6','8x8','12x12'];
+
+  ['aMat','bMat','cMat','eMat','fMat'].forEach(id=>{
+    const s = document.getElementById(id);
+    allMats.forEach(m=>{ const o=document.createElement('option'); o.value=m; o.textContent=(m==='__ALL__'?'All Tested Materials (Mean)':m); s.appendChild(o); });
+  });
+  mats.forEach(m=>{
+    const o=document.createElement('option'); o.value=m; o.textContent=m; document.getElementById('dMat').appendChild(o);
+  });
+  ['aBlk0','aBlk1'].forEach((id,i)=>{
+    const s=document.getElementById(id);
+    blks.forEach(b=>{ const o=document.createElement('option'); o.value=b; o.textContent=b; if(b===(i===0?'5x5':'10x8')) o.selected=true; s.appendChild(o); });
+  });
+  const mechs = [...new Set([...(D.page_b_mech||[]).map(r=>r.mechanism), ...(D.page_b_search||[]).map(r=>r.optimizer)])];
+  mechs.forEach(m=>{ const o=document.createElement('option'); o.value=m; o.textContent=m; document.getElementById('bMech').appendChild(o); });
+  const vars = [...new Set((D.page_e_decoders||[]).map(r=>r.variant))];
+  vars.forEach(v=>{ const o=document.createElement('option'); o.value=v; o.textContent=v; document.getElementById('eVar').appendChild(o); });
+
+  populateDBlocks();
+  renderPageA();
+}
+
+function renderPageA(){
+  const mat = document.getElementById('aMat').value;
+  const r0 = parseFloat(document.getElementById('aRes0').value);
+  const r1 = parseFloat(document.getElementById('aRes1').value);
+  const b0 = document.getElementById('aBlk0').value;
+  const b1 = document.getElementById('aBlk1').value;
+  const bud = parseFloat(document.getElementById('aBudget').value);
+
+  const thBpp = (r0*r0)*(128/blockArea(b0)) + (r1*r1)*(128/blockArea(b1)) + 8*324/(512*512);
+  let match = null;
+  if(Math.abs(r0-1.0)<1e-6 && Math.abs(r1-0.5)<1e-6){
+    const m6rows = (D.page_a_rate_m6||[]).filter(r=>(mat==='__ALL__'||r.material===mat)&&r.block0===b0&&r.block1===b1);
+    const swrows = (D.page_a_rate_sweep||[]).filter(r=>(mat==='__ALL__'||r.material===mat)&&r.variant==='M2_M4D'&&r.block0===b0&&r.block1===b1);
+    const src = m6rows.length ? m6rows : swrows;
+    if(src.length) match = {tag: m6rows.length?'Measured M6 Asym':'Measured M2+M4D', psnr: mean(src.map(x=>x.channel_weighted_psnr)), bpp: mean(src.map(x=>x.bpp_runtime)), mip_bpp: mean(src.map(x=>x.bpp_mip_chain)), z9: mean(src.map(x=>x.bpp_zlib9)), norm: mean(src.map(x=>x.normal_ang_mean_deg))};
+  }
+  if(!match){
+    const rm6 = (D.page_a_res_m6||[]).filter(r=>(mat==='__ALL__'||r.material===mat)&&Math.abs(r.scale0-r0)<1e-3&&Math.abs(r.scale1-r1)<1e-3&&r.block0===b0&&r.block1===b1);
+    const rsw = (D.page_a_res_sweep||[]).filter(r=>(mat==='__ALL__'||r.material===mat)&&Math.abs(r.scale0-r0)<1e-3&&Math.abs(r.scale1-r1)<1e-3&&r.block0===b0&&r.block1===b1);
+    const src = rm6.length ? rm6 : rsw;
+    if(src.length) match = {tag: rm6.length?'Measured Res M6':'Measured Res M2+M4D', psnr: mean(src.map(x=>x.channel_weighted_psnr)), bpp: mean(src.map(x=>x.bpp_runtime)), mip_bpp: mean(src.map(x=>x.bpp_mip_chain)), z9: mean(src.map(x=>x.bpp_zlib9)), norm: mean(src.map(x=>x.normal_ang_mean_deg))};
+  }
+  document.getElementById('aKpis').innerHTML = match ? `
+    <div class="kpi"><div class="k">Status</div><div class="v" style="color:var(--ok)">${match.tag}</div></div>
+    <div class="kpi"><div class="k">Runtime bpp (FP32)</div><div class="v">${fmt(match.bpp,3)}</div></div>
+    <div class="kpi"><div class="k">PSNR (Global MSE)</div><div class="v">${fmt(match.psnr,3)} dB</div></div>
+    <div class="kpi"><div class="k">Normal Error</div><div class="v">${fmt(match.norm,2)}°</div></div>
+    <div class="kpi"><div class="k">Mip Chain / Zlib-9 bpp</div><div class="v">${fmt(match.mip_bpp,2)} / ${fmt(match.z9,2)}</div></div>
+  ` : `
+    <div class="kpi"><div class="k">Status</div><div class="v" style="color:var(--warn)">未实际测试</div></div>
+    <div class="kpi"><div class="k">Theoretical Runtime bpp</div><div class="v">${fmt(thBpp,3)}</div></div>
+    <div class="kpi"><div class="k">PSNR</div><div class="v">不预测/不伪造</div></div>
+    <div class="kpi"><div class="k">Budget Check</div><div class="v">${thBpp<=bud?'Within Budget':'Over Budget'}</div></div>
+  `;
+
+  // Heatmap 14x14
+  const blks = D.meta?.all_14_blocks || [];
+  const hm = document.getElementById('aHeatmap'); const ctx = hm.getContext('2d');
+  ctx.clearRect(0,0,hm.width,hm.height);
+  const sw = (D.page_a_rate_sweep||[]).filter(r=>(mat==='__ALL__'||r.material===mat)&&r.variant==='M2_M4D');
+  const grid = blks.map(x=>blks.map(y=>mean(sw.filter(r=>r.block0===x&&r.block1===y).map(r=>r.channel_weighted_psnr))));
+  const flat = grid.flat().filter(Number.isFinite);
+  const lo = Math.min(...flat, 25), hi = Math.max(...flat, 40);
+  const padL=52, padT=20, cw=(hm.width-padL-20)/Math.max(1,blks.length), ch=(hm.height-padT-44)/Math.max(1,blks.length);
+  blks.forEach((bx0,i)=>{
+    blks.forEach((bx1,j)=>{
+      const v = grid[i][j];
+      const t = Number.isFinite(v) ? (v-lo)/Math.max(1e-6,hi-lo) : 0;
+      ctx.fillStyle = Number.isFinite(v) ? `hsl(${215 - t*170}, 70%, ${22 + t*42}%)` : '#1a1e26';
+      ctx.fillRect(padL+j*cw, padT+i*ch, cw-1, ch-1);
+      if(bx0===b0 && bx1===b1){ ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.strokeRect(padL+j*cw, padT+i*ch, cw-1, ch-1); }
+    });
+    ctx.fillStyle='#8b93a3'; ctx.font='10px monospace';
+    ctx.fillText(bx0, 6, padT+i*ch+ch*0.65);
+    ctx.save(); ctx.translate(padL+i*cw+cw*0.5, hm.height-8); ctx.rotate(-0.6); ctx.fillText(bx0, 0, 0); ctx.restore();
+  });
+
+  // Pareto chart (Task 1 Asymmetric M6 + Task 2 Resolution x Block M6)
+  const pc = document.getElementById('aPareto'); const pctx = pc.getContext('2d');
+  pctx.clearRect(0,0,pc.width,pc.height);
+  const pts = [];
+  const grouped = {};
+  (D.page_a_rate_m6||[]).filter(r=>mat==='__ALL__'||r.material===mat).forEach(r=>{
+    const k = '1.00R_0.50R '+r.block0+'/'+r.block1;
+    if(!grouped[k]) grouped[k]={k:r.block0+'/'+r.block1, resMatch:(Math.abs(r0-1.0)<1e-6&&Math.abs(r1-0.5)<1e-6), sym:r.is_symmetric, bpp:[], psnr:[]};
+    grouped[k].bpp.push(r.bpp_runtime); grouped[k].psnr.push(r.channel_weighted_psnr);
+  });
+  (D.page_a_res_m6||[]).filter(r=>mat==='__ALL__'||r.material===mat).forEach(r=>{
+    const k = r.res_pair+' '+r.block0+'/'+r.block1;
+    if(!grouped[k]) grouped[k]={k:r.res_pair+' '+r.block0, resMatch:(Math.abs(r.scale0-r0)<1e-3&&Math.abs(r.scale1-r1)<1e-3), sym:false, isRes:true, bpp:[], psnr:[]};
+    grouped[k].bpp.push(r.bpp_runtime); grouped[k].psnr.push(r.channel_weighted_psnr);
+  });
+  Object.values(grouped).forEach(g=>pts.push({k:g.k, sym:g.sym, resMatch:g.resMatch, isRes:g.isRes, x:mean(g.bpp), y:mean(g.psnr)}));
+  if(pts.length){
+    const xmin=0.2, xmax=Math.max(11.0, ...pts.map(p=>p.x))+0.5, ymin=Math.min(...pts.map(p=>p.y))-0.8, ymax=Math.max(...pts.map(p=>p.y))+0.8;
+    const tx=v=>48+(v-xmin)/(xmax-xmin)*(pc.width-70), ty=v=>pc.height-36-(v-ymin)/Math.max(0.2,ymax-ymin)*(pc.height-56);
+    pctx.strokeStyle='#ffb454'; pctx.setLineDash([4,4]); pctx.beginPath(); pctx.moveTo(tx(bud),14); pctx.lineTo(tx(bud),pc.height-36); pctx.stroke(); pctx.setLineDash([]);
+    pts.forEach(p=>{
+      pctx.fillStyle = p.x<=bud ? (p.sym?'#ff9f43':(p.resMatch?'#4ec9a0':'#6ea8fe')) : '#465066';
+      pctx.beginPath(); pctx.arc(tx(p.x), ty(p.y), p.sym?5.2:(p.resMatch?4.6:3.2), 0, 7); pctx.fill();
+      if(p.x<=bud && p.resMatch){ pctx.fillStyle='#aeb6c4'; pctx.font='9px monospace'; pctx.fillText(p.k, tx(p.x)+5, ty(p.y)-3); }
+    });
+    pctx.fillStyle='#8b93a3'; pctx.font='11px monospace'; pctx.fillText('Runtime bpp (Highlight = Selected Res within Budget)', 70, pc.height-8);
+    pctx.fillText('PSNR (dB)', 6, 18);
+  }
+
+  // Adaptive table
+  const ad = D.page_a_adaptive || [];
+  let html = '<table><tr><th>Bracket</th><th>Material</th><th>Sym</th><th>Unified Asym</th><th>Jac+Feat Pred</th><th>Oracle</th><th>Gain vs Sym</th></tr>';
+  ad.slice(0,24).forEach(r=>{
+    html += `<tr><td>${r.bracket}</td><td>${r.material}</td><td>${r.sym_pair} (${fmt(r.sym_psnr)})</td><td>${r.unified_pair} (${fmt(r.unified_psnr)})</td><td>${r.predicted_pair} (${fmt(r.predicted_psnr)})</td><td>${r.oracle_pair} (${fmt(r.oracle_psnr)})</td><td style="color:var(--ok)">+${fmt(r.gain_unified_vs_sym,3)}</td></tr>`;
+  });
+  document.getElementById('aAdaptTable').innerHTML = html + '</table>';
+}
+
+function renderPageB(){
+  const mat = document.getElementById('bMat').value;
+  const selM = document.getElementById('bMech').value;
+  const rowsM = (D.page_b_mech||[]).filter(r=>mat==='__ALL__'||r.material===mat);
+  const rowsS = (D.page_b_search||[]).filter(r=>mat==='__ALL__'||r.material===mat);
+  const allR = [...rowsM.map(r=>({name:r.mechanism, ...r})), ...rowsS.map(r=>({name:'Opt: '+r.optimizer, ...r}))];
+  const byName = {};
+  allR.forEach(r=>{ if(!byName[r.name]) byName[r.name]=[]; byName[r.name].push(r); });
+  const agg = Object.entries(byName).map(([name,list])=>({
+    name,
+    psnr: mean(list.map(x=>x.channel_weighted_psnr)),
+    fp16: mean(list.map(x=>x.fp16_decoder_psnr)),
+    u8: mean(list.map(x=>x.rgba8_psnr)),
+    preq: Math.max(...list.map(x=>x.pre_quant_max_diff||0)),
+    lat: mean(list.map(x=>x.latent_astc_mse)),
+    z9: mean(list.map(x=>x.bpp_zlib9)),
+    sec: mean(list.map(x=>x.search_seconds||0)),
+  }));
+  const cur = agg.find(x=>x.name===selM || x.name==='Opt: '+selM) || agg[0];
+  document.getElementById('bKpis').innerHTML = cur ? `
+    <div class="kpi"><div class="k">ASTC 6×6 PSNR</div><div class="v">${fmt(cur.psnr,3)} dB</div></div>
+    <div class="kpi"><div class="k">FP16 Decoder PSNR</div><div class="v">${fmt(cur.fp16,3)} dB</div></div>
+    <div class="kpi"><div class="k">RGBA8 Quant PSNR</div><div class="v">${fmt(cur.u8,3)} dB</div></div>
+    <div class="kpi"><div class="k">Pre-Quant Diff</div><div class="v">${cur.preq.toExponential(2)}</div></div>
+    <div class="kpi"><div class="k">Zlib-9 bpp</div><div class="v">${fmt(cur.z9,3)}</div></div>
+  ` : '';
+
+  const c = document.getElementById('bChart'); const ctx = c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  if(agg.length){
+    const lo = Math.min(...agg.map(a=>a.psnr))-0.5, hi = Math.max(...agg.map(a=>a.psnr))+0.3;
+    const bh = (c.height-40)/agg.length;
+    agg.forEach((a,i)=>{
+      const y = 15 + i*bh;
+      const bw = Math.max(8, (a.psnr-lo)/Math.max(0.1,hi-lo)*(c.width-240));
+      ctx.fillStyle = a.name.startsWith('Opt:') ? '#4ec9a0' : '#6ea8fe';
+      ctx.fillRect(210, y, bw, bh*0.68);
+      ctx.fillStyle='#dfe3ea'; ctx.font='11px monospace'; ctx.fillText(a.name, 6, y+bh*0.5);
+      ctx.fillText(fmt(a.psnr,2)+' dB', 216+bw, y+bh*0.5);
+    });
+  }
+  let th = '<table><tr><th>Surrogate</th><th>Within-Mat Spearman ρ</th><th>Samples</th></tr>';
+  (D.page_b_corr||[]).forEach(r=>{ th += `<tr><td>${r.surrogate}</td><td>${fmt(r.mean_within_mat_spearman,3)}</td><td>${r.total_samples}</td></tr>`; });
+  th += '</table><br><table><tr><th>Transform</th><th>ASTC PSNR</th><th>FP16 Δ</th><th>Zlib-9 bpp</th></tr>';
+  agg.forEach(a=>{ th += `<tr><td>${a.name}</td><td>${fmt(a.psnr,3)}</td><td>${fmt(a.fp16-a.psnr,4)}</td><td>${fmt(a.z9,3)}</td></tr>`; });
+  document.getElementById('bTables').innerHTML = th + '</table>';
+}
+
+function renderPageC(){
+  const mat = document.getElementById('cMat').value;
+  const strat = document.getElementById('cStrat').value;
+  const crv = (D.page_c_curves||[]).filter(r=>(mat==='__ALL__'||r.material===mat)&&(strat==='all'||r.strategy===strat));
+  const sum = (D.page_c_summary||[]).filter(r=>(mat==='__ALL__'||r.material===mat)&&(strat==='all'||r.strategy===strat));
+  const best = sum.length ? Math.max(...sum.map(s=>s.channel_weighted_psnr)) : NaN;
+  const it0 = crv.filter(r=>r.iter===0); const psnr0 = mean(it0.map(r=>r.best_psnr));
+  document.getElementById('cKpis').innerHTML = `
+    <div class="kpi"><div class="k">Iter 0 (M5 Start)</div><div class="v">${fmt(psnr0,3)} dB</div></div>
+    <div class="kpi"><div class="k">Peak Best PSNR</div><div class="v" style="color:var(--ok)">${fmt(best,3)} dB</div></div>
+    <div class="kpi"><div class="k">Strategies Tested</div><div class="v">${[...new Set(sum.map(s=>s.strategy))].length}</div></div>
+  `;
+  const strats = [...new Set(crv.map(r=>r.strategy))];
+  const matsInC = [...new Set(crv.map(r=>r.material))];
+  const cols = {'fixed_initial':'#8b93a3','refresh_cw':'#ffb454','keep_history_best':'#4ec9a0','high_error_region':'#6ea8fe'};
+  ['cConv','cTime'].forEach((cid,mode)=>{
+    const cv=document.getElementById(cid), ctx=cv.getContext('2d');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    const allY = crv.map(r=>r.best_psnr); const ymin=Math.min(...allY)-0.15, ymax=Math.max(...allY)+0.15;
+    const xmax = mode===0 ? 16 : Math.max(10, ...crv.map(r=>r.elapsed_seconds));
+    strats.forEach(st=>{
+      const locfPts = [];
+      for(let it=0; it<=16; it++){
+        const ys = [], xs = [];
+        matsInC.forEach(m=>{
+          const msub = crv.filter(r=>r.strategy===st && r.material===m && r.iter<=it).sort((a,b)=>a.iter-b.iter);
+          if(msub.length){ const last=msub[msub.length-1]; ys.push(last.best_psnr); xs.push(mode===0?it:last.elapsed_seconds); }
+        });
+        if(ys.length) locfPts.push({x:mean(xs), y:mean(ys)});
+      }
+      ctx.strokeStyle = cols[st]||'#fff'; ctx.lineWidth=2.2; ctx.beginPath();
+      locfPts.forEach((pt,idx)=>{
+        const px = 48 + (pt.x/xmax)*(cv.width-70), py = cv.height-32 - (pt.y-ymin)/Math.max(0.05,ymax-ymin)*(cv.height-52);
+        if(idx===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+      });
+      ctx.stroke();
+    });
+  });
+  let lh = '<table><tr><th>Material</th><th>Strategy</th><th>Iters</th><th>Iter1</th><th>Iter4</th><th>Iter8</th><th>Final</th><th>Time(s)</th></tr>';
+  sum.forEach(r=>{ lh += `<tr><td>${r.material}</td><td>${r.strategy}</td><td>${r.iters_completed}</td><td>${fmt(r.psnr_iter1,3)}</td><td>${fmt(r.psnr_iter4,3)}</td><td>${fmt(r.psnr_iter8,3)}</td><td style="color:var(--ok)">${fmt(r.channel_weighted_psnr,3)}</td><td>${fmt(r.elapsed_seconds,1)}</td></tr>`; });
+  document.getElementById('cLog').innerHTML = lh + '</table>';
+}
+
+function populateDBlocks(){
+  const m = document.getElementById('dMat').value;
+  const s = document.getElementById('dBlkIdx'); s.innerHTML='';
+  ((D.page_d_blocks||{})[m]||[]).forEach((b,i)=>{
+    const o=document.createElement('option'); o.value=i; o.textContent=`Block (${b.by}, ${b.bx})`; s.appendChild(o);
+  });
+}
+function renderPageD(){
+  const m = document.getElementById('dMat').value;
+  const idx = parseInt(document.getElementById('dBlkIdx').value||'0', 10);
+  const blk = ((D.page_d_blocks||{})[m]||[])[idx];
+  if(blk){
+    document.getElementById('dKpis').innerHTML = `
+      <div class="kpi"><div class="k">Block Coordinates</div><div class="v">(${blk.by}, ${blk.bx})</div></div>
+      <div class="kpi"><div class="k">M6 Partitions / Mode</div><div class="v">${blk.m6.partition_count}P / M${blk.m6.block_mode}</div></div>
+      <div class="kpi"><div class="k">T5 Partitions / Mode</div><div class="v">${blk.t5.partition_count}P / M${blk.t5.block_mode}</div></div>
+      <div class="kpi"><div class="k">M6 CEM</div><div class="v">${blk.m6.cem_names.join(',')}</div></div>
+    `;
+    document.getElementById('dBlockDetail').innerHTML = `
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px">
+        <div class="img-box"><canvas id="dPatch6" width="132" height="132"></canvas><small>M6 Decoded Patch (6×6)</small></div>
+        <div class="img-box"><canvas id="dPatch5" width="132" height="132"></canvas><small>T5 Legal Opt Patch (6×6)</small></div>
+        <div class="img-box"><canvas id="dWtDiff" width="132" height="132"></canvas><small>Weight Grid (T5)</small></div>
+      </div>
+      <p class="mono" style="font-size:11.5px"><b>M6 128-bit Hex:</b> ${blk.m6_hex}<br><b>T5 128-bit Hex:</b> ${blk.t5_hex}</p>
+      <p class="mono" style="font-size:11.5px"><b>M6 Endpoints:</b> ${JSON.stringify(blk.m6.endpoints_u8)}<br><b>T5 Endpoints:</b> ${JSON.stringify(blk.t5.endpoints_u8)}</p>
+      <p class="mono" style="font-size:11.5px"><b>M6 Weight Indices:</b> [${blk.m6.w_indices.slice(0,18).join(', ')}...]<br><b>T5 Weight Indices:</b> [${blk.t5.w_indices.slice(0,18).join(', ')}...]</p>
+    `;
+    const drawPatch=(cid, pxArr)=>{
+      const cv=document.getElementById(cid); if(!cv||!pxArr||!pxArr.length) return;
+      const ctx=cv.getContext('2d'), h=pxArr.length, w=pxArr[0].length, cw=cv.width/w, ch=cv.height/h;
+      for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const p=pxArr[y][x]; ctx.fillStyle=`rgb(${p[0]},${p[1]},${p[2]})`; ctx.fillRect(x*cw,y*ch,cw,ch); }
+    };
+    drawPatch('dPatch6', blk.m6.patch_u8);
+    drawPatch('dPatch5', blk.t5.patch_u8);
+    const wcv=document.getElementById('dWtDiff');
+    if(wcv && blk.t5.w1_grid && blk.t5.w1_grid.length){
+      const ctx=wcv.getContext('2d'), g=blk.t5.w1_grid, h=g.length, w=g[0].length, cw=wcv.width/w, ch=wcv.height/h;
+      for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const v=Math.round(g[y][x]*255/64); ctx.fillStyle=`rgb(${v},${v},${v})`; ctx.fillRect(x*cw,y*ch,cw,ch); }
+    }
+  }
+  const abl = (D.page_d_ablation||[]).filter(r=>r.material===m);
+  let ah = '<table><tr><th>Block</th><th>Method</th><th>Legal ASTC?</th><th>PSNR (dB)</th><th>Normal Err</th><th>Opt Time(s)</th></tr>';
+  abl.forEach(r=>{ ah += `<tr class="${r.is_legal_astc?'':'warn'}"><td>${r.block}</td><td>${r.method}</td><td>${r.is_legal_astc?'YES':'NO (Proto)'}</td><td>${fmt(r.channel_weighted_psnr,3)}</td><td>${fmt(r.normal_ang_mean_deg,2)}</td><td>${fmt(r.opt_seconds,2)}</td></tr>`; });
+  document.getElementById('dAblTable').innerHTML = ah + '</table>';
+}
+
+function renderPageE(){
+  const mat = document.getElementById('eMat').value;
+  const blk = document.getElementById('eBlk').value;
+  const selV = document.getElementById('eVar').value;
+  const rows = (D.page_e_decoders||[]).filter(r=>(mat==='__ALL__'||r.material===mat)&&r.block===blk);
+  const vars = [...new Set(rows.map(r=>r.variant))];
+  const agg = vars.map(v=>{
+    const sub = rows.filter(r=>r.variant===v);
+    return {
+      variant: v, track: sub[0]?.track||'Track_A',
+      params: sub[0]?.decoder_params, fp16_b: sub[0]?.decoder_bytes_fp16,
+      macs: sub[0]?.decoder_macs_per_texel, extra: sub[0]?.decoder_extra_scalar_ops,
+      fp32: mean(sub.map(x=>x.fp32_psnr)), dir: mean(sub.map(x=>x.direct_astc_psnr)),
+      m6: mean(sub.map(x=>x.channel_weighted_psnr)), drop: mean(sub.map(x=>x.astc_compress_drop_db)),
+    };
+  });
+  const cur = agg.find(a=>a.variant===selV) || agg[0];
+  if(cur){
+    document.getElementById('eKpis').innerHTML = `
+      <div class="kpi"><div class="k">Track</div><div class="v">${cur.track}</div></div>
+      <div class="kpi"><div class="k">Params / FP16 Bytes</div><div class="v">${cur.params} / ${cur.fp16_b} B</div></div>
+      <div class="kpi"><div class="k">MACs (+Extra Scalar)</div><div class="v">${cur.macs} (+${cur.extra})</div></div>
+      <div class="kpi"><div class="k">Real ASTC M6 PSNR</div><div class="v" style="color:var(--ok)">${fmt(cur.m6,3)} dB</div></div>
+      <div class="kpi"><div class="k">ASTC Compress Drop</div><div class="v">${fmt(cur.drop,2)} dB</div></div>
+    `;
+    document.getElementById('eSvgBox').innerHTML = `
+      <svg viewBox="0 0 520 140" style="width:100%;height:135px;background:#0b0e14;border-radius:8px">
+        <rect x="14" y="25" width="90" height="36" rx="6" fill="#132033" stroke="#6ea8fe"/><text x="59" y="47" fill="#dfe3ea" font-size="11" text-anchor="middle">Grid0 (4ch)</text>
+        <rect x="14" y="80" width="90" height="36" rx="6" fill="#132033" stroke="#6ea8fe"/><text x="59" y="102" fill="#dfe3ea" font-size="11" text-anchor="middle">Grid1 (4ch)</text>
+        <rect x="150" y="45" width="165" height="52" rx="6" fill="#122521" stroke="#4ec9a0"/><text x="232" y="68" fill="#bcf3e0" font-size="11" text-anchor="middle">${cur.variant}</text><text x="232" y="85" fill="#8b93a3" font-size="10" text-anchor="middle">${cur.macs} MACs · ${cur.params}P</text>
+        <rect x="365" y="45" width="135" height="52" rx="6" fill="#1c1f29" stroke="#ffb454"/><text x="432" y="75" fill="#ffe1b5" font-size="11" text-anchor="middle">PBR Output (C ch)</text>
+        <line x1="104" y1="43" x2="150" y2="63" stroke="#6ea8fe" stroke-width="1.8"/><line x1="104" y1="98" x2="150" y2="79" stroke="#6ea8fe" stroke-width="1.8"/><line x1="315" y1="71" x2="365" y2="71" stroke="#4ec9a0" stroke-width="1.8"/>
+      </svg>`;
+  }
+  const sc=document.getElementById('eScatter'), ctx=sc.getContext('2d');
+  ctx.clearRect(0,0,sc.width,sc.height);
+  if(agg.length){
+    const xm=Math.max(...agg.map(a=>a.macs))+20, ym=Math.max(...agg.map(a=>a.m6))+0.5, yn=Math.min(...agg.map(a=>a.m6))-0.5;
+    agg.forEach(a=>{
+      const x=48+(a.macs/xm)*(sc.width-90), y=sc.height-32-(a.m6-yn)/Math.max(0.2,ym-yn)*(sc.height-52);
+      ctx.fillStyle=a.track==='Track_A'?'#6ea8fe':'#ff6b6b';
+      ctx.beginPath(); ctx.arc(x,y,5.5,0,7); ctx.fill();
+      ctx.fillStyle='#dfe3ea'; ctx.font='9.5px monospace'; ctx.fillText(a.variant, x+6, y+3);
+    });
+  }
+  let th='<table><tr><th>Variant</th><th>Track</th><th>MACs</th><th>FP32 PSNR</th><th>Direct ASTC</th><th>M6 PSNR</th><th>Compress Drop</th></tr>';
+  agg.forEach(a=>{ th+=`<tr class="${a.variant===selV?'hl':''}"><td>${a.variant}</td><td>${a.track}</td><td>${a.macs}</td><td>${fmt(a.fp32,3)}</td><td>${fmt(a.dir,3)}</td><td>${fmt(a.m6,3)}</td><td>${fmt(a.drop,2)}</td></tr>`; });
+  document.getElementById('eTable').innerHTML = th + '</table>';
+}
+
+function renderPageF(){
+  const mat = document.getElementById('fMat').value;
+  const grp = document.getElementById('fGroup').value;
+  const visMat = mat === '__ALL__' ? ((D.meta?.phase1_materials||[])[0] || '') : mat;
+  const val = (D.page_f_validation||[]).filter(r=>r.group===grp && (mat==='__ALL__' || r.material===mat || grp.startsWith('unseen')));
+  const m0 = mean(val.filter(r=>r.method==='M0').map(r=>r.channel_weighted_psnr));
+  const m6 = mean(val.filter(r=>r.method==='M6').map(r=>r.channel_weighted_psnr));
+  const e6 = mean(val.filter(r=>r.method==='EXP006_Alt').map(r=>r.channel_weighted_psnr));
+  document.getElementById('fKpis').innerHTML = `
+    <div class="kpi"><div class="k">M0 Mean PSNR</div><div class="v">${fmt(m0,3)} dB</div></div>
+    <div class="kpi"><div class="k">M6 Mean PSNR</div><div class="v">${fmt(m6,3)} dB</div></div>
+    <div class="kpi"><div class="k">EXP-006 Mean PSNR</div><div class="v" style="color:var(--ok)">${fmt(e6,3)} dB</div></div>
+    <div class="kpi"><div class="k">EXP-006 vs M6</div><div class="v" style="color:var(--ok)">+${fmt(e6-m6,3)} dB</div></div>
+  `;
+
+  // Master RD canvas (Direct ASTC vs M0 vs M6 vs EXP006)
+  const rc = document.getElementById('fMasterRD'); const rctx = rc.getContext('2d');
+  rctx.clearRect(0,0,rc.width,rc.height);
+  const daScope = (D.page_f_direct_astc||[]).filter(r=>r.size===512 && (mat==='__ALL__' || r.material===mat));
+  const vScope = (D.page_f_validation||[]).filter(r=>r.group.includes('512') && (mat==='__ALL__' || r.material===mat));
+  const aggBy = (rows, keyFn, tag)=>{
+    const mp={};
+    rows.forEach(r=>{ const k=keyFn(r); if(!mp[k]) mp[k]={x:[],y:[],lbl:k}; mp[k].x.push(r.bpp_runtime); mp[k].y.push(r.channel_weighted_psnr); });
+    return Object.values(mp).map(g=>({x:mean(g.x),y:mean(g.y),k:tag,lbl:g.lbl}));
+  };
+  const daPacked = aggBy(daScope.filter(r=>r.layout==='packed'), r=>r.codec, 'DirectASTC').sort((a,b)=>a.x-b.x);
+  const daOther = aggBy(daScope.filter(r=>r.layout!=='packed'), r=>r.codec, 'DirectOther');
+  const allPts = [
+    ...daPacked, ...daOther,
+    ...aggBy(vScope.filter(r=>r.method==='M0'), r=>r.config, 'M0'),
+    ...aggBy(vScope.filter(r=>r.method==='M6'), r=>r.config, 'M6'),
+    ...aggBy(vScope.filter(r=>r.method==='EXP006_Alt'), r=>r.config, 'EXP006_Alt'),
+  ];
+  if(allPts.length){
+    const xmin=1.0, xmax=Math.max(12.0, ...allPts.map(p=>p.x))+0.5;
+    const ymin=Math.min(...allPts.map(p=>p.y))-0.8, ymax=Math.max(...allPts.map(p=>p.y))+0.8;
+    const tx=v=>48+(v-xmin)/(xmax-xmin)*(rc.width-70), ty=v=>rc.height-32-(v-ymin)/Math.max(0.2,ymax-ymin)*(rc.height-52);
+    const kcols={'DirectASTC':'#8b93a3','M0':'#ffb454','M6':'#6ea8fe','EXP006_Alt':'#4ec9a0'};
+    ['DirectASTC','M0','M6','EXP006_Alt'].forEach((k,ki)=>{
+      const sub=allPts.filter(p=>p.k===k).sort((a,b)=>a.x-b.x);
+      if(!sub.length) return;
+      rctx.strokeStyle=kcols[k]; rctx.fillStyle=kcols[k]; rctx.lineWidth=1.8;
+      if(k==='DirectASTC'){
+        rctx.setLineDash([4,4]); rctx.beginPath();
+        sub.forEach((p,i)=>{ if(i===0) rctx.moveTo(tx(p.x),ty(p.y)); else rctx.lineTo(tx(p.x),ty(p.y)); });
+        rctx.stroke(); rctx.setLineDash([]);
+      }
+      sub.forEach(p=>{ rctx.beginPath(); rctx.arc(tx(p.x),ty(p.y),4.2,0,7); rctx.fill(); });
+      rctx.font='10.5px monospace'; rctx.fillText(k, 56, 18+ki*14);
+    });
+    rctx.fillStyle='#8b93a3'; rctx.font='10.5px monospace'; rctx.fillText('Runtime bpp', rc.width/2-35, rc.height-8);
+  }
+
+  // Mip chart
+  const mc = document.getElementById('fMipChart'); const mctx = mc.getContext('2d');
+  mctx.clearRect(0,0,mc.width,mc.height);
+  const mScope = (D.page_f_multiscale||[]).filter(r=>(mat==='__ALL__' || r.material===visMat) && String(r.eval_mode).startsWith('mip_'));
+  const meths = [...new Set(mScope.map(r=>r.method))];
+  const mcols = ['#f2777a','#ffb454','#6ea8fe','#4ec9a0'];
+  if(mScope.length){
+    const byMethLod = [];
+    meths.forEach(mt=>{
+      for(let lv=0;lv<=4;lv++){
+        const sub=mScope.filter(r=>r.method===mt && Math.round(r.lod)===lv);
+        if(sub.length) byMethLod.push({mt, lod:lv, psnr:mean(sub.map(r=>r.psnr))});
+      }
+    });
+    const yn=Math.min(...byMethLod.map(r=>r.psnr))-0.8, ym=Math.max(...byMethLod.map(r=>r.psnr))+0.8;
+    meths.forEach((mt,mi)=>{
+      const sub=byMethLod.filter(r=>r.mt===mt).sort((a,b)=>a.lod-b.lod);
+      mctx.strokeStyle=mcols[mi%4]; mctx.lineWidth=2.2; mctx.beginPath();
+      sub.forEach((r,i)=>{
+        const x=48+(r.lod/4)*(mc.width-80), y=mc.height-32-(r.psnr-yn)/Math.max(0.2,ym-yn)*(mc.height-55);
+        if(i===0)mctx.moveTo(x,y); else mctx.lineTo(x,y);
+      });
+      mctx.stroke();
+      mctx.fillStyle=mcols[mi%4]; mctx.font='10px monospace'; mctx.fillText(mt, 54, 18+mi*14);
+    });
+  }
+
+  // Visual PNGs
+  const vis = (D.page_f_visuals||{})[visMat];
+  if(vis){
+    let vh = `<div class="img-box"><img src="${vis.gt_albedo}"><small>GT Albedo</small></div><div class="img-box"><img src="${vis.gt_render}"><small>GT PBR Specular</small></div>`;
+    Object.entries(vis.methods||{}).forEach(([k,v])=>{
+      vh += `<div class="img-box"><img src="${v.albedo}"><small>${k} Albedo</small></div><div class="img-box"><img src="${v.normal_err}"><small>${k} Normal Err (${fmt(v.mean_ang_deg,2)}°)</small></div><div class="img-box"><img src="${v.render}"><small>${k} Render</small></div>`;
+    });
+    document.getElementById('fVisuals').innerHTML = vh;
+  }
+
+  // Presets table
+  const pr = D.page_f_presets||[];
+  let ph = '<table><tr><th>Group</th><th>Material</th><th>Target bpp</th><th>Preset</th><th>Plan Res</th><th>Plan Blocks</th><th>Actual bpp</th><th>PSNR</th><th>Time(s)</th></tr>';
+  pr.forEach(r=>{ ph += `<tr><td>${r.material_group}</td><td>${r.material}</td><td>${r.target_bpp}</td><td>${r.preset}</td><td>${r.plan_res}</td><td>${r.plan_blocks}</td><td>${fmt(r.bpp_runtime,3)}</td><td>${fmt(r.channel_weighted_psnr,3)}</td><td>${fmt(r.total_opt_seconds,1)}</td></tr>`; });
+  document.getElementById('fPresetsTable').innerHTML = ph + '</table>';
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

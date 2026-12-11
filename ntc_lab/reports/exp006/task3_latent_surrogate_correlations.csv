@@ -1,0 +1,6 @@
+surrogate,mean_within_mat_spearman,num_groups,total_samples
+surr_endpoint_fit,0.7214438552017185,3,99
+surr_decoder_quad,-0.7986853832442069,3,99
+surr_block_cov_offdiag,0.6880570409982175,3,99
+surr_dyn_range_util,0.7738201675645425,3,99
+surr_combined,-0.7963458110516934,3,99
