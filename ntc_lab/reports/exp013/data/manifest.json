@@ -1,0 +1,13 @@
+{
+  "rows": {
+    "traffic": 4508,
+    "validation": 5404,
+    "astc_proxy": 6440
+  },
+  "sha256": {
+    "run.json": "fe0b08ca7cddb699ea3d50b085847861b860809801f40b05cc7ea2211aa99895",
+    "traffic.csv": "6225a6f29f2542bd0e5652c8130b10be646ee3e18519ccf013267a7c70f1a83a",
+    "validation.csv": "0e853d1aa347fb13d138eb68a5d38d743a82a476ff9e210708ee11551eadffa5",
+    "astc_proxy.csv": "edc28fb098f47a69eacd01c3b5d13e1e60154c86035cbdd093a73e75c0ea32ac"
+  }
+}
