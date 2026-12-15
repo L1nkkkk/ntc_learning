@@ -1,0 +1,4 @@
+# Independent CPU-only environment, separate from the CUDA training environment.
+numpy==2.3.5
+numba==0.63.1
+llvmlite==0.46.0

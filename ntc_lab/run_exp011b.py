@@ -60,7 +60,7 @@ def worker(key, opts):
         os.environ["NTC_EXP011B_PAUSE_FILE"] = str(JOBS / f"{key}.pause")
         os.environ.setdefault("NTC_ASTCENC_TIMEOUT", "120")
         mark("running")
-        print(f"pid={os.getpid()} loading PyTorch and {LABEL}", flush=True)
+        print(f"pid={os.getpid()} loading {LABEL}", flush=True)
         try:
             module = import_module("ntc_lab." + EXPERIMENT)
             parser = argparse.ArgumentParser(prog=EXPERIMENT)
@@ -135,7 +135,7 @@ def start(opts):
 
 def main(argv, experiment="exp011b"):
     global EXPERIMENT, JOBS, CURRENT, LABEL
-    LABEL = {"exp011b": "EXP-011B", "exp012": "EXP-012"}[experiment]
+    LABEL = {"exp011b": "EXP-011B", "exp012": "EXP-012", "exp013": "EXP-013"}[experiment]
     EXPERIMENT = experiment
     JOBS = ROOT / "runs" / (experiment + "_job")
     CURRENT = JOBS / "current.json"
@@ -146,7 +146,9 @@ def main(argv, experiment="exp011b"):
     parser.add_argument("options", nargs=argparse.REMAINDER, help="explicit arguments replace defaults")
     args = parser.parse_args(argv)
     if args.action == "start":
-        return start(args.options or ["--device", "cuda", "--prepare-missing", "--output", "reports/" + experiment])
+        defaults = [] if experiment == "exp013" else [
+            "--device", "cuda", "--prepare-missing", "--output", "reports/" + experiment]
+        return start(args.options or defaults)
     return status(pause=args.action == "pause")
 
 
