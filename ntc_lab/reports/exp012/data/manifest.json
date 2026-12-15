@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "sha256": {
+    "run.json": "fe4b49f9841598a3e8983bbda2c1ae671dd635025deb8a3ebb48ea379dfa5d79",
+    "models.csv": "a01471703035c231de6aaf259a5bda84db37d715e1e392b299cd1275e29448f0",
+    "quality.csv": "5639ce7a5bb3172041b3b568dd38837429585ecd420a93cec826621ed063ef4e",
+    "timings.csv": "323c19bdd8618d539fde0919ca5dab24afee7e4572d96544f2d5816ced41334e"
+  },
+  "rows": {
+    "models": 30,
+    "quality": 690,
+    "timings": 11506
+  }
+}
