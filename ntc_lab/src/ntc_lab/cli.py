@@ -300,6 +300,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     from .exp010 import add_arguments as add_exp010_arguments
     add_exp010_arguments(sub.add_parser("exp010", help="EXP-010 centered SCA8 ablations"))
 
+    from .exp011 import add_arguments as add_exp011_arguments
+    add_exp011_arguments(sub.add_parser("exp011", help="probe cross-group LOD errors on existing EXP-010 models"))
+
     p = sub.add_parser("trial", help="run one trial (debugging)")
     p.add_argument("--config", required=True)
     p.add_argument("--signal", required=True)

@@ -47,6 +47,8 @@ uv sync --frozen --extra validation
 
 EXP-010 的 C-SCA8 冻结拟合、联合训练和量化对照见 [实验执行说明](reports/exp010/EXPERIMENT_PLAN.md)。
 
+EXP-011 直接复用已有模型检查 LOD 1.5 和 3.5，运行方式见[跨组插值小实验](reports/exp011/EXPERIMENT_PLAN.md)。
+
 ```bash
 # 环境检测 + CUDA 训练验证
 .venv/Scripts/python.exe -m ntc_lab.cli env --out reports/env/env_report.json
