@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="666" viewBox="0 0 960 666" role="img"><title>G2 相对 B0 的解码耗时变化</title>
+<rect width="960" height="666" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">G2 相对 B0 的解码耗时变化</text>
+<text x="30.00" y="75.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">RTX 5060 Ti   /   同轮配对后取中位数   /   负值表示 G2 更快</text>
+<path d="M340.00 149.00L340.00 401.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M340.00 451.00L340.00 618.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="340.00" y="113.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">-30%</text>
+<path d="M435.00 149.00L435.00 401.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M435.00 451.00L435.00 618.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="435.00" y="113.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">-20%</text>
+<path d="M530.00 149.00L530.00 401.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M530.00 451.00L530.00 618.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="530.00" y="113.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">-10%</text>
+<path d="M625.00 149.00L625.00 401.00" stroke="#466073" stroke-width="1"/>
+<path d="M625.00 451.00L625.00 618.00" stroke="#466073" stroke-width="1"/>
+<text x="625.00" y="113.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0%</text>
+<path d="M720.00 149.00L720.00 401.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M720.00 451.00L720.00 618.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="720.00" y="113.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">10%</text>
+<path d="M815.00 149.00L815.00 401.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M815.00 451.00L815.00 618.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="815.00" y="113.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">20%</text>
+<text x="30.00" y="137.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="700">三材质实测  ·  256²</text>
+<path d="M30.00 414.00L926.00 414.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="441.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="700">合成纹理  ·  RGBA8  ·  LOD 0.5  ·  1080p</text>
+<text x="30.00" y="177.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">组内小数 LOD</text>
+<rect x="625.00" y="161.00" width="62.87" height="20.00" fill="#b44230"/>
+<text x="928.00" y="177.00" font-size="19" fill="#b44230" text-anchor="end" font-weight="700">+6.6%</text>
+<text x="30.00" y="219.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">跨组小数 LOD</text>
+<rect x="625.00" y="203.00" width="159.80" height="20.00" fill="#b44230"/>
+<text x="928.00" y="219.00" font-size="19" fill="#b44230" text-anchor="end" font-weight="700">+16.8%</text>
+<text x="30.00" y="261.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">25% 跨组，按工作组分布</text>
+<rect x="625.00" y="245.00" width="83.51" height="20.00" fill="#b44230"/>
+<text x="928.00" y="261.00" font-size="19" fill="#b44230" text-anchor="end" font-weight="700">+8.8%</text>
+<text x="30.00" y="303.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">25% 跨组，组内混合</text>
+<rect x="625.00" y="287.00" width="145.03" height="20.00" fill="#b44230"/>
+<text x="928.00" y="303.00" font-size="19" fill="#b44230" text-anchor="end" font-weight="700">+15.3%</text>
+<text x="30.00" y="345.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">随机 UV，RGBA8</text>
+<rect x="358.05" y="329.00" width="266.95" height="20.00" fill="#087b63"/>
+<text x="928.00" y="345.00" font-size="19" fill="#087b63" text-anchor="end" font-weight="700">-28.1%</text>
+<text x="30.00" y="387.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">随机 UV，BC7</text>
+<rect x="610.44" y="371.00" width="14.56" height="20.00" fill="#087b63"/>
+<text x="928.00" y="387.00" font-size="19" fill="#087b63" text-anchor="end" font-weight="700">-1.5%</text>
+<text x="30.00" y="479.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">256²，连续 UV</text>
+<rect x="625.00" y="463.00" width="70.86" height="20.00" fill="#b44230"/>
+<text x="928.00" y="479.00" font-size="19" fill="#b44230" text-anchor="end" font-weight="700">+7.5%</text>
+<text x="30.00" y="521.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">256²，随机 UV</text>
+<rect x="347.61" y="505.00" width="277.39" height="20.00" fill="#087b63"/>
+<text x="928.00" y="521.00" font-size="19" fill="#087b63" text-anchor="end" font-weight="700">-29.2%</text>
+<text x="30.00" y="563.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">4096²，连续 UV</text>
+<rect x="498.80" y="547.00" width="126.20" height="20.00" fill="#087b63"/>
+<text x="928.00" y="563.00" font-size="19" fill="#087b63" text-anchor="end" font-weight="700">-13.3%</text>
+<text x="30.00" y="605.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">4096²，随机 UV</text>
+<rect x="306.18" y="589.00" width="318.82" height="20.00" fill="#087b63"/>
+<text x="928.00" y="605.00" font-size="19" fill="#087b63" text-anchor="end" font-weight="700">-33.6%</text>
+<text x="30.00" y="648.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">合成纹理只改变工作集和访问方式，4096² 数据不能直接外推到实际游戏。</text>
+</g></svg>
