@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="508" viewBox="0 0 960 508" role="img"><title>LOD 斜坡上，最高分辨率层多触及的块超过其余层的节省</title>
+<rect width="960" height="508" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">LOD 斜坡上，最高分辨率层多触及的块超过其余层的节省</text>
+<text x="30.00" y="75.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">ASTC 6×6   /   4096² → 1080p   /   各物理分辨率整屏去重，B0 的两条链分别计数</text>
+<text x="30.00" y="123.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">分辨率</text>
+<text x="205.00" y="123.00" font-size="17" fill="#466073" text-anchor="end" font-weight="400">B0 块数</text>
+<text x="311.00" y="123.00" font-size="17" fill="#466073" text-anchor="end" font-weight="400">G2 块数</text>
+<text x="636.00" y="123.00" font-size="17" fill="#466073" text-anchor="middle" font-weight="400">不同块数之差（G2 − B0）</text>
+<path d="M30.00 141.00L929.00 141.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M565.00 141.00L565.00 459.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="174.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">4096²</text>
+<text x="205.00" y="174.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">93,571</text>
+<text x="311.00" y="174.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">186,459</text>
+<rect x="565.00" y="158.00" width="264.73" height="20.00" fill="#b44230"/>
+<text x="838.73" y="174.00" font-size="17" fill="#b44230" text-anchor="start" font-weight="700">+92,888</text>
+<text x="30.00" y="217.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">2048²</text>
+<text x="205.00" y="217.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">93,708</text>
+<text x="311.00" y="217.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">46,854</text>
+<rect x="431.47" y="201.00" width="133.53" height="20.00" fill="#087b63"/>
+<text x="422.47" y="217.00" font-size="17" fill="#087b63" text-anchor="end" font-weight="700">-46,854</text>
+<text x="30.00" y="260.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">1024²</text>
+<text x="205.00" y="260.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">23,598</text>
+<text x="311.00" y="260.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">17,613</text>
+<rect x="547.94" y="244.00" width="17.06" height="20.00" fill="#087b63"/>
+<text x="538.94" y="260.00" font-size="17" fill="#087b63" text-anchor="end" font-weight="700">-5,985</text>
+<text x="30.00" y="303.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">512²</text>
+<text x="205.00" y="303.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">6,020</text>
+<text x="311.00" y="303.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">4,472</text>
+<rect x="560.59" y="287.00" width="4.41" height="20.00" fill="#087b63"/>
+<text x="551.59" y="303.00" font-size="17" fill="#087b63" text-anchor="end" font-weight="700">-1,548</text>
+<text x="30.00" y="346.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">256²</text>
+<text x="205.00" y="346.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">1,634</text>
+<text x="311.00" y="346.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">817</text>
+<rect x="562.67" y="330.00" width="2.33" height="20.00" fill="#087b63"/>
+<text x="553.67" y="346.00" font-size="17" fill="#087b63" text-anchor="end" font-weight="700">-817</text>
+<text x="30.00" y="389.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">128²</text>
+<text x="205.00" y="389.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">308</text>
+<text x="311.00" y="389.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">242</text>
+<rect x="564.81" y="373.00" width="0.19" height="20.00" fill="#087b63"/>
+<text x="555.81" y="389.00" font-size="17" fill="#087b63" text-anchor="end" font-weight="700">-66</text>
+<path d="M30.00 409.00L929.00 409.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="444.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">整屏合计</text>
+<text x="205.00" y="444.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">218,839</text>
+<text x="311.00" y="444.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">256,457</text>
+<rect x="565.00" y="428.00" width="107.21" height="20.00" fill="#b44230"/>
+<text x="681.21" y="444.00" font-size="17" fill="#b44230" text-anchor="start" font-weight="700">+37,618</text>
+<text x="30.00" y="486.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">每个块只计一次。重复请求能否命中缓存，还取决于访问顺序、布局和缓存容量。</text>
+</g></svg>
