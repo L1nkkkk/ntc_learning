@@ -9,7 +9,7 @@ import torch
 from .codecs.astc_codec import OfficialASTCCodec
 from .exp006_baseline import ASTCEncodeCache
 from .exp008_engine import run_full_astc_pipeline, select_blocks_joint_multilod
-from .exp008_infra import build_physical_gt_mip_chain, encode_pyramid_astc
+from .exp008_infra import DualTexMultiscaleFNTCModel, build_physical_gt_mip_chain, encode_pyramid_astc
 from .exp009_engine import train_sca_joint
 from .exp009_infra import SCAG2Model
 from .exp010_model import CenteredSCA8
@@ -49,6 +49,8 @@ def train_joint(model, mat, physical, *, train, joint, seed, device, quality, ca
     cache = ASTCEncodeCache(cache_dir, quality=quality)
     raw = build_physical_gt_mip_chain(mat, device=torch.device(device))
     report = progress or (lambda message: None)
+    dual = isinstance(model, DualTexMultiscaleFNTCModel)
+    split = len(model.pyr0) if dual else None
     trace, source, pending = [], [], None
     if resume_path is not None and resume_path.is_file():
         saved = torch.load(resume_path, map_location="cpu", weights_only=True)
@@ -72,7 +74,8 @@ def train_joint(model, mat, physical, *, train, joint, seed, device, quality, ca
         tmp.replace(resume_path)
 
     def record(stage, **info):
-        trace.append(dict(stage=stage, scale=model.export_scale_values()["scale_values"], **info))
+        scale = None if dual else model.export_scale_values()["scale_values"]
+        trace.append(dict(stage=stage, scale=scale, **info))
         save()
         report(f"{stage} complete")
 
@@ -103,15 +106,24 @@ def train_joint(model, mat, physical, *, train, joint, seed, device, quality, ca
 
     if "pre_astc" not in done:
         info = train_stage("pre_astc", seed)
-        source = model.export_grids_np()
+        if dual:
+            p0, p1 = model.export_pyrs_np()
+            source = p0 + p1
+        else:
+            source = model.export_grids_np()
         record("pre_astc", **info)
     if "standard_astc" not in done:
         report(f"Encoding {len(source)} ASTC levels with {codec.executable.name}")
-        decoded, _, meta = encode_pyramid_astc(source, codec, cache, quant_spec=model.quant_spec,
-                                              progress=progress)
-        model.load_grids_np(decoded)
-        record("standard_astc", feature_bytes=meta["net_payload_bytes"])
-    model.grids.requires_grad_(False)
+        encoded = [encode_pyramid_astc(pyr, codec, cache, quant_spec=model.quant_spec,
+                                       progress=progress)
+                   for pyr in ([source[:split], source[split:]] if dual else [source])]
+        if dual:
+            model.load_pyrs_np(encoded[0][0], encoded[1][0])
+        else:
+            model.load_grids_np(encoded[0][0])
+        record("standard_astc", feature_bytes=sum(meta["net_payload_bytes"] for _, _, meta in encoded))
+    for grids in ((model.pyr0, model.pyr1) if dual else (model.grids,)):
+        grids.requires_grad_(False)
 
     for rnd in range(joint["alt_rounds"] + 1):
         stage = f"refit_{rnd}"
@@ -120,7 +132,8 @@ def train_joint(model, mat, physical, *, train, joint, seed, device, quality, ca
         if rnd and f"blocks_{rnd}" not in done:
             report(f"Selecting ASTC blocks, round {rnd}/{joint['alt_rounds']}")
             selection = select_blocks_joint_multilod(
-                model, mat, raw, physical, [codec], cache, source_grids=source,
+                model, mat, raw, physical, [codec, codec] if dual else [codec], cache,
+                source_grids=(source[:split], source[split:]) if dual else source,
                 include_cont_in_selection=True, progress=progress,
             )
             record(f"blocks_{rnd}", swaps=int(selection["blocks_swapped"]))

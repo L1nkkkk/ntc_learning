@@ -1,0 +1,6 @@
+# Add to the existing ntc_lab environment. Does not replace the CUDA torch wheel.
+moderngl==5.12.0
+glcontext==3.0.0
+PyOpenGL==3.1.10
+ispc-texcomp==1.0.1
+texture2ddecoder==1.0.6

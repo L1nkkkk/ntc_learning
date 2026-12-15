@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
+from importlib import import_module
 import json
 import os
 from pathlib import Path
@@ -14,9 +15,10 @@ import traceback
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parent
+EXPERIMENT = "exp011b"
+LABEL = "EXP-011B"
 JOBS = ROOT / "runs" / "exp011b_job"
 CURRENT = JOBS / "current.json"
-DEFAULTS = ["--device", "cuda", "--prepare-missing", "--output", "reports/exp011b"]
 
 
 @contextmanager
@@ -45,7 +47,7 @@ def current():
 def worker(key, opts):
     with job_lock() as acquired:
         if not acquired:
-            print("Another EXP-011B worker is running.")
+            print(f"Another {LABEL} worker is running.")
             return 2
         job = dict(key=key, pid=os.getpid(), started=time.time(), options=opts)
 
@@ -58,12 +60,12 @@ def worker(key, opts):
         os.environ["NTC_EXP011B_PAUSE_FILE"] = str(JOBS / f"{key}.pause")
         os.environ.setdefault("NTC_ASTCENC_TIMEOUT", "120")
         mark("running")
-        print(f"pid={os.getpid()} loading PyTorch and EXP-011B", flush=True)
+        print(f"pid={os.getpid()} loading PyTorch and {LABEL}", flush=True)
         try:
-            from ntc_lab import exp011b
-            parser = argparse.ArgumentParser(prog="exp011b")
-            exp011b.add_arguments(parser)
-            rc = exp011b.run(parser.parse_args(opts))
+            module = import_module("ntc_lab." + EXPERIMENT)
+            parser = argparse.ArgumentParser(prog=EXPERIMENT)
+            module.add_arguments(parser)
+            rc = module.run(parser.parse_args(opts))
         except KeyboardInterrupt:
             print("Paused. Start again with the same options to reuse saved work.", flush=True)
             mark("paused")
@@ -95,7 +97,7 @@ def status(pause=False):
             state = "pause requested (waiting for next safe point)"
     log = JOBS / f"{key}.log"
     end = job["updated"] if job["state"] != "running" else time.time()
-    print(f"EXP-011B {state} | pid={job['pid']} | elapsed={end-job['started']:.0f}s")
+    print(f"{LABEL} {state} | pid={job['pid']} | elapsed={end-job['started']:.0f}s")
     print(f"Log: {log}")
     if log.is_file():
         with log.open("rb") as f:
@@ -111,7 +113,7 @@ def start(opts):
             return status()
     key = uuid4().hex
     log = JOBS / f"{key}.log"
-    cmd = [sys.executable, "-u", str(Path(__file__).resolve()), "_worker", key, *opts]
+    cmd = [sys.executable, "-u", str(ROOT / f"run_{EXPERIMENT}.py"), "_worker", key, *opts]
     if os.name == "nt":
         platform = dict(creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP)
     else:
@@ -131,15 +133,20 @@ def start(opts):
     return 0
 
 
-def main(argv):
+def main(argv, experiment="exp011b"):
+    global EXPERIMENT, JOBS, CURRENT, LABEL
+    LABEL = {"exp011b": "EXP-011B", "exp012": "EXP-012"}[experiment]
+    EXPERIMENT = experiment
+    JOBS = ROOT / "runs" / (experiment + "_job")
+    CURRENT = JOBS / "current.json"
     if argv[:1] == ["_worker"]:
         return worker(argv[1], argv[2:])
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=f"Background commands for {LABEL}")
     parser.add_argument("action", choices=["start", "status", "pause"])
-    parser.add_argument("options", nargs=argparse.REMAINDER, help="explicit EXP-011B arguments replace defaults")
+    parser.add_argument("options", nargs=argparse.REMAINDER, help="explicit arguments replace defaults")
     args = parser.parse_args(argv)
     if args.action == "start":
-        return start(args.options or DEFAULTS)
+        return start(args.options or ["--device", "cuda", "--prepare-missing", "--output", "reports/" + experiment])
     return status(pause=args.action == "pause")
 
 

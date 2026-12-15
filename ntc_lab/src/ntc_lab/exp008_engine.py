@@ -1224,6 +1224,8 @@ def select_blocks_joint_multilod(
             for j in reversed(range(len(pyr_cur))):
                 gj = pyr_cur[j]
                 gh, gw, _ = gj.shape
+                if progress:
+                    progress(f"ASTC selecting blocks for texture {gi} at mip {j} ({gw}x{gh})")
                 M_j = compute_joint_mip_sensitivity_metric(model, mat, j, is_dual_grid_idx=gi, loss_scheme=loss_scheme, lod_decay=lod_decay)
                 cands_pool, n_calls = build_astc_candidate_pool_for_grid(
                     src_cur[j], M_j, codec, cache, num_cluster_profiles=num_cluster_profiles

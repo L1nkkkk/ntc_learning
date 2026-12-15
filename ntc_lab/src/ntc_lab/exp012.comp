@@ -1,0 +1,99 @@
+#version 430
+// EXP-012. Host supplies CHANNELS, DUAL, CENTERED, BETA, CHECK and diagnostic defines.
+layout(local_size_x=8, local_size_y=8) in;
+layout(binding=0) uniform sampler2D atlas;
+layout(binding=1) uniform sampler2D coarse;
+layout(std430, binding=0) writeonly buffer Result { float outData[]; };
+#ifdef CHECK
+layout(std430, binding=1) readonly buffer Reference { vec4 probes[]; };
+#endif
+uniform vec4 wa[CHANNELS], wb[CHANNELS];
+uniform float bias[CHANNELS];
+uniform vec4 shiftA, shiftB, gainA, gainB;
+uniform vec2 beta;
+uniform int width, count, pattern, crossCount;
+uniform float fixedLod;
+
+vec4 fetchFeature(sampler2D tex, vec2 uv, float l) {
+    return (textureLod(tex, uv, l) - 0.5) * (255.0 / 256.0);
+}
+
+void features(vec2 uv, float lod, out vec4 a, out vec4 b) {
+#ifdef ALU_ONLY
+    a = vec4(uv, lod * .1, uv.x * uv.y) - .5;
+    b = a.zwxy * vec4(.8, -.8, .7, -.7);
+#elif defined(DUAL)
+    a = fetchFeature(atlas, uv, lod);
+    b = fetchFeature(coarse, uv, max(0., lod - 1.));
+#else
+    int level = int(floor(lod));
+    float base = float(level & ~1);
+    bool odd = (level & 1) != 0;
+    float t = fract(lod);
+    a = fetchFeature(atlas, uv, base);
+    b = fetchFeature(atlas, uv, base + 1.);
+#ifdef CENTERED
+    float amount = odd ? 1. : t;
+    a += amount * gainA * (a - shiftA);
+    b += amount * gainB * (b - shiftB);
+#endif
+    if (odd && t > 0.) {
+        float w = t;
+#ifdef BETA
+        float k = (level == 1) ? beta.x : ((level == 3) ? beta.y : 0.);
+        w += k * t * (1. - t);
+#endif
+        a = mix(a, fetchFeature(atlas, uv, base + 2.), w);
+        b = mix(b, fetchFeature(atlas, uv, base + 3.), w);
+    }
+#endif
+}
+
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    int idx = p.y * width + p.x;
+    if (p.x >= width || idx >= count) return;
+#ifdef CHECK
+    vec2 uv = probes[idx].xy;
+    float lod = probes[idx].z;
+#else
+    vec2 uv = (vec2(p) + .5) / vec2(width, count / width);
+    float lod = fixedLod;
+    if (pattern == 1) {
+        lod = 5. * uv.x;
+    } else if (pattern == 2 || pattern == 3) {
+        // Equal LOD histogram. Entire 8x8 groups vs columns within each group.
+        int bucket = (p.x >> (pattern == 2 ? 3 : 0)) & 3;
+        lod = bucket < crossCount ? 1.5 : .5;
+    } else if (pattern == 4) {
+        uint h = uint(idx) * 747796405u + 2891336453u;
+        h = ((h >> ((h >> 28u) + 4u)) ^ h) * 277803737u;
+        h ^= h >> 22u;
+        uv = (vec2(h & 65535u, h >> 16u) + .5) / 65536.;
+    }
+#endif
+#ifdef WRITE_ONLY
+    outData[idx] = dot(uv, vec2(.1, .2)) + lod;
+#else
+    vec4 a, b;
+    features(uv, lod, a, b);
+#ifdef SAMPLE_ONLY
+    outData[idx] = dot(a, vec4(.1, .2, .3, .4)) + dot(b, vec4(.5, .6, .7, .8));
+#else
+    float v[CHANNELS];
+    for (int j=0; j<CHANNELS; ++j)
+        v[j] = clamp(dot(a,wa[j]) + dot(b,wb[j]) + bias[j], 0., 1.);
+    vec3 n = vec3(v[3], v[4], v[5]) * 2. - 1.;
+    n = .5 + .5 * n / max(length(n), 1.e-6);
+    v[3] = n.x; v[4] = n.y; v[5] = n.z;
+#ifdef CHECK
+    for (int j=0; j<CHANNELS; ++j) outData[idx*CHANNELS+j] = v[j];
+#else
+    // A single identical store for all decoders. Keep every material output live.
+    float fingerprint = 0.;
+    for (int j=0; j<CHANNELS; ++j) fingerprint += v[j] * float(j + 1);
+    outData[idx] = fingerprint;
+#endif
+#endif
+#endif
+}
