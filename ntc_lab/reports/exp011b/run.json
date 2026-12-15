@@ -1,0 +1,157 @@
+{
+  "fixed_beta": [
+    -0.3125,
+    0.0
+  ],
+  "beta_bytes": {
+    "linear": 0,
+    "shared": 2,
+    "independent": 4,
+    "fixed_selective": 0
+  },
+  "torch_version": "2.9.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "runs": [
+    {
+      "material": "stone_paving070",
+      "size": 256,
+      "seed": 0,
+      "phase": "joint",
+      "case": "L3_mean_0.2",
+      "device": "cuda",
+      "fit_t": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "test_t": [
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875
+      ],
+      "fit_uv": 8192,
+      "fit_seed": 133973284,
+      "test_seed": 323430385,
+      "test_uv": 32768,
+      "tensor_sha256": "c2efe118252675ab215e21ef127e38a62e40b6669c519a634b0ab1542884ef43",
+      "role": "calibration",
+      "control": "L3_G2_0.0",
+      "block": "6x6",
+      "checkpoint_device": "cuda",
+      "quality": "medium",
+      "train": {
+        "steps": 1500,
+        "samples_per_step": 8192,
+        "lr_grid": 0.008,
+        "lr_decoder": 0.005,
+        "lr_mod": 0.004,
+        "lr_min_ratio": 0.04
+      },
+      "joint": {
+        "objective": "L3",
+        "lambda_delta": 0.5,
+        "refit_steps": 250,
+        "alt_rounds": 1
+      },
+      "replay_checked": true
+    },
+    {
+      "material": "ground_068",
+      "size": 256,
+      "seed": 0,
+      "phase": "joint",
+      "case": "L3_mean_0.2",
+      "device": "cuda",
+      "fit_t": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "test_t": [
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875
+      ],
+      "fit_uv": 8192,
+      "fit_seed": 120694356,
+      "test_seed": 324358685,
+      "test_uv": 32768,
+      "tensor_sha256": "eaa5624aaaf10cb3a196886ba354df07b915649a8fc86de3973a05359584dcf0",
+      "role": "transfer",
+      "control": "L3_G2_0.0",
+      "block": "6x6",
+      "checkpoint_device": "cuda",
+      "quality": "medium",
+      "train": {
+        "steps": 1500,
+        "samples_per_step": 8192,
+        "lr_grid": 0.008,
+        "lr_decoder": 0.005,
+        "lr_mod": 0.004,
+        "lr_min_ratio": 0.04
+      },
+      "joint": {
+        "objective": "L3",
+        "lambda_delta": 0.5,
+        "refit_steps": 250,
+        "alt_rounds": 1
+      },
+      "replay_checked": true
+    },
+    {
+      "material": "metal_plates013",
+      "size": 256,
+      "seed": 0,
+      "phase": "joint",
+      "case": "L3_mean_0.2",
+      "device": "cuda",
+      "fit_t": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "test_t": [
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875
+      ],
+      "fit_uv": 8192,
+      "fit_seed": 825917264,
+      "test_seed": 1352559983,
+      "test_uv": 32768,
+      "tensor_sha256": "13ed7e9c0ff93614c2bd72a172ab363aaa1b88d075332d294802c63b326c54df",
+      "role": "transfer",
+      "control": "L3_G2_0.0",
+      "block": "6x6",
+      "checkpoint_device": "cuda",
+      "quality": "medium",
+      "train": {
+        "steps": 1500,
+        "samples_per_step": 8192,
+        "lr_grid": 0.008,
+        "lr_decoder": 0.005,
+        "lr_mod": 0.004,
+        "lr_min_ratio": 0.04
+      },
+      "joint": {
+        "objective": "L3",
+        "lambda_delta": 0.5,
+        "refit_steps": 250,
+        "alt_rounds": 1
+      },
+      "replay_checked": true
+    }
+  ]
+}
