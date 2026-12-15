@@ -18,7 +18,7 @@ from __future__ import annotations
 import copy
 import math
 import time
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import torch
@@ -983,6 +983,7 @@ def select_blocks_joint_multilod(
     include_cont_in_selection: bool = True,
     num_cluster_profiles: int = 2,
     use_batched_fast_path: bool = True,
+    progress: Optional[Callable[[str], None]] = None,
 ) -> Dict[str, Any]:
     """Task 7.2 True Multi-LOD Joint ASTC Candidate Selection using vectorized disjoint-phase GPU evaluation.
 
@@ -1016,6 +1017,8 @@ def select_blocks_joint_multilod(
         for j in reversed(range(model.num_levels)):
             gj = curr_grids[j]
             gh, gw, _ = gj.shape
+            if progress:
+                progress(f"ASTC selecting blocks at mip {j} ({gw}x{gh})")
             M_j = compute_joint_mip_sensitivity_metric(model, mat, j, loss_scheme=loss_scheme, lod_decay=lod_decay)
             cands_pool, n_calls = build_astc_candidate_pool_for_grid(
                 src_np_list[j], M_j, codec, cache, num_cluster_profiles=num_cluster_profiles

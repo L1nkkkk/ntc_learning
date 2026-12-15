@@ -4,6 +4,11 @@ import argparse
 import hashlib
 import io
 import json
+import shutil
+import subprocess
+import sys
+import time
+from types import SimpleNamespace
 
 import pandas as pd
 import pytest
@@ -135,3 +140,118 @@ def test_cli_both_models_all_policies(tmp_path, monkeypatch):
     assert (summary[summary.strategy == "fixed_selective"].beta_bytes == 0).all()
     assert [r["role"] for r in json.loads((tmp_path / "run.json").read_text())["runs"]] == [
         "calibration", "transfer", "transfer"]
+
+
+def test_pause_request_at_next_progress_event(tmp_path, monkeypatch):
+    flag = tmp_path / "job.pause"
+    monkeypatch.setenv("NTC_EXP011B_PAUSE_FILE", str(flag))
+    inputs.progress("running")
+    flag.touch()
+    with pytest.raises(KeyboardInterrupt, match="pause requested"):
+        inputs.progress("saved")
+
+
+def test_background_commands_return_and_reuse_worker(tmp_path):
+    # A short-lived stub exercises process isolation and locking without loading CUDA.
+    launcher = tmp_path / "run_exp011b.py"
+    shutil.copyfile(ntc_lab_root() / launcher.name, launcher)
+    pkg = tmp_path / "ntc_lab"
+    pkg.mkdir()
+    (pkg / "__init__.py").touch()
+    (pkg / "exp011b.py").write_text("""
+import os, time
+def add_arguments(parser):
+    parser.add_argument("--finish", action="store_true")
+    parser.add_argument("--wait", action="store_true")
+def run(args):
+    if args.finish:
+        return 0
+    for _ in range(200):
+        if os.path.exists(os.environ["NTC_EXP011B_PAUSE_FILE"]):
+            raise KeyboardInterrupt
+        time.sleep(.05)
+    return 1
+""", encoding="utf-8")
+
+    def command(*args):
+        return subprocess.check_output([sys.executable, str(launcher), *args], cwd=tmp_path,
+                                       timeout=8, text=True)
+
+    def wait_for(value):
+        for _ in range(25):
+            if value in command("status"):
+                return
+            time.sleep(.1)
+        pytest.fail(f"Worker did not reach {value}")
+
+    assert "running" in command("start", "--wait")
+    assert "Already running" in command("start")
+    command("pause")
+    wait_for("paused")
+    command("start", "--finish")
+    wait_for("completed")
+
+
+def test_timeout_retries_without_writing_partial_download(tmp_path, monkeypatch):
+    attempts = []
+
+    def stalled(url, timeout):
+        attempts.append(timeout)
+        raise TimeoutError("no data")
+
+    monkeypatch.setattr(inputs, "urlopen", stalled)
+    f = tmp_path / "source.jpg"
+    entry = dict(submodule="test", directory="fixture", base_url="https://example.invalid",
+                 sha256={f.name: "unused"})
+    with pytest.raises(RuntimeError, match="Download failed"):
+        inputs._restore_image(entry, f)
+    assert attempts == [20, 20] and not f.exists()
+
+
+def test_resume_during_qat_and_both_refits_matches_uninterrupted(tmp_path, monkeypatch):
+    from ntc_lab import exp010_train as joint
+
+    # Keep real training and RNGs. Stub the external ASTC calls for this unit test.
+    mat = _make_tiny_material()
+    physical = build_physical_gt_mip_chain_phys(mat, device=torch.device("cpu"))
+    monkeypatch.setattr(joint, "OfficialASTCCodec", lambda **kw: SimpleNamespace(executable=tmp_path))
+    calls = []
+
+    def encode(source, *a, **kw):
+        calls.append("encode")
+        return [g * .875 for g in source], [], {"net_payload_bytes": 8}
+
+    def select(model, *a, source_grids, **kw):
+        calls.append("select")
+        model.load_grids_np([g * .9 for g in source_grids])
+        return {"blocks_swapped": 1}
+
+    monkeypatch.setattr(joint, "encode_pyramid_astc", encode)
+    monkeypatch.setattr(joint, "select_blocks_joint_multilod", select)
+    kwargs = dict(train=dict(steps=103, samples_per_step=128),
+                  joint=dict(objective="L3", lambda_delta=.5, refit_steps=3, alt_rounds=1),
+                  seed=3, device="cpu", quality="fastest", cache_dir=tmp_path)
+
+    def train(**options):
+        model = CenteredSCA8(32, 9, center="mean", alpha=.2, seed=3)
+        trace = joint.train_joint(model, mat, physical, **kwargs, **options)
+        return model.state_dict(), trace
+
+    expected, stages = train()
+    path = tmp_path / "resume.pt"
+    for mark in ("pre_astc saved step 100/", "refit_0 saved step 1/", "blocks_1 complete",
+                 "refit_1 saved step 1/"):
+        def interrupt(message):
+            if message.startswith(mark):
+                raise KeyboardInterrupt()
+
+        with pytest.raises(KeyboardInterrupt):
+            train(resume_path=path, spec={"name": "test"}, progress=interrupt)
+        assert path.is_file()
+    with pytest.raises(ValueError, match="settings differ"):
+        train(resume_path=path, spec={"name": "different"})
+    actual, resumed = train(resume_path=path, spec={"name": "test"})
+    assert calls == ["encode", "select"] * 2
+    assert [s["stage"] for s in resumed] == [s["stage"] for s in stages]
+    for k in expected:
+        torch.testing.assert_close(actual[k], expected[k], rtol=0, atol=0)

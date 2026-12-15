@@ -32,6 +32,12 @@ ASTC_MAGIC = b"\x13\xab\xa1\x5c"
 ASTC_HEADER_BYTES = 16
 ASTC_BLOCK_BYTES = 16
 
+
+def astcenc_timeout() -> Optional[float]:
+    """Optional limit for a single external process, in seconds."""
+    value = os.environ.get("NTC_ASTCENC_TIMEOUT")
+    return float(value) if value else None
+
 SUPPORTED_ASTC_BLOCKS = {
     (4, 4),
     (5, 4),
@@ -187,7 +193,8 @@ class OfficialASTCCodec:
         self.executable = find_astcenc_executable(astcenc_path)
 
     def version_string(self) -> str:
-        res = subprocess.run([str(self.executable), "-version"], check=True, capture_output=True, text=True)
+        res = subprocess.run([str(self.executable), "-version"], check=True, capture_output=True,
+                             text=True, timeout=astcenc_timeout())
         return res.stdout.strip()
 
     def encode_rgba_to_bytes(
@@ -216,6 +223,7 @@ class OfficialASTCCodec:
                 cmd,
                 check=True,
                 capture_output=True,
+                timeout=astcenc_timeout(),
             )
             data = dst.read_bytes()
         parse_astc_header(data)
@@ -254,6 +262,7 @@ class OfficialASTCCodec:
                 [str(self.executable), dflag, str(src), str(dst)],
                 check=True,
                 capture_output=True,
+                timeout=astcenc_timeout(),
             )
             with Image.open(dst) as im:
                 rgba = np.asarray(im.convert("RGBA"), dtype=np.uint8).copy()

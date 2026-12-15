@@ -132,7 +132,7 @@ def _report(root, rows):
     means.to_csv(root / "summary.csv")
 
 
-def run(args, *, write_report=True):
+def run(args, *, write_report=True, progress=None):
     root = ntc_lab_root()
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     base = EXP009Config.load(root / cfg["base_config"])
@@ -186,6 +186,8 @@ def run(args, *, write_report=True):
     out.mkdir(parents=True, exist_ok=True)
     rows, completed = [], 0
     for name, seed in itertools.product(materials, seeds):
+        if progress:
+            progress(f"{name}: preparing material and UV samples")
         if args.smoke:
             from .exp009_tasks0_1 import _make_tiny_material
             mat = _make_tiny_material(size, seed)
@@ -237,6 +239,8 @@ def run(args, *, write_report=True):
                     if saved["spec"] != spec:
                         raise RuntimeError(f"Settings changed at {dest}. Use --force or another --output.")
                     rows.extend(saved["rows"])
+                    if progress:
+                        progress(f"{name}/{dest.name} already complete, reusing")
                     continue
                 if center == "G2":
                     model = SCAG2Model(size, size, mat.num_channels, variant="V0_G2_Original", seed=seed)
@@ -246,6 +250,7 @@ def run(args, *, write_report=True):
                 info = dict(phase=phase, material=name, size=size, seed=seed, center=center,
                             objective=loss, alpha=alpha)
                 trace = []
+                resume_path = dest / "exp011b_resume.pt" if progress and phase == "joint" else None
                 if phase == "frozen":
                     load_backbone(model, source)
                     if center != "G2":
@@ -253,16 +258,25 @@ def run(args, *, write_report=True):
                         if not info["fit_ok"]:
                             print(f"Fit warning: {info['fit_status']}", flush=True)
                 else:
+                    def report(message):
+                        progress(f"[{completed}/{total}] {name}/{dest.name} {message}")
+
                     trace = train_joint(model, mat, physical, train=train, joint=joint, seed=seed,
-                                        device=device, quality=quality, cache_dir=cache)
+                                        device=device, quality=quality, cache_dir=cache, spec=spec,
+                                        resume_path=resume_path, progress=report if progress else None)
                     _save(dest / "model.pt", model.state_dict())
                 params = model.export_scale_values()
                 if center != "G2":
                     params.update(center=model.sca_center.detach().cpu().tolist(),
                                   u=model.sca_raw.detach().cpu().tolist())
                 info["min_scale"] = params["scale_min"]
+                if progress:
+                    progress(f"{name}/{dest.name} computing deployment metrics")
                 scores = _score(model, mat, test, dest, info)
                 _save(result, dict(spec=spec, params=params, stages=trace, rows=scores))
+                if resume_path is not None:
+                    resume_path.unlink(missing_ok=True)
+                    progress(f"{name}/{dest.name} saved result.json")
                 rows.extend(scores)
     # A later experiment may request just a few missing checkpoints. In that
     # case keep the original full-sweep CSVs intact.

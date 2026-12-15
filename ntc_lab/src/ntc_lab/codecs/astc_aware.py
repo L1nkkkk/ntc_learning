@@ -54,7 +54,7 @@ from ..models.fntc import (
 )
 from ..pbr_metrics import evaluate_pbr_reconstruction
 from ..train import seed_everything
-from .astc_codec import ASTCHeader, OfficialASTCCodec, parse_astc_header
+from .astc_codec import ASTCHeader, OfficialASTCCodec, astcenc_timeout, parse_astc_header
 from .astc_inspector import assemble_astc_bytes, extract_astc_block_payloads
 
 
@@ -101,7 +101,7 @@ def encode_rgba_astc_custom(
         cmd.extend(str(x) for x in extra_args)
 
         t0 = time.perf_counter()
-        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=astcenc_timeout())
         dt = time.perf_counter() - t0
         if proc.returncode != 0:
             raise RuntimeError(

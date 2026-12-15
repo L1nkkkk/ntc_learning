@@ -18,7 +18,7 @@ import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Literal, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Literal, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -314,6 +314,7 @@ def encode_pyramid_astc(
     quant_spec: FNTCQuantSpec = DEFAULT_QUANT_SPEC,
     color_profile: str = "linear",
     encode_down_to_1x1: bool = True,
+    progress: Optional[Callable[[str], None]] = None,
 ) -> Tuple[List[np.ndarray], List[bytes], Dict[str, Any]]:
     """Encode every mip level down to 1x1 via official astcenc and verify net payload bytes."""
     dec_grids: List[np.ndarray] = []
@@ -326,6 +327,8 @@ def encode_pyramid_astc(
 
     for lv, g_np in enumerate(grids):
         h, w, c = g_np.shape
+        if progress:
+            progress(f"ASTC encoding mip {lv} ({w}x{h})")
         if c != 4:
             raise ValueError(f"Expected 4 channels for ASTC grid at mip {lv}, got {c}")
         if not encode_down_to_1x1 and (h < 4 or w < 4):

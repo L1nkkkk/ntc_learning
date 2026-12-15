@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 import time
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence
 
 import numpy as np
 import torch
@@ -74,6 +74,8 @@ def train_sca_joint(
     max_train_mip: Optional[int] = None,
     seed: int = 0,
     device: str = "cuda",
+    resume: Optional[dict] = None,
+    checkpoint: Optional[Callable[[dict], None]] = None,
 ) -> Dict[str, Any]:
     if objective not in EVAL_OBJECTIVES:
         raise ValueError(f"Unknown objective {objective!r}; valid: {EVAL_OBJECTIVES}")
@@ -129,10 +131,25 @@ def train_sca_joint(
     n_cont = int(round(n_total * float(cont_lod_frac))) if use_cont else 0
     n_int = n_total - n_cont
 
-    t0 = time.perf_counter()
+    # Explicit UV sampling uses gen. QAT noise in _effective_grids uses the
+    # default device RNG, so restoring only the UV generator changes the result.
+    start = 0
+    elapsed_before = 0.
+    if resume is not None:
+        start = resume["step"]
+        if not 0 < start < steps:
+            raise ValueError("Invalid intermediate training step")
+        opt.load_state_dict(resume["optimizer"])
+        gen.set_state(resume["uv_rng"])
+        np_rng.bit_generator.state = resume["lod_rng"]
+        torch.set_rng_state(resume["cpu_rng"])
+        if dev.type == "cuda":
+            torch.cuda.set_rng_state(resume["cuda_rng"], dev)
+        elapsed_before = resume["elapsed"]
+    t0 = last_save = time.perf_counter()
     last_loss = 0.0
     last_comp: Dict[str, float] = {}
-    for step in range(1, int(steps) + 1):
+    for step in range(start + 1, int(steps) + 1):
         model.current_iter = step
         if enable_qat and step >= late_step and not model.qat_enable:
             model.qat_enable = True
@@ -234,11 +251,21 @@ def train_sca_joint(
                 model.project_modulation_()
             elif getattr(model, "sca_raw", None) is not None and model.sca_raw.requires_grad:
                 model.sca_raw.clamp_(-1.5, 2.5)
+        if checkpoint is not None and step < steps and (
+            step == 1 or step % 100 == 0 or time.perf_counter() - last_save >= 10
+        ):
+            last_save = time.perf_counter()
+            checkpoint(dict(
+                step=step, loss=total_loss.item(), elapsed=elapsed_before + last_save - t0,
+                optimizer=opt.state_dict(), uv_rng=gen.get_state(), lod_rng=np_rng.bit_generator.state,
+                cpu_rng=torch.get_rng_state(),
+                cuda_rng=torch.cuda.get_rng_state(dev) if dev.type == "cuda" else None,
+            ))
         if step == int(steps):
             last_loss = float(total_loss.item())
             last_comp = comp
 
-    elapsed = time.perf_counter() - t0
+    elapsed = elapsed_before + time.perf_counter() - t0
     model.eval()
     return {
         "train_s": float(elapsed),

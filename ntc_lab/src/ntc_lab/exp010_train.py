@@ -42,45 +42,93 @@ def load_backbone(model, source):
         model.refresh_center_(initialize=True)
 
 
-def train_joint(model, mat, physical, *, train, joint, seed, device, quality, cache_dir):
-    """Train from scratch, encode, then alternate block selection and decoder-only refits."""
+def train_joint(model, mat, physical, *, train, joint, seed, device, quality, cache_dir,
+                resume_path=None, spec=None, progress=None):
+    """Train, encode and alternate block selection and refits. Recovery is opt-in."""
     codec = OfficialASTCCodec(block="6x6", quality=quality)
     cache = ASTCEncodeCache(cache_dir, quality=quality)
     raw = build_physical_gt_mip_chain(mat, device=torch.device(device))
-    trace = []
+    report = progress or (lambda message: None)
+    trace, source, pending = [], [], None
+    if resume_path is not None and resume_path.is_file():
+        saved = torch.load(resume_path, map_location="cpu", weights_only=True)
+        if saved["spec"] != spec or saved["version"] != 1:
+            raise ValueError(f"Resume settings differ at {resume_path}. Choose a new --exp010-root.")
+        model.load_state_dict(saved["model"])
+        model.eval()
+        trace, pending = saved["trace"], saved["pending"]
+        source = [grid.numpy() for grid in saved["source"]]
+        previous = trace[-1]["stage"] if trace else "initialization"
+        report(f"Restored {resume_path.name} after {previous}")
+    done = {r["stage"] for r in trace}
+
+    def save(training=None):
+        if resume_path is None:
+            return
+        tmp = resume_path.with_suffix(".tmp")
+        # Keep the original pre-ASTC grids for subsequent candidate generation.
+        torch.save(dict(version=1, spec=spec, model=model.state_dict(), trace=trace,
+                        source=[torch.from_numpy(g) for g in source], pending=training), tmp)
+        tmp.replace(resume_path)
 
     def record(stage, **info):
         trace.append(dict(stage=stage, scale=model.export_scale_values()["scale_values"], **info))
+        save()
+        report(f"{stage} complete")
 
-    def train_stage(refit, stage_seed):
+    def train_stage(stage, stage_seed):
+        nonlocal pending
+        refit = stage != "pre_astc"
         params = dict(train)
         if refit:
             params.update(steps=joint["refit_steps"], lr_decoder=0.004)
+        total = params["steps"]
+        if pending and pending["stage"] != stage:
+            raise ValueError(f"Unexpected stage in {resume_path}")
+        state = pending["state"] if pending else None
+        pending = None
+        report(f"{stage} starting at step {state['step'] if state else 0}/{total}")
+
+        def checkpoint(s):
+            save(dict(stage=stage, state=s))
+            remaining = s["elapsed"] * (total - s["step"]) / s["step"]
+            report(f"{stage} saved step {s['step']}/{total} loss={s['loss']:.6g} "
+                   f"stage ETA ~{remaining:.0f}s")
+
         return train_sca_joint(
             model, mat, **params, objective=joint["objective"], lambda_delta=joint["lambda_delta"],
             seed=stage_seed, device=device, enable_qat=not refit,
+            resume=state, checkpoint=checkpoint if resume_path is not None else None,
         )
 
-    info = train_stage(False, seed)
-    record("pre_astc", **info)
-    source = [g.copy() for g in model.export_grids_np()]
-    decoded, _, meta = encode_pyramid_astc(source, codec, cache, quant_spec=model.quant_spec)
-    model.load_grids_np(decoded)
+    if "pre_astc" not in done:
+        info = train_stage("pre_astc", seed)
+        source = model.export_grids_np()
+        record("pre_astc", **info)
+    if "standard_astc" not in done:
+        report(f"Encoding {len(source)} ASTC levels with {codec.executable.name}")
+        decoded, _, meta = encode_pyramid_astc(source, codec, cache, quant_spec=model.quant_spec,
+                                              progress=progress)
+        model.load_grids_np(decoded)
+        record("standard_astc", feature_bytes=meta["net_payload_bytes"])
     model.grids.requires_grad_(False)
-    record("standard_astc", feature_bytes=meta["net_payload_bytes"])
 
     for rnd in range(joint["alt_rounds"] + 1):
-        if rnd:
+        stage = f"refit_{rnd}"
+        if stage in done:
+            continue
+        if rnd and f"blocks_{rnd}" not in done:
+            report(f"Selecting ASTC blocks, round {rnd}/{joint['alt_rounds']}")
             selection = select_blocks_joint_multilod(
                 model, mat, raw, physical, [codec], cache, source_grids=source,
-                include_cont_in_selection=True,
+                include_cont_in_selection=True, progress=progress,
             )
             record(f"blocks_{rnd}", swaps=int(selection["blocks_swapped"]))
         # Keep the center constant during each block search so the affine
         # Jacobian remains exact. Refresh from the accepted grids before refit.
-        if isinstance(model, CenteredSCA8):
+        if isinstance(model, CenteredSCA8) and not pending:
             model.refresh_center_()
-        info = train_stage(True, seed + 91 + rnd)
-        record(f"refit_{rnd}", **info)
+        info = train_stage(stage, seed + 91 + rnd)
+        record(stage, **info)
     model.eval()
     return trace

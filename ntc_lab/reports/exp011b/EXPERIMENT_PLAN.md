@@ -2,9 +2,30 @@
 
 在 Stone 上选出的固定系数 `(-0.3125, 0)` 能否迁移到 Ground 和 Metal？给普通 G2 同样的调权机会后，C-SCA8 还有多少收益？本轮只测两个跨组区间的部署模拟画质。
 
-## 本地运行
+## 后台运行
 
-在上次跑通 EXP-011 的工作目录切到本分支，进入 `ntc_lab`。默认使用三种材质、256²、seed 0、联合训练 L3、ASTC 6×6 和 `mean α=0.2`。
+在上次跑通 EXP-011 的工作目录更新本分支，进入 `ntc_lab`。如果之前启动的前台命令已中断，先确认对应的 Python 进程已经退出，保留 `runs` 和 `datasets`。后台启动器会防止自己重复启动，无法接管旧版前台进程。
+
+```powershell
+uv run --no-sync python run_exp011b.py start
+```
+
+启动命令会在后台进程登记后返回。默认使用 CUDA 和 `--prepare-missing`，将五个结果文件写入 `reports/exp011b/`。使用三种材质、256²、seed 0、联合训练 L3、ASTC 6×6 和 `mean α=0.2`。如果给 `start` 传额外实验参数，它们会整体替换默认参数。
+
+| 操作 | 在 `ntc_lab` 单独执行 |
+|---|---|
+| 查看状态和最后 12 行日志 | `uv run --no-sync python run_exp011b.py status` |
+| 请求暂停 | `uv run --no-sync python run_exp011b.py pause` |
+| 状态变为 `paused` 后继续 | 用原来的 `start` 命令和同样的参数 |
+
+日志保存在 `runs/exp011b_job/`。先看材质、模型、训练步数和阶段。ETA 只估计当前训练阶段的剩余时间。出现 `WAIT` 表示距离上一次进度更新已过去若干秒。遇到 `failed` 请查看日志尾部的报错。若运行器在命令返回时回收子进程，状态会显示 `interrupted`，可以改用下方前台命令。
+
+- 补训在第 1 步、每 100 步或距离上次保存约 10 秒后的下一个训练步保存临时文件 `exp011b_resume.pt`，各阶段结束时也会保存。恢复时核对训练配置和数据指纹，加载模型、优化器、UV、LOD 及量化噪声的随机状态。完成后清理该临时文件。旧版没有中间检查点，只能复用已完成的案例。
+- `pause` 在下一处进度更新时生效。中断中的 ASTC 阶段会从上一已保存阶段重新进入，复用编码缓存。最终插值评估会重新计算。后台单次 astcenc 调用默认超时 120 秒，可用环境变量 `NTC_ASTCENC_TIMEOUT` 调整。
+
+## 前台运行与输入准备
+
+前台命令会持续占用终端。需要与后台默认设置相同的输出目录时请追加 `--output reports/exp011b`。
 
 ```powershell
 uv run --no-sync ntc-lab exp011b --device cuda --prepare-missing

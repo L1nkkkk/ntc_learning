@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -12,7 +13,7 @@ import torch
 
 from . import exp011
 from .exp009_infra import EXP009Config, ntc_lab_root
-from .exp011b_inputs import CASE, CONTROL, MATERIALS, ensure_inputs
+from .exp011b_inputs import CASE, CONTROL, MATERIALS, ensure_inputs, progress, report_waits
 
 # Fixed before testing Ground and Metal. Never estimate these from the test sweep.
 FIXED = (-0.3125, 0.0)
@@ -49,10 +50,12 @@ def evaluate_material(args, name):
                 replay_checked=ref["device"] == args.device)
     rows, fits = [], []
     for label, (model, _, deploy) in models.items():
+        progress(f"{name}/{label} fitting 65 beta candidates")
         shared, fit_curve = exp011.fit_beta(model, mat, physical, fit)
         selected = policies(shared, fit_curve)
         fits.append(fit_curve.assign(material=name, model=label, role=role))
         for i, start in enumerate(exp011.STARTS):
+            progress(f"{name}/{label} testing LOD {start} -> {start+1}")
             betas = [pair[i] for pair in selected.values()]
             by_beta, _ = exp011.evaluate_betas(model, mat, physical, test, start, betas)
             if meta["replay_checked"]:
@@ -109,6 +112,11 @@ def transfer_summary(summary):
 
 
 def run(args):
+    with report_waits():
+        return _run(args)
+
+
+def _run(args):
     materials = [s.strip() for s in args.materials.split(",")]
     if len(set(materials)) != len(materials) or not set(materials) <= set(MATERIALS):
         raise ValueError(f"Choose distinct materials from {MATERIALS}")
@@ -116,18 +124,19 @@ def run(args):
     args.device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
     if args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but unavailable")
-    print(f"EXP-011B: {args.device}, {args.size}x{args.size}, seed={args.seed}", flush=True)
+    progress(f"EXP-011B: {args.device}, {args.size}x{args.size}, seed={args.seed}, pid={os.getpid()}")
     if not ensure_inputs(args, materials):
         return 2
     if args.check:
         return 0
     curves, fits, runs = [], [], []
     for i, name in enumerate(materials, 1):
-        print(f"[{i}/{len(materials)}] {name}", flush=True)
+        progress(f"[{i}/{len(materials)}] {name} loading models and reference")
         curve, fit, meta = evaluate_material(args, name)
         curves.append(curve)
         fits.append(fit)
         runs.append(meta)
+    progress("Computing summaries")
     curve = pd.concat(curves, ignore_index=True)
     summary = summarize(curve)
     transfer = transfer_summary(summary)
@@ -137,10 +146,14 @@ def run(args):
     out.mkdir(parents=True, exist_ok=True)
     for stem, table in (("curve", curve), ("fit", pd.concat(fits)), ("summary", summary),
                         ("transfer", transfer)):
-        table.to_csv(out / f"{stem}.csv", index=False)
+        tmp = out / f"{stem}.csv.tmp"
+        table.to_csv(tmp, index=False)
+        tmp.replace(out / f"{stem}.csv")
     info = dict(fixed_beta=FIXED, beta_bytes=BETA_BYTES, torch_version=torch.__version__,
                 gpu=torch.cuda.get_device_name() if args.device == "cuda" else None, runs=runs)
-    (out / "run.json").write_text(json.dumps(info, indent=2, allow_nan=False), encoding="utf-8")
+    tmp = out / "run.json.tmp"
+    tmp.write_text(json.dumps(info, indent=2, allow_nan=False), encoding="utf-8")
+    tmp.replace(out / "run.json")
     cols = ["material", "model", "strategy", "beta_1_2", "beta_3_4", "mean_gain_db",
             "vs_same_g2_db", "worst_gain_db", "normal_change_deg"]
     print(summary[cols].round(5).to_string(index=False))
