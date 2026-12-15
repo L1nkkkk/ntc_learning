@@ -1,0 +1,11 @@
+check,value,expected,pass
+G2_original_E_delta_group0_all,1.0,approx 1.0,True
+error_decomposition_identity_residual,1.996522769331932e-08,<1e-5,True
+continuous_endpoint_algebra_max_abs_err,5.587935447692871e-09,<1e-5,True
+SCA8_scale1_degrades_to_G2_max_abs_err,0.0,<1e-6,True
+V4_G2_SCA8_decoder_params,89.0,89,True
+V4_G2_SCA8_decoder_bytes_fp16,178.0,178,True
+V4_G2_SCA8_total_bytes_512_6x6,158610.0,158610,True
+V5_G2_SCA8_Bias_decoder_params,170.0,170,True
+V5_G2_SCA8_Bias_decoder_bytes_fp16,340.0,340,True
+V5_G2_SCA8_Bias_total_bytes_512_6x6,158772.0,158772,True

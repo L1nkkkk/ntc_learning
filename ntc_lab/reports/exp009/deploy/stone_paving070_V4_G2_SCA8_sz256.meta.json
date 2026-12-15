@@ -1,0 +1,28 @@
+{
+  "material": "stone_paving070",
+  "variant": "V4_G2_SCA8",
+  "texture_size": 256,
+  "block": "6x6",
+  "boundary_mode": "clamp_last",
+  "scale_values": {
+    "variant": "V4_G2_SCA8",
+    "scale_kind": "sca8",
+    "bias_kind": "shared",
+    "scale_values": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "scale_min": 1.0,
+    "scale_max": 1.0,
+    "scale_mean": 1.0,
+    "scale_std": 0.0
+  },
+  "decoder_params": 89,
+  "decoder_bytes_fp16": 178
+}

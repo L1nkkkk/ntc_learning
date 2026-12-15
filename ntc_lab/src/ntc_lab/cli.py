@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import List, Optional
 
-from . import envcheck, exp001, exp002, exp003, exp004, exp005, exp006, exp007, exp008, runner
+from . import envcheck, exp001, exp002, exp003, exp004, exp005, exp006, exp007, exp008, exp009, runner
 from .config import ExperimentConfig, Trial
 
 
@@ -141,6 +141,36 @@ def _cmd_exp008(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_exp009(args: argparse.Namespace) -> int:
+    cfg = exp009.EXP009Config.load(args.config)
+    phases = tuple(p.strip() for p in args.phases.split(",") if p.strip())
+    unknown = set(phases) - set(exp009.PHASES)
+    if unknown:
+        raise SystemExit(f"unknown phases {sorted(unknown)}; valid: {exp009.PHASES}")
+    tasks = [t.strip() for t in args.tasks.split(",") if t.strip()] if args.tasks else None
+    mats = [m.strip() for m in args.materials.split(",") if m.strip()] if args.materials else None
+    seeds = [int(s.strip()) for s in args.seeds.split(",") if s.strip()] if args.seeds else None
+    variants = [v.strip() for v in args.variants.split(",") if v.strip()] if getattr(args, "variants", "") else None
+    t3_kinds = tuple(k.strip() for k in args.task3_kinds.split(",") if k.strip()) if getattr(args, "task3_kinds", "") else ("main", "lambda", "attr")
+    t3_specs = [s.strip() for s in args.task3_specs.split(",") if s.strip()] if getattr(args, "task3_specs", "") else None
+    result = exp009.run_pipeline(
+        cfg,
+        phases=phases,
+        tasks=tasks,
+        materials=mats,
+        seeds=seeds,
+        size_override=args.size if args.size > 0 else None,
+        variants=variants,
+        task3_kinds=t3_kinds,
+        task3_specs=t3_specs,
+        alt_rounds=args.alt_rounds,
+        benchmark_repeats=args.benchmark_repeats,
+        skip_existing=not args.force,
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_trial(args: argparse.Namespace) -> int:
     cfg = ExperimentConfig.load(args.config)
     spec = cfg.model_spec(args.model)
@@ -251,6 +281,21 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--alt-rounds", type=int, default=2, help="joint ASTC alternating rounds")
     p.add_argument("--force", action="store_true", help="ignore archived results")
     p.set_defaults(func=_cmd_exp008)
+
+    p = sub.add_parser("exp009", help="run the EXP-009 FNTC-G2-SCA shared channel attenuation pipeline")
+    p.add_argument("--config", required=True)
+    p.add_argument("--phases", default="phase1")
+    p.add_argument("--tasks", default="", help="comma-separated task IDs (0,1,2,3,4,4h,5,6,7,final)")
+    p.add_argument("--materials", default="", help="comma-separated materials override")
+    p.add_argument("--seeds", default="", help="comma-separated seeds override")
+    p.add_argument("--size", type=int, default=0, help="optional texture resolution override")
+    p.add_argument("--variants", default="", help="comma-separated SCA variants override")
+    p.add_argument("--task3-kinds", default="", help="comma-separated Task 3 kinds (main,lambda,attr)")
+    p.add_argument("--task3-specs", default="", help="comma-separated Task 3 spec IDs filter")
+    p.add_argument("--alt-rounds", type=int, default=2, help="joint ASTC alternating rounds")
+    p.add_argument("--benchmark-repeats", type=int, default=5, help="Task 6 repeat count")
+    p.add_argument("--force", action="store_true", help="ignore archived results")
+    p.set_defaults(func=_cmd_exp009)
 
     p = sub.add_parser("trial", help="run one trial (debugging)")
     p.add_argument("--config", required=True)

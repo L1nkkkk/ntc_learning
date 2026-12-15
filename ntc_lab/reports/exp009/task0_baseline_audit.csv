@@ -1,0 +1,20 @@
+audit_category,item,value,bpp,savings_vs_b0_pct,notes,status
+0.1_byte_accounting,V4_G2_SCA8_512_9ch_6x6,158610.0,4.84039306640625,20.172127434697263,W(72)+b(9)+scale(8)=89 params = 178B FP16; full mip chain 158432B,PASS
+0.1_byte_accounting,V5_G2_SCA8_Bias_512_9ch_6x6,158772.0,4.8453369140625,20.090593386682777,W(72)+b_per_lod(90)+scale(8)=170 params = 340B FP16,PASS
+0.2_eval_protocol_checks,G2_original_E_delta_group0_all,1.0,,,expected approx 1.0,PASS
+0.2_eval_protocol_checks,error_decomposition_identity_residual,1.996522769331932e-08,,,expected <1e-5,PASS
+0.2_eval_protocol_checks,continuous_endpoint_algebra_max_abs_err,5.587935447692871e-09,,,expected <1e-5,PASS
+0.2_eval_protocol_checks,SCA8_scale1_degrades_to_G2_max_abs_err,0.0,,,expected <1e-6,PASS
+0.2_eval_protocol_checks,V4_G2_SCA8_decoder_params,89.0,,,expected 89,PASS
+0.2_eval_protocol_checks,V4_G2_SCA8_decoder_bytes_fp16,178.0,,,expected 178,PASS
+0.2_eval_protocol_checks,V4_G2_SCA8_total_bytes_512_6x6,158610.0,,,expected 158610,PASS
+0.2_eval_protocol_checks,V5_G2_SCA8_Bias_decoder_params,170.0,,,expected 170,PASS
+0.2_eval_protocol_checks,V5_G2_SCA8_Bias_decoder_bytes_fp16,340.0,,,expected 340,PASS
+0.2_eval_protocol_checks,V5_G2_SCA8_Bias_total_bytes_512_6x6,158772.0,,,expected 158772,PASS
+0.3_baseline_new_protocol,B0_Dual_6x6_6x6,36.42685433421621,38.505264786510075,39.237894034828024,n=9 mean_new_protocol_lod0/mean_int/mean_cont; old_mean_lod0=34.3161,EVALUATED
+0.3_baseline_new_protocol,B1_Dual_8x6_6x6,35.81087985591446,38.03164874806836,38.762005225129144,n=9 mean_new_protocol_lod0/mean_int/mean_cont; old_mean_lod0=33.6849,EVALUATED
+0.3_baseline_new_protocol,D1_Bias_6x6,36.2968410050985,37.1721619116052,37.81056560242884,n=9 mean_new_protocol_lod0/mean_int/mean_cont; old_mean_lod0=34.2667,EVALUATED
+0.3_baseline_new_protocol,D1_FixedRole_6x6,36.06899042239476,36.373896378284854,37.227725972371694,n=9 mean_new_protocol_lod0/mean_int/mean_cont; old_mean_lod0=34.1055,EVALUATED
+0.3_baseline_new_protocol,D2_FixedMod_6x6,35.91961319322126,37.387087970841854,37.88066538639296,n=9 mean_new_protocol_lod0/mean_int/mean_cont; old_mean_lod0=34.0226,EVALUATED
+0.3_baseline_new_protocol,G2_Grouped_6x6,36.60252444238545,37.23115598995805,37.9684588134073,n=9 mean_new_protocol_lod0/mean_int/mean_cont; old_mean_lod0=34.3128,EVALUATED
+0.4_baseline_source,EXP-008 final_models,54.0,,,"Baselines loaded from runs/exp008_shared_mip/final_models (seed 0, 512^2); EXP-008 historical CSV preserved.",OK

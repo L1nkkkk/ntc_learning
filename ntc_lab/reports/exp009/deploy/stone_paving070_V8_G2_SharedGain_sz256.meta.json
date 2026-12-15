@@ -1,0 +1,28 @@
+{
+  "material": "stone_paving070",
+  "variant": "V8_G2_SharedGain",
+  "texture_size": 256,
+  "block": "6x6",
+  "boundary_mode": "clamp_last",
+  "scale_values": {
+    "variant": "V8_G2_SharedGain",
+    "scale_kind": "sca8",
+    "bias_kind": "shared",
+    "scale_values": [
+      1.0306605100631714,
+      0.9694759845733643,
+      1.0119847059249878,
+      1.0025091171264648,
+      1.0201468467712402,
+      1.0073338747024536,
+      0.9631344676017761,
+      1.0331664085388184
+    ],
+    "scale_min": 0.9631344676017761,
+    "scale_max": 1.0331664085388184,
+    "scale_mean": 1.0048015117645264,
+    "scale_std": 0.024382462725043297
+  },
+  "decoder_params": 89,
+  "decoder_bytes_fp16": 178
+}

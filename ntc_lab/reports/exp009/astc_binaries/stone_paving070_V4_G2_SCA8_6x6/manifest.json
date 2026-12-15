@@ -1,0 +1,93 @@
+{
+  "material": "stone_paving070",
+  "variant": "V4_G2_SCA8",
+  "size": 256,
+  "seed": 0,
+  "block": "6x6",
+  "quality": "medium",
+  "num_mips": 9,
+  "total_astc_file_bytes": 40240,
+  "mips": [
+    {
+      "mip": 0,
+      "file": "mip_00.astc",
+      "width": 256,
+      "height": 256,
+      "block": "6x6",
+      "payload_bytes": 29584,
+      "file_bytes": 29600
+    },
+    {
+      "mip": 1,
+      "file": "mip_01.astc",
+      "width": 128,
+      "height": 128,
+      "block": "6x6",
+      "payload_bytes": 7744,
+      "file_bytes": 7760
+    },
+    {
+      "mip": 2,
+      "file": "mip_02.astc",
+      "width": 64,
+      "height": 64,
+      "block": "6x6",
+      "payload_bytes": 1936,
+      "file_bytes": 1952
+    },
+    {
+      "mip": 3,
+      "file": "mip_03.astc",
+      "width": 32,
+      "height": 32,
+      "block": "6x6",
+      "payload_bytes": 576,
+      "file_bytes": 592
+    },
+    {
+      "mip": 4,
+      "file": "mip_04.astc",
+      "width": 16,
+      "height": 16,
+      "block": "6x6",
+      "payload_bytes": 144,
+      "file_bytes": 160
+    },
+    {
+      "mip": 5,
+      "file": "mip_05.astc",
+      "width": 8,
+      "height": 8,
+      "block": "6x6",
+      "payload_bytes": 64,
+      "file_bytes": 80
+    },
+    {
+      "mip": 6,
+      "file": "mip_06.astc",
+      "width": 4,
+      "height": 4,
+      "block": "6x6",
+      "payload_bytes": 16,
+      "file_bytes": 32
+    },
+    {
+      "mip": 7,
+      "file": "mip_07.astc",
+      "width": 2,
+      "height": 2,
+      "block": "6x6",
+      "payload_bytes": 16,
+      "file_bytes": 32
+    },
+    {
+      "mip": 8,
+      "file": "mip_08.astc",
+      "width": 1,
+      "height": 1,
+      "block": "6x6",
+      "payload_bytes": 16,
+      "file_bytes": 32
+    }
+  ]
+}

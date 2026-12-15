@@ -1,0 +1,96 @@
+name: exp009_sca
+description: >
+  EXP-009 FNTC-G2-SCA: Grouped Mip Sharing with Shared Channel Attenuation,
+  Cross-Group Continuous LOD, SCA Ablation, Residual PCA, Joint ASTC and Runtime Benchmark.
+
+pbr_root: ../datasets/pbr_exp003
+output_dir: runs
+data_seed: 0
+
+phase1_materials:
+  - stone_paving070
+  - ground_068
+  - metal_plates013
+  - composite_rusty_metal
+
+core_materials:
+  - ground_068
+  - stone_paving070
+  - brick_092
+  - fabric_084
+  - composite_rusty_metal
+  - metal_plates013
+
+all_materials:
+  - ground_068
+  - stone_paving070
+  - brick_092
+  - fabric_084
+  - composite_rusty_metal
+  - metal_plates013
+  - wood_098
+  - leather_037
+  - composite_planks037a
+
+seeds: [0, 1, 2]
+astc_quality: medium
+
+eval_protocol:
+  random_uv_count: 131072
+  random_uv_seed: 20260915
+  train_uv_seed: 20260901
+  fit_uv_seed: 20260907
+  candidate_uv_seed: 20260911
+  test_uv_seed: 20260915
+  continuous_lods: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]
+  sweep_t_values: [0.0, 0.125, 0.25, 0.5, 0.75, 0.875, 1.0]
+  sweep_max_lod: 5.0
+  dense_sweep_points: 61
+  e_delta_pairs: [[0, 1], [2, 3], [4, 5]]
+  random_cont_count: 8
+
+train_by_size:
+  256:
+    steps: 1500
+    samples_per_step: 8192
+    lr_grid: 0.008
+    lr_decoder: 0.005
+    lr_mod: 0.004
+    lr_min_ratio: 0.04
+    eval_every: 750
+  512:
+    steps: 2600
+    samples_per_step: 16384
+    lr_grid: 0.008
+    lr_decoder: 0.005
+    lr_mod: 0.004
+    lr_min_ratio: 0.04
+    eval_every: 1300
+  1024:
+    steps: 3600
+    samples_per_step: 24576
+    lr_grid: 0.007
+    lr_decoder: 0.004
+    lr_mod: 0.003
+    lr_min_ratio: 0.04
+    eval_every: 1800
+
+sca_variants:
+  - V0_G2_Original
+  - V1_G2_Bias
+  - V2_G2_Scalar
+  - V3_G2_SCA4
+  - V4_G2_SCA8
+  - V5_G2_SCA8_Bias
+  - V6_G2_PerGroup8
+  - V7_G2_Full
+  - V8_G2_SharedGain
+
+astc_blocks:
+  primary: ["6x6", "8x5", "8x6", "8x8"]
+  dual_baselines:
+    - ["6x6", "6x6"]
+    - ["8x6", "6x6"]
+    - ["8x8", "6x6"]
+    - ["8x8", "8x6"]
+    - ["8x8", "8x8"]

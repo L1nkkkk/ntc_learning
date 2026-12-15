@@ -1,0 +1,2 @@
+MP4 write failed: TiffWriter.write() got an unexpected keyword argument 'fps'
+GIF fallback written.
