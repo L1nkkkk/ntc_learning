@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import List, Optional
 
-from . import envcheck, exp001, exp002, exp003, exp004, exp005, exp006, exp007, runner
+from . import envcheck, exp001, exp002, exp003, exp004, exp005, exp006, exp007, exp008, runner
 from .config import ExperimentConfig, Trial
 
 
@@ -116,6 +116,31 @@ def _cmd_exp007(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_exp008(args: argparse.Namespace) -> int:
+    cfg = exp008.EXP008Config.load(args.config)
+    phases = tuple(p.strip() for p in args.phases.split(",") if p.strip())
+    unknown = set(phases) - set(exp008.PHASES)
+    if unknown:
+        raise SystemExit(f"unknown phases {sorted(unknown)}; valid: {exp008.PHASES}")
+    tasks = [t.strip() for t in args.tasks.split(",") if t.strip()] if args.tasks else None
+    mats = [m.strip() for m in args.materials.split(",") if m.strip()] if args.materials else None
+    seeds = [int(s.strip()) for s in args.seeds.split(",") if s.strip()] if args.seeds else None
+    t9_groups = [g.strip() for g in args.task9_groups.split(",") if g.strip()] if getattr(args, "task9_groups", "") else None
+    result = exp008.run_pipeline(
+        cfg,
+        phases=phases,
+        tasks=tasks,
+        materials=mats,
+        seeds=seeds,
+        size_override=args.size if args.size > 0 else None,
+        task9_groups=t9_groups,
+        alt_rounds=args.alt_rounds,
+        skip_existing=not args.force,
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_trial(args: argparse.Namespace) -> int:
     cfg = ExperimentConfig.load(args.config)
     spec = cfg.model_spec(args.model)
@@ -214,6 +239,18 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--seeds", default="", help="comma-separated seeds override")
     p.add_argument("--force", action="store_true", help="ignore archived results")
     p.set_defaults(func=_cmd_exp007)
+
+    p = sub.add_parser("exp008", help="run the EXP-008 cross-mip sharing, fixed-role & joint ASTC pipeline")
+    p.add_argument("--config", required=True)
+    p.add_argument("--phases", default="phase1")
+    p.add_argument("--tasks", default="", help="comma-separated task IDs (0..9,final)")
+    p.add_argument("--materials", default="", help="comma-separated materials override")
+    p.add_argument("--seeds", default="", help="comma-separated seeds override")
+    p.add_argument("--size", type=int, default=0, help="optional texture resolution override")
+    p.add_argument("--task9-groups", default="", help="optional comma-separated Task 9 explore_group filter")
+    p.add_argument("--alt-rounds", type=int, default=2, help="joint ASTC alternating rounds")
+    p.add_argument("--force", action="store_true", help="ignore archived results")
+    p.set_defaults(func=_cmd_exp008)
 
     p = sub.add_parser("trial", help="run one trial (debugging)")
     p.add_argument("--config", required=True)

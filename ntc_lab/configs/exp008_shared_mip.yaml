@@ -1,0 +1,66 @@
+name: exp008_shared_mip
+description: >
+  EXP-008: Cross-Mip Feature Sharing, Fixed Even/Odd Mip Role Assignment,
+  LOD-Conditioned Modulation, and Joint Multi-Scale Decoder-Aware ASTC Optimization.
+
+pbr_root: ../datasets/pbr_exp003
+exp004_root: runs/exp004_fntc
+exp005_root: runs/exp005_decoder_aware_astc
+exp006_root: runs/exp006_rd_optimization
+exp007_root: runs/exp007_compression_native
+output_dir: runs
+data_seed: 0
+
+phase1_materials:
+  - stone_paving070
+  - ground_068
+  - metal_plates013
+  - composite_rusty_metal
+
+core_materials:
+  - ground_068
+  - stone_paving070
+  - brick_092
+  - fabric_084
+  - composite_rusty_metal
+  - metal_plates013
+
+all_materials:
+  - ground_068
+  - stone_paving070
+  - brick_092
+  - fabric_084
+  - composite_rusty_metal
+  - metal_plates013
+  - wood_098
+  - leather_037
+  - composite_planks037a
+
+seeds: [0, 1, 2]
+astc_quality: medium
+
+train_by_size:
+  256:
+    steps: 1500
+    samples_per_step: 8192
+    lr_grid: 0.008
+    lr_decoder: 0.005
+    lr_mod: 0.004
+    lr_min_ratio: 0.04
+    eval_every: 750
+  512:
+    steps: 2600
+    samples_per_step: 16384
+    lr_grid: 0.008
+    lr_decoder: 0.005
+    lr_mod: 0.004
+    lr_min_ratio: 0.04
+    eval_every: 1300
+  1024:
+    steps: 3600
+    samples_per_step: 24576
+    lr_grid: 0.007
+    lr_decoder: 0.004
+    lr_mod: 0.003
+    lr_min_ratio: 0.04
+    eval_every: 1800
