@@ -1,0 +1,18 @@
+# Paths are relative to ntc_lab. Reuse EXP-009 training budgets and UV seeds.
+base_config: configs/exp009_sca.yaml
+output_dir: runs/exp010_csca8
+materials: [stone_paving070, ground_068, metal_plates013]
+size: 256
+seeds: [0]
+centers: [zero, mean, learned, group]
+alphas: [0.1, 0.2, 0.4, 1.0]
+fit_losses: [delta, balanced]
+fit_uv: 8192
+half_test_uv: 32768
+maxiter: 150
+# EXP-009 Task 2 checkpoints are 6x6, with one joint block selection round.
+joint:
+  objective: L3
+  lambda_delta: 0.5
+  refit_steps: 250
+  alt_rounds: 1

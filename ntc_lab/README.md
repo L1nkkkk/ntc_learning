@@ -45,6 +45,8 @@ uv sync --frozen --extra validation
 
 ## 常用命令
 
+EXP-010 的 C-SCA8 冻结拟合、联合训练和量化对照见 [实验执行说明](reports/exp010/EXPERIMENT_PLAN.md)。
+
 ```bash
 # 环境检测 + CUDA 训练验证
 .venv/Scripts/python.exe -m ntc_lab.cli env --out reports/env/env_report.json

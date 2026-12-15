@@ -297,6 +297,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--force", action="store_true", help="ignore archived results")
     p.set_defaults(func=_cmd_exp009)
 
+    from .exp010 import add_arguments as add_exp010_arguments
+    add_exp010_arguments(sub.add_parser("exp010", help="EXP-010 centered SCA8 ablations"))
+
     p = sub.add_parser("trial", help="run one trial (debugging)")
     p.add_argument("--config", required=True)
     p.add_argument("--signal", required=True)

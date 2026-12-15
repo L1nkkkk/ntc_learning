@@ -59,6 +59,7 @@ def train_sca_joint(
     lr_mod: float = 0.004,
     lr_min_ratio: float = 0.04,
     late_qat_frac: float = 0.65,
+    enable_qat: bool = True,
     objective: str = "L0",
     lambda_delta: float = 0.0,
     cont_lod_frac: float = 0.35,
@@ -104,7 +105,7 @@ def train_sca_joint(
             continue
         if name.startswith("grids.") or name.startswith("aux_grids.") or name.startswith("pyr0.") or name.startswith("pyr1."):
             grid_params.append(p)
-        elif any(name.startswith(k) for k in ("sca_raw", "s_raw", "a_scalar", "R_full", "R_u", "R_v", "b_indep", "uv_phase_texels")):
+        elif any(name.startswith(k) for k in ("sca_raw", "sca_center", "s_raw", "a_scalar", "R_full", "R_u", "R_v", "b_indep", "uv_phase_texels")):
             mod_params.append(p)
         else:
             dec_params.append(p)
@@ -133,7 +134,7 @@ def train_sca_joint(
     last_comp: Dict[str, float] = {}
     for step in range(1, int(steps) + 1):
         model.current_iter = step
-        if step >= late_step and not model.qat_enable:
+        if enable_qat and step >= late_step and not model.qat_enable:
             model.qat_enable = True
         prog = float(step - 1) / float(max(1, steps - 1))
         lr_mult = lr_min_ratio + 0.5 * (1.0 - lr_min_ratio) * (1.0 + math.cos(math.pi * prog))
@@ -229,7 +230,9 @@ def train_sca_joint(
                 for p in grid_params:
                     if p.shape[0] >= 4 and p.shape[1] >= 4:
                         enforce_wrap_boundary_inplace(p, strength=1.0)
-            if getattr(model, "sca_raw", None) is not None and model.sca_raw.requires_grad:
+            if hasattr(model, "project_modulation_"):
+                model.project_modulation_()
+            elif getattr(model, "sca_raw", None) is not None and model.sca_raw.requires_grad:
                 model.sca_raw.clamp_(-1.5, 2.5)
         if step == int(steps):
             last_loss = float(total_loss.item())
