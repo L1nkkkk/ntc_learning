@@ -303,6 +303,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     from .exp011 import add_arguments as add_exp011_arguments
     add_exp011_arguments(sub.add_parser("exp011", help="probe cross-group LOD errors on existing EXP-010 models"))
 
+    from .exp011b import add_arguments as add_exp011b_arguments
+    add_exp011b_arguments(sub.add_parser("exp011b", help="compare four cross-group interpolation policies"))
+
     p = sub.add_parser("trial", help="run one trial (debugging)")
     p.add_argument("--config", required=True)
     p.add_argument("--signal", required=True)

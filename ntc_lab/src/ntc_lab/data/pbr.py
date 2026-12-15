@@ -410,7 +410,7 @@ def process_raw_material(
                 start_ch=ch_cursor,
                 num_ch=num_ch,
                 color_space=cs,
-                raw_file=str(fpath.relative_to(_REPO_ROOT)).replace("\\", "/"),
+                raw_file=(fpath.relative_to(_REPO_ROOT) if fpath.is_relative_to(_REPO_ROOT) else fpath).as_posix(),
                 raw_encoding=encoding,
                 raw_dtype=rmeta["raw_dtype"],
                 raw_size=rmeta["raw_size"],

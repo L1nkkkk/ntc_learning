@@ -132,7 +132,7 @@ def _report(root, rows):
     means.to_csv(root / "summary.csv")
 
 
-def run(args):
+def run(args, *, write_report=True):
     root = ntc_lab_root()
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     base = EXP009Config.load(root / cfg["base_config"])
@@ -264,8 +264,11 @@ def run(args):
                 scores = _score(model, mat, test, dest, info)
                 _save(result, dict(spec=spec, params=params, stages=trace, rows=scores))
                 rows.extend(scores)
-    _report(out, rows)
-    print(f"Saved {len(rows)} rows to {out / 'results.csv'} and grouped means to summary.csv")
+    # A later experiment may request just a few missing checkpoints. In that
+    # case keep the original full-sweep CSVs intact.
+    if write_report:
+        _report(out, rows)
+        print(f"Saved {len(rows)} rows to {out / 'results.csv'} and grouped means to summary.csv")
     return 0
 
 

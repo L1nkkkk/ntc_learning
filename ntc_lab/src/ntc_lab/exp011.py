@@ -82,11 +82,11 @@ def fit_beta(model, mat, physical, uv):
 
 
 @torch.no_grad()
-def evaluate_span(model, mat, physical, uv, start, beta):
-    """Compare beta with the native path on the same UVs, then decompose its baseline error."""
+def evaluate_betas(model, mat, physical, uv, start, betas):
+    """Reuse the same native predictions, reference and endpoints for all weights."""
     left, right = endpoints(model, uv, start)
     slices = get_property_slices(mat)
-    errors, rows = {}, []
+    errors, rows = {}, {beta: [] for beta in betas}
     for t in (0., *TEST_T, 1.):
         lod = start + t
         gt = sample_gt_lod(physical, uv, lod, mat)
@@ -95,23 +95,34 @@ def evaluate_span(model, mat, physical, uv, start, beta):
         # The affine identity holds before clamping and normal renormalization.
         torch.testing.assert_close(linear, native, atol=2e-5, rtol=2e-5)
         ref = post(native, mat)
-        fitted = post(torch.lerp(left, right, weight(t, beta)), mat)
         before = metrics_from_preds(ref, gt, mat, slices)
-        after = metrics_from_preds(fitted, gt, mat, slices)
         if t in (0., 0.5, 1.):
             errors[t] = ref - gt
-        if t in (0., 1.):
-            torch.testing.assert_close(ref, fitted, atol=0, rtol=0)
-        rows.append(dict(start=start, lod=lod, beta=beta, weight=weight(t, beta),
-                         linear_db=before["psnr_channel"], fitted_db=after["psnr_channel"],
-                         gain_db=after["psnr_channel"] - before["psnr_channel"],
-                         linear_normal_deg=before["normal_ang_mean"],
-                         fitted_normal_deg=after["normal_ang_mean"]))
+        for beta, values in rows.items():
+            w = weight(t, beta)
+            # Zero means no change to the native shader path, including rounding.
+            if beta == 0:
+                after = before
+            else:
+                fitted = post(torch.lerp(left, right, w), mat)
+                if t in (0., 1.):
+                    torch.testing.assert_close(ref, fitted, atol=0, rtol=0)
+                after = metrics_from_preds(fitted, gt, mat, slices)
+            values.append(dict(start=start, lod=lod, beta=beta, weight=w,
+                               linear_db=before["psnr_channel"], fitted_db=after["psnr_channel"],
+                               gain_db=after["psnr_channel"] - before["psnr_channel"],
+                               linear_normal_deg=before["normal_ang_mean"],
+                               fitted_normal_deg=after["normal_ang_mean"]))
     terms = []
     for prop, (lo, hi) in {"all": (0, mat.num_channels), **slices}.items():
         stats = midpoint_terms(*(errors[t][:, lo:hi] for t in (0., 1., 0.5)))
         terms.append(dict(lod=start + 0.5, property=prop, **stats))
     return rows, terms
+
+
+def evaluate_span(model, mat, physical, uv, start, beta):
+    rows, terms = evaluate_betas(model, mat, physical, uv, start, [beta])
+    return rows[beta], terms
 
 
 @torch.no_grad()
@@ -159,8 +170,8 @@ def summarize(curve):
     return pd.DataFrame(rows)
 
 
-def run(args):
-    name = args.case
+def load_pair(*, name, material, size, seed, device, exp010_root, pbr_root, source=None):
+    """Replay matched EXP-010 models and recreate the two EXP-011 UV streams."""
     if Path(name).name != name or name in ("", ".", ".."):
         raise ValueError("--case must name one EXP-010 case directory")
     joint = name.startswith("L3_")
@@ -168,27 +179,27 @@ def run(args):
     control = "L3_G2_0.0" if joint else "identity_G2_0.0"
     if name == control:
         raise ValueError("Choose a modulated case. G2 is already included.")
-    device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     if device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but unavailable")
     if device == "cpu":
         torch.set_num_threads(min(torch.get_num_threads(), 4))
-    key = f"{args.material}_{args.size}_s{args.seed}"
-    root = args.exp010_root / key / phase
+    key = f"{material}_{size}_s{seed}"
+    root = exp010_root / key / phase
     for tag in (control, name):
         if not (root / tag / "result.json").is_file():
             raise FileNotFoundError(f"Missing local EXP-010 run: {root / tag}. "
                                     "Set --exp010-root to the existing runs/exp010_csca8 folder.")
-    mat = load_pbr_material(args.material, size=args.size, pbr_root=args.pbr_root or EXP009Config.load().pbr_root)
+    mat = load_pbr_material(material, size=size, pbr_root=pbr_root or EXP009Config.load().pbr_root)
     physical = build_physical_gt_mip_chain_phys(mat, device=torch.device(device))
-    rows, diagnostics, fits = [], [], []
+    models = {}
     fit_seed = protocol_uv_seed(mat.name, 20260911, "exp011-fit")
     fit = make_random_uv(8192, fit_seed, device)
-    meta = dict(material=args.material, size=args.size, seed=args.seed, phase=phase,
+    meta = dict(material=material, size=size, seed=seed, phase=phase,
                 case=name, device=device, fit_t=FIT_T, test_t=TEST_T, fit_uv=len(fit), fit_seed=fit_seed)
     for label, tag in (("G2", control), (name, name)):
-        model, spec, deploy = load_deploy(root / tag, mat, device, args.source)
-        if (spec["phase"], spec["size"], spec["seed"]) != (phase, args.size, args.seed):
+        model, spec, deploy = load_deploy(root / tag, mat, device, source)
+        if (spec["phase"], spec["size"], spec["seed"]) != (phase, size, seed):
             raise ValueError(f"Inconsistent EXP-010 spec in {root / tag}")
         if fit_seed in (spec["fit_seed"], spec["test_seed"]):
             raise ValueError("Fit/test UV seed collision")
@@ -202,17 +213,31 @@ def run(args):
             for field in ("test_seed", "test_uv", "half_uv", "block", "source_sha256"):
                 if spec.get(field) != reference.get(field):
                     raise ValueError(f"Mismatched EXP-010 {field}")
-        beta, fit_curve = fit_beta(model, mat, physical, fit)
-        fits.append(fit_curve.assign(model=label))
         if spec["device"] != device:
             print(f"{label}: device changed, UV stream may differ from EXP-010")
+        models[label] = (model, spec, deploy)
+    return mat, physical, fit, test, models, meta
+
+
+def check_replay(start, curve, deploy, label):
+    prev = deploy[f"psnr_{start}_5"]
+    mid = next(row for row in curve if row["lod"] == start + 0.5)
+    if not abs(mid["linear_db"] - prev) <= 0.001:
+        raise ValueError(f"EXP-010 deploy PSNR mismatch at LOD {start + 0.5} for {label}")
+
+
+def run(args):
+    mat, physical, fit, test, models, meta = load_pair(
+        name=args.case, material=args.material, size=args.size, seed=args.seed, device=args.device,
+        exp010_root=args.exp010_root, pbr_root=args.pbr_root, source=args.source)
+    rows, diagnostics, fits = [], [], []
+    for label, (model, spec, deploy) in models.items():
+        beta, fit_curve = fit_beta(model, mat, physical, fit)
+        fits.append(fit_curve.assign(model=label))
         for start in STARTS:
             curve, terms = evaluate_span(model, mat, physical, test, start, beta)
-            if spec["device"] == device:
-                prev = deploy[f"psnr_{start}_5"]
-                mid = next(row for row in curve if row["lod"] == start + 0.5)
-                if abs(mid["linear_db"] - prev) > 0.001:
-                    raise ValueError(f"EXP-010 deploy PSNR mismatch at LOD {start + 0.5} for {tag}")
+            if spec["device"] == meta["device"]:
+                check_replay(start, curve, deploy, label)
             rows.extend(dict(model=label, **r) for r in curve)
             diagnostics.extend(dict(model=label, **r) for r in terms)
     curve = pd.DataFrame(rows)
@@ -221,7 +246,8 @@ def run(args):
     ref_terms = terms[terms.model == "G2"].reindex(terms.index)
     for field in ("endpoint_mse_term", "cross_mse_term", "nonlinear_remainder", "midpoint_mse"):
         terms["delta_" + field] = terms[field] - ref_terms[field]
-    out = args.output / key / phase / name
+    key = f"{args.material}_{args.size}_s{args.seed}"
+    out = args.output / key / meta["phase"] / args.case
     out.mkdir(parents=True, exist_ok=True)
     for filename, table in (("summary", summary), ("curve", curve), ("fit", pd.concat(fits)),
                             ("decomposition", terms.reset_index())):

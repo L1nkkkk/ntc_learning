@@ -1,0 +1,39 @@
+{
+  "stone_paving070": {
+    "submodule": "RTXNTC",
+    "directory": "assets/materials/PavingStones070",
+    "base_url": "https://media.githubusercontent.com/media/NVIDIA-RTX/RTXNTC/8311b54b4ae6ff54e488799f18ffd12b40e7742d",
+    "sha256": {
+      "AmbientOcclusion.jpg": "0d6c5a92a7ef3ac6f38ca67bf46ab284241e6a034ae9280f89ea66f5135ecc9a",
+      "Color.jpg": "88eb9ff046729f424a524b72f72d1c6b3f8d40dce63f1dcef657682d6a4d7742",
+      "Displacement.jpg": "f37eb9461062bc48c45b5e4c290257c3047b8ef1f4fa1a22b7fe7ca5c91d1cff",
+      "NormalDX.jpg": "cbb9a2638c17ea71128eb3ad5368e124583d0a812cd0ea6fc9d1d8adb10c685b",
+      "Roughness.jpg": "b48d5b9cf75115e74aba0b309a97bf70f25ce99d4d4672ae8dd3f1688fcc05ea"
+    }
+  },
+  "ground_068": {
+    "submodule": "NeuralTextureTraining",
+    "directory": "data/test_2k",
+    "base_url": "https://raw.githubusercontent.com/JackFishxxx/NeuralTextureTraining/4dda4c2cd85d89613ff581f8ee9a35b892f3279e",
+    "sha256": {
+      "Ground068_2K-JPG_AmbientOcclusion.jpg": "7cdb07071dd2e2d647f978726e3cd9e67e3a812f65b64910bbb622b5fb5ad01b",
+      "Ground068_2K-JPG_Color.jpg": "d4d2af12488a3506b43630d10f545272b2ccfe9fc55eb53b0111ed09176d9c07",
+      "Ground068_2K-JPG_Displacement.jpg": "b08833b4bb93c0896cb01985635d1eb4da65bb79620eeb226aa2c87b91b7ed5c",
+      "Ground068_2K-JPG_NormalGL.jpg": "33347cadf9b1c776f5e47d68651a6fe155b0aabefdeb2e200c409b139023f7aa",
+      "Ground068_2K-JPG_Roughness.jpg": "c45059785e6fd839656cd992b8be39d591c5619fbc0c3da376416290295a188e"
+    }
+  },
+  "metal_plates013": {
+    "submodule": "RTXNTC",
+    "directory": "assets/materials/MetalPlates013",
+    "base_url": "https://media.githubusercontent.com/media/NVIDIA-RTX/RTXNTC/8311b54b4ae6ff54e488799f18ffd12b40e7742d",
+    "sha256": {
+      "AmbientOcclusion.jpg": "c0c4e4f65a0eb5c15b2ddca403e0a568d3f1d30952f99eebca6a34db3d100834",
+      "Color.jpg": "9c0771c6baad01a303479067776fddee15ef5e8a3e7ec2f397ff53ff0f4a7a0a",
+      "Displacement.jpg": "e2404dee418e38a65ca110540cd86da25bfa1f16be96019531e055a68c0b240f",
+      "Metalness.jpg": "59504151cd824d51f0098e17e0c4f254499c9495f7e15ecb9c24b92cc765fe15",
+      "NormalDX.jpg": "facb95280f065f4392160582b4a8617bec81e514c18be4de0d29b3b6cd631e06",
+      "Roughness.jpg": "40275f9916233586e6a53aecbab0c00d6c6ccd5148b54c3cda165f1a6a11a22a"
+    }
+  }
+}
