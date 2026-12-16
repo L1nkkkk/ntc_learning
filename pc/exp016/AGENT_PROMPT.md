@@ -36,18 +36,20 @@ $py = "ntc_lab/.venv/Scripts/python.exe"
 & $py $runner status
 ```
 
-看到 running 时核对本轮日志和 `pc/runs/exp016/job/current.json` 的 options，避免重复启动。如果已有本地 `pc/exp016/data/` 结果，跳到第 4 节核验，勿覆盖。首次启动前依次运行以下命令。
+看到 running 时核对本轮日志和 `pc/runs/exp016/job/current.json` 的 options，避免重复启动。如果已有本地 `pc/exp016/data/` 结果，跳到第 4 节核验，勿覆盖。从旧版 `acc476e` 的着色器编译失败恢复时，请先快进到含 UBO 修复的 pc 分支。保留旧的 smoke 缓存和日志，新版按代码指纹自动隔离。首次启动或更新后依次运行以下命令。
 
 ```powershell
 & $py -m pytest -q pc/exp016/test_exp016.py
 if ($LASTEXITCODE -ne 0) { throw "tests failed" }
-& $py $runner check --prepare-missing
+& $py -u $runner check --prepare-missing
 if ($LASTEXITCODE -ne 0) { throw "preflight failed" }
 & $py -u $runner smoke
 if ($LASTEXITCODE -ne 0) { throw "smoke failed" }
 ```
 
-确认 `CHECK PASSED`、`SMOKE PASSED` 和预期显卡。若有多块 GPU，检查 CUDA 与 OpenGL 的设备名。素材默认在 `datasets/pbr_exp003/`，`--prepare-missing` 只补齐缺失素材并核验来源。如使用自定义素材目录，check、start 和续跑都加相同的 `--pbr-root <绝对路径>`。脚本会自动核对 EXP-015 浮点检查点的逐层哈希，缺失或不符时在本轮工作目录重建。无需手工拷贝权重。
+检查 `GLSL PREFLIGHT PASSED: 80 programs (std140 vec4)`、`CHECK PASSED`、`SMOKE PASSED` 和预期显卡。预检包括 9、10 通道的 check 与 full 模式。若再次出现驱动编译或输出校验错误，保留完整报错、配置名、通道数、模式和驱动版本，勿跳过 mlp32、切换 CPU 或修改驱动设置。
+
+若有多块 GPU，检查 CUDA 与 OpenGL 的设备名。素材默认在 `datasets/pbr_exp003/`，`--prepare-missing` 只补齐缺失素材并核验来源。如使用自定义素材目录，check、start 和续跑都加相同的 `--pbr-root <绝对路径>`。脚本会自动核对 EXP-015 浮点检查点的逐层哈希，缺失或不符时在本轮工作目录重建。无需手工拷贝权重。
 
 ## 3. 正式运行并监督到结束
 

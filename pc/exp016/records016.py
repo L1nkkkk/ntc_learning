@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 import run_exp015 as ref
-from gl016 import SCENES
+from gl016 import CHANNELS, SCENES, SLOTS
 from models016 import HEADS, SVD_MIN_RMS, expected_params, variants
 
 HERE = Path(__file__).resolve().parent
@@ -69,6 +69,7 @@ def protocol(smoke):
             "adapt": settings, "refit": dict(settings, steps=2 if smoke else 100, seed=91),
             "timing": dict(size=[64,32] if smoke else [2560,1440], warmup=1 if smoke else 3,
                            repeats=2 if smoke else 11, batch=2 if smoke else 6, scenes=list(SCENES)),
+            "shader_parameters": "std140 UBO, FP32 vec4, one binding per timed variant",
             "svd_min_rms": SVD_MIN_RMS, "encoding": "U8/BC7 alpha_fast, FP16 parameters, FP32 arithmetic",
             "interpolation": "raw endpoint lerp before clamp and normal normalization"}
 
@@ -135,6 +136,7 @@ def verify(folder, smoke=False):
         check(item["experiment"] == "EXP-016" and item["smoke"] is smoke, "Wrong experiment or smoke flag")
     check(manifest["sha256"] == {f:ref.checksum(folder/f) for f in FILES}, "File hash mismatch")
     check(info["protocol"] == opts and info["source_sha256"] == source_hashes(), "Source or protocol changed")
+    check(info["gl"]["shader_preflight"] == len(CHANNELS)*2*len(SLOTS), "Incomplete shader preflight")
     if not smoke:
         check(info["cuda_gpu"] and not info["gl"]["software"] and info["gl"]["timestamp_bits"] >= 32
               and "nvidia" in info["gl"]["GL_VENDOR"].lower()

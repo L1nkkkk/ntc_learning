@@ -7,9 +7,17 @@ layout(std430, binding=0) writeonly buffer Result { float outData[]; };
 #ifdef CHECK
 layout(std430, binding=1) readonly buffer Reference { vec4 probes[]; };
 #endif
-uniform float P[NP];
+// Keep decoder weights out of the driver's default uniform storage. A std140
+// array of vec4 keeps the original scalar order and needs only a final pad.
+layout(std140, binding=PARAM_SLOT) uniform DecoderParams {
+    vec4 packedParams[(NP + 3) / 4];
+};
 uniform int width, count, pattern, crossCount;
 uniform float fixedLod;
+
+float weightAt(int i) {
+    return packedParams[i >> 2][i & 3];
+}
 
 vec4 fetchFeature(sampler2D tex, vec2 uv, float level) {
     return (textureLod(tex, uv, level) - .5) * (255. / 256.);
@@ -27,23 +35,23 @@ void fetchPair(vec2 uv, int i, out vec4 a, out vec4 b) {
 }
 
 float dot8(int i, vec4 a, vec4 b) {
-    return dot(a, vec4(P[i], P[i+1], P[i+2], P[i+3])) +
-           dot(b, vec4(P[i+4], P[i+5], P[i+6], P[i+7]));
+    return dot(a, vec4(weightAt(i), weightAt(i+1), weightAt(i+2), weightAt(i+3))) +
+           dot(b, vec4(weightAt(i+4), weightAt(i+5), weightAt(i+6), weightAt(i+7)));
 }
 
 void decode(vec4 a, vec4 b, int level, float s, out float v[C]) {
 #if H > 0
     float h[H];
     for (int k=0; k<H; ++k) {
-        float x = dot8(k*IN_DIM,a,b) + P[H*IN_DIM+k];
+        float x = dot8(k*IN_DIM,a,b) + weightAt(H*IN_DIM+k);
 #ifdef LOD_INPUT
-        x += P[k*IN_DIM+8]*s;
+        x += weightAt(k*IN_DIM+8)*s;
 #endif
         h[k] = max(x, .1*x);
     }
     for (int j=0; j<C; ++j) {
-        float val = P[NP-C+j];
-        for (int k=0; k<H; ++k) val += h[k]*P[H*(IN_DIM+1+j)+k];
+        float val = weightAt(NP-C+j);
+        for (int k=0; k<H; ++k) val += h[k]*weightAt(H*(IN_DIM+1+j)+k);
         v[j] = val;
     }
 #else
@@ -55,18 +63,18 @@ void decode(vec4 a, vec4 b, int level, float s, out float v[C]) {
     for (int j=0; j<C; ++j) {
         int row = g*C+j;
 #ifdef SIX_BIAS
-        float val = dot8(row*8, a,b) + P[8*C+level*C+j];
+        float val = dot8(row*8, a,b) + weightAt(8*C+level*C+j);
 #else
-        float val = dot8(row*8, a,b) + P[8*GROUPS*C+row];
+        float val = dot8(row*8, a,b) + weightAt(8*GROUPS*C+row);
 #endif
 #if R > 0
-        float d = P[NP-3*C+row];
-        for (int k=0; k<R; ++k) d += P[27*C+24*R+row*R+k]*projected[k];
+        float d = weightAt(NP-3*C+row);
+        for (int k=0; k<R; ++k) d += weightAt(27*C+24*R+row*R+k)*projected[k];
         val += s*d;
 #elif defined(GLOBAL_DELTA)
-        val += s*(dot8(9*C+j*8,a,b) + P[NP-C+j]);
+        val += s*(dot8(9*C+j*8,a,b) + weightAt(NP-C+j));
 #elif defined(LOD_BIAS)
-        val += s*P[NP-C+j];
+        val += s*weightAt(NP-C+j);
 #endif
         v[j] = val;
     }

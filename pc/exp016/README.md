@@ -57,4 +57,12 @@ $$
 
 按照[执行单](AGENT_PROMPT.md)从仓库根目录调用 [run_exp016.py](run_exp016.py)。[模型与拟合](models016.py)、[采集](collect016.py)、[GL 接口](gl016.py)、[计算着色器](decoder016.comp)、[协议与校验](records016.py)、[测试](test_exp016.py) 均在本目录。
 
+### NVIDIA 驱动兼容性与计时口径
+
+旧版 `acc476e` 在 RTX 5060、驱动 595.71 的合成自检中，9 通道 `mlp32` 链接失败，日志含 `invalid local parameter number` 和 `program.local[0..590]`。这是该机默认 uniform 数组路径上的实测现象。不能据此推断所有 NVIDIA 驱动都有统一的 512 项限制。10 通道的 `rank4` 和 `direct6` 也分别有 516 和 540 个标量参数。
+
+当前所有 B0 和 G2 解码器统一使用 `std140` uniform buffer。部署参数仍按 FP16 舍入、计费，运行时按原顺序展开至 FP32，四个值组成一个 vec4，仅最后不足四个值时补零。最大配置为 10 通道 `mlp32_lod` 及其常量输入对照，共 650 个标量，缓冲区占 2,608 B。每个参与同轮计时的配置有独立绑定点，权重上传和绑定在计时区间之外。参数读取方式可能影响耗时，请在同一版本内配对比较。
+
+`check`、`smoke` 和正式采集在训练前均会编译、链接并实际运行 20 种配置 × 2 种通道数 × 2 种着色器模式。预检写入各自的已知输出，准备好所有配置后逆序调度，逐个回读，检查权重是否串用。只有 80 个程序都通过才继续。预检不计入正式画质与 GPU 计时表。
+
 `smoke` 仅在 `pc/runs/exp016/smoke/` 写合成数据。正式运行使用 NVIDIA CUDA 和原生 OpenGL。缓存与日志位于 `pc/runs/exp016/`，已有正式数据只读校验。通过完整校验后，在 `pc/exp016/data/` 归档 `run.json`、`manifest.json`、`models.csv`、`quality.csv`、`pairs.csv`、`boundary.csv` 和 `timings.csv`。脚本不执行 Git 写操作。数据回传后单独复算和写报告。

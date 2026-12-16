@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 
+import numpy as np
 import pytest
 import torch
 
@@ -13,6 +14,7 @@ from models016 import (HEADS, Head, Trainable, expected_params,
                        fit_head, linear_fit, ols, variants)
 from records016 import SCENES, protocol
 from collect016 import backbone, endpoints, float_levels
+from gl016 import CHANNELS, SLOTS, parameter_block
 
 
 @pytest.fixture(autouse=True)
@@ -39,6 +41,36 @@ def test_deployment():
                 assert h.packed().numel() == expected_params(name,c)
                 assert h.deployed().packed().dtype == torch.float16
     assert [2*expected_params(k,9) for k in ("shared","group_mean","rank1","rank2","direct6")] == [162,486,642,744,972]
+
+
+def test_independent_ubo_bindings_for_paired_programs():
+    assert CHANNELS == (9, 10)
+    assert set(SLOTS) == {f"{arch}/{name}" for arch, name, stage in variants() if stage == "frozen"}
+    assert sorted(SLOTS.values()) == list(range(20))
+    # The 9-channel synthetic material alone did not expose these large Metal heads.
+    assert expected_params("mlp32", 9) == 585
+    assert expected_params("rank4", 10) == 516
+    assert expected_params("direct6", 10) == 540
+
+
+@torch.no_grad()
+def test_std140_vec4_order_and_padding():
+    for channels in CHANNELS:
+        for label in SLOTS:
+            h = Head(label.split("/")[1], channels)
+            for p in h.parameters():
+                p.normal_()
+            raw = h.packed().float().numpy()
+            data = parameter_block(h)
+            assert len(data) == ((len(raw)+3)//4)*16
+            words = np.frombuffer(data, np.float32).reshape(-1, 4)
+            idx = np.arange(len(raw))
+            np.testing.assert_array_equal(words[idx >> 2, idx & 3], raw)
+            assert not words.ravel()[len(raw):].any()
+    h = Head("mlp32_lod", 10)
+    h.out[-1] = float("nan")
+    with pytest.raises(ValueError, match="Bad parameter"):
+        parameter_block(h)
 
 
 def test_rank_and_nullspace():

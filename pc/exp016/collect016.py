@@ -224,6 +224,7 @@ def run(args):
             with ExitStack() as tmp:
                 tex = ref.Texture(gpu, [np.zeros((4,4,4), dtype=np.uint8)], "bc7_reencoded")
                 tmp.callback(tex.close)
+                gpu.info["shader_preflight"] = gpu.preflight(tex)
             materials = []
             for name in (("synthetic_mat",) if smoke else ref.MATERIALS):
                 mat = ref._material(args, name)
@@ -237,7 +238,7 @@ def run(args):
             info = dict(**meta, started_utc=ref.now(), revision="smoke" if smoke else ref.git("rev-parse","HEAD"),
                         platform=platform.system(), python=platform.python_version(), materials={},
                         gl={k:v for k,v in gpu.info.items() if k.startswith("GL_")
-                            or k in ("software", "timestamp_bits")})
+                            or k in ("software", "timestamp_bits", "shader_preflight")})
             data = {k:[] for k in TABLES}
             progress(f"Local cache {work}")
             for mat in materials:
