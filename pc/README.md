@@ -6,7 +6,7 @@
 
 ## 从哪里开始
 
-**下一轮方案**　[EXP-021](exp021/README.md) 选取 Godot TPS Demo、SuperTuxKart 和 Warzone 2100。先按[本地 Agent 部署单](exp021/AGENT_PROMPT.md)确认原版关卡与回放可用，游戏内 LFNTC 画质、驻留和耗时尚待接入后验证。
+**当前实验**　[EXP-021B1–B4](exp021b/README.md) 在 Godot TPS Demo 里检查 BC7 端口、六材质训练、原尺寸迁移和静态关卡回放。[本地 Agent 四段执行单](exp021b/AGENT_PROMPT.md) 可一次启动，也可按阶段续跑。[021A 原版部署](exp021/AGENT_PROMPT.md) 涵盖三款游戏，另外两款的接入留在后续。
 
 **最新结果**　[EXP-020A + EXP-017A/B 联合报告](exp020a/REPORT.md) 比较 33 个模型。相近纹理预算下，单链在四档的近景 PSNR 都更高。视频评分随材质分化，石板路四档均值都更高，砂砾地面和金属板都更低。重训 G2 256 相对全尺寸双链省 20.01% 的纹理，LOD 0 和 35 个连续内点分别低 0.041 和 0.865 dB。1440p 连续与交错 LOD 解码分别多用 0.0733 和 0.1222 ms。[原始画面对照与复算](exp020a/REPORT.md#复算与看图)
 
@@ -26,7 +26,7 @@
 | [EXP-019A · Rank2 权重预合并与着色器寻址](exp019a/README.md) | 同一份 Rank2 权重能否保持画质并缩短 1440p 解码时间？ | [已完成 · 报告](exp019a/REPORT.md) |
 | [EXP-019B · 按组选择 Rank2 权重](exp019b/README.md) | 原始 Rank2 只做三路组选择，能否保留速度并降低交错 LOD 的代价？ | [已完成 · 报告](exp019b/REPORT.md) |
 | [EXP-020 · 多材质场景与动态稳定性](exp020/README.md) | 真实镜头、纹理驻留和各向异性过滤会怎样改变结论？ | [020A 已完成 · 报告](exp020a/REPORT.md)，引擎驻留待测 |
-| [EXP-021 · 可玩场景与开源游戏](exp021/README.md) | 单链能否保住实际游戏镜头的画质，能释放多少纹理空间，整帧多花多少时间？ | 方案已归档 · [021A 原版部署待执行](exp021/AGENT_PROMPT.md) |
+| [EXP-021 · 可玩场景与开源游戏](exp021/README.md) | 单链能否保住实际游戏镜头的画质，能释放多少纹理空间，整帧多花多少时间？ | 原版环境已核对 · [021B1–B4 本机执行](exp021b/AGENT_PROMPT.md) |
 
 各目录的 README 记录实验设计。已完成的实验附执行说明、原始数据和复算代码，见 [EXP-015 执行与复算](exp015/EXPERIMENT_PLAN.md)。
 

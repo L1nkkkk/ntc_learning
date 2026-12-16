@@ -1,0 +1,80 @@
+[
+  {
+    "name": "set_asphalt",
+    "metallic": "0.5",
+    "normal_scale": "1.5",
+    "roughness": "1.0",
+    "filter": "5",
+    "maps": [
+      "level/textures/structure/set_asphalt_albedo.png",
+      "level/textures/structure/set_asphalt_normal.png",
+      "level/textures/structure/set_asphalt_orm.png"
+    ],
+    "side": 4096
+  },
+  {
+    "name": "tile_simple_floor",
+    "metallic": "0.5",
+    "normal_scale": "2.0",
+    "roughness": "1.0",
+    "filter": "5",
+    "maps": [
+      "level/textures/structure/tile_simple_floor_albedo.png",
+      "level/textures/structure/tile_simple_floor_normal.png",
+      "level/textures/structure/tile_simple_floor_orm.png"
+    ],
+    "side": 1024
+  },
+  {
+    "name": "tile_anti_slip_metal",
+    "metallic": "1.0",
+    "normal_scale": "1.0",
+    "roughness": "0.75",
+    "filter": "5",
+    "maps": [
+      "level/textures/structure/tile_anti_slip_albedo.png",
+      "level/textures/structure/tile_anti_slip_metal_normal.png",
+      "level/textures/structure/tile_anti_slip_metal_orm.png"
+    ],
+    "side": 1024
+  },
+  {
+    "name": "tile_rivet_panels",
+    "metallic": "0.5",
+    "normal_scale": "1.0",
+    "roughness": "1.0",
+    "filter": "5",
+    "maps": [
+      "level/textures/structure/tile_rivet_panels_albedo.png",
+      "level/textures/structure/tile_rivet_panels_normal.png",
+      "level/textures/structure/tile_rivet_panels_orm.png"
+    ],
+    "side": 2048
+  },
+  {
+    "name": "column",
+    "metallic": "0.5",
+    "normal_scale": "1.0",
+    "roughness": "1.0",
+    "filter": "5",
+    "maps": [
+      "level/textures/structure/column_albedo.png",
+      "level/textures/structure/column_normal.png",
+      "level/textures/structure/column_orm.png"
+    ],
+    "side": 4096
+  },
+  {
+    "name": "container2",
+    "metallic": "0.5",
+    "normal_scale": "1.0",
+    "roughness": "1.0",
+    "filter": "5",
+    "maps": [
+      "level/textures/props/container2_albedo.png",
+      "level/textures/props/container2_normal.png",
+      "level/textures/props/container2_orm.png"
+    ],
+    "side": 1024
+  }
+]
