@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="532" viewBox="0 0 960 532" role="img"><title>同一份 Rank2 权重，改变端点选择方式能省多少时间？</title>
+<rect width="960" height="532" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">同一份 Rank2 权重，改变端点选择方式能省多少时间？</text>
+<text x="30.00" y="77.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">RTX 5060   /   1440p   /   连续 LOD 0–5   /   每行 48 组计时，单位 ms</text>
+<rect x="22.00" y="278.00" width="916.00" height="92.00" fill="#e8f5f1"/>
+<path d="M219.00 135.00L219.00 463.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="219.00" y="121.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0</text>
+<path d="M304.00 135.00L304.00 463.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="304.00" y="121.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.2</text>
+<path d="M389.00 135.00L389.00 463.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="389.00" y="121.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.4</text>
+<path d="M474.00 135.00L474.00 463.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="474.00" y="121.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.6</text>
+<path d="M559.00 135.00L559.00 463.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="559.00" y="121.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.8</text>
+<path d="M644.00 135.00L644.00 463.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="644.00" y="121.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">1</text>
+<text x="30.00" y="121.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">解码实现</text>
+<text x="774.00" y="121.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">耗时中位数</text>
+<text x="926.00" y="121.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">较 B0 多用</text>
+<text x="30.00" y="162.00" font-size="18" fill="#b24517" text-anchor="start" font-weight="400">原始 Rank2</text>
+<rect x="219.00" y="146.00" width="404.50" height="20.00" fill="#b24517"/>
+<text x="774.00" y="162.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">0.9518</text>
+<text x="926.00" y="162.00" font-size="18" fill="#b24517" text-anchor="end" font-weight="700">+0.8523</text>
+<text x="30.00" y="210.00" font-size="18" fill="#23598c" text-anchor="start" font-weight="400">预合并 · 标量</text>
+<rect x="219.00" y="194.00" width="269.06" height="20.00" fill="#23598c"/>
+<text x="774.00" y="210.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">0.6331</text>
+<text x="926.00" y="210.00" font-size="18" fill="#23598c" text-anchor="end" font-weight="700">+0.5449</text>
+<text x="30.00" y="258.00" font-size="18" fill="#23598c" text-anchor="start" font-weight="400">预合并 · vec4</text>
+<rect x="219.00" y="242.00" width="183.63" height="20.00" fill="#23598c"/>
+<text x="774.00" y="258.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">0.4321</text>
+<text x="926.00" y="258.00" font-size="18" fill="#23598c" text-anchor="end" font-weight="700">+0.3439</text>
+<text x="30.00" y="306.00" font-size="18" fill="#007461" text-anchor="start" font-weight="700">switch · 标量</text>
+<rect x="219.00" y="290.00" width="68.21" height="20.00" fill="#007461"/>
+<text x="774.00" y="306.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">0.1605</text>
+<text x="926.00" y="306.00" font-size="18" fill="#007461" text-anchor="end" font-weight="700">+0.0717</text>
+<text x="30.00" y="354.00" font-size="18" fill="#007461" text-anchor="start" font-weight="700">switch · vec4</text>
+<rect x="219.00" y="338.00" width="68.09" height="20.00" fill="#007461"/>
+<text x="774.00" y="354.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">0.1602</text>
+<text x="926.00" y="354.00" font-size="18" fill="#007461" text-anchor="end" font-weight="700">+0.0715</text>
+<text x="30.00" y="402.00" font-size="18" fill="#48657b" text-anchor="start" font-weight="400">G2 共享</text>
+<rect x="219.00" y="386.00" width="42.46" height="20.00" fill="#48657b"/>
+<text x="774.00" y="402.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">0.0999</text>
+<text x="926.00" y="402.00" font-size="18" fill="#48657b" text-anchor="end" font-weight="700">+0.0114</text>
+<text x="30.00" y="450.00" font-size="18" fill="#48657b" text-anchor="start" font-weight="400">B0 共享</text>
+<rect x="219.00" y="434.00" width="37.89" height="20.00" fill="#48657b"/>
+<text x="774.00" y="450.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">0.0892</text>
+<text x="926.00" y="450.00" font-size="18" fill="#48657b" text-anchor="end" font-weight="700">基准</text>
+<path d="M30.00 476.00L930.00 476.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="507.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">前五行使用相同的 BC7 块。最右列先在同材质、同轮内与 B0 相减，再取中位数。</text>
+</g></svg>

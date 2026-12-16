@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="646" viewBox="0 0 960 646" role="img"><title>交错的 0.5 和 1.5 是唯一中位差超出预算的场景</title>
+<rect width="960" height="646" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">交错的 0.5 和 1.5 是唯一中位差超出预算的场景</text>
+<text x="30.00" y="76.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">switch_vec4 减 B0 共享，单位 ms   /   点为配对中位差，线为第 25 至 75 百分位</text>
+<rect x="22.00" y="303.00" width="916.00" height="42.00" fill="#e8f5f1"/>
+<rect x="22.00" y="518.00" width="916.00" height="42.00" fill="#fff0e6"/>
+<text x="222.00" y="117.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.00</text>
+<path d="M222.00 132.00L222.00 565.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="340.50" y="117.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.05</text>
+<path d="M340.50 132.00L340.50 565.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="459.00" y="117.00" font-size="16" fill="#b24517" text-anchor="middle" font-weight="700">0.10</text>
+<path d="M459.00 132.00L459.00 565.00" stroke="#b24517" stroke-width="2"/>
+<text x="577.50" y="117.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.15</text>
+<path d="M577.50 132.00L577.50 565.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="696.00" y="117.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.20</text>
+<path d="M696.00 132.00L696.00 565.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="117.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">LOD 与排列</text>
+<text x="806.00" y="117.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">中位差</text>
+<text x="928.00" y="117.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">预算内轮次</text>
+<text x="30.00" y="158.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">固定 LOD 0</text>
+<path d="M253.51 152.00L256.42 152.00" stroke="#007461" stroke-width="5"/>
+<circle cx="254.88" cy="152.00" r="5.3" fill="#007461"/>
+<text x="806.00" y="158.00" font-size="17" fill="#007461" text-anchor="end" font-weight="700">+0.0139</text>
+<text x="928.00" y="158.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">47 / 48</text>
+<text x="30.00" y="201.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">固定 LOD 0.5</text>
+<path d="M371.00 195.00L384.86 195.00" stroke="#007461" stroke-width="5"/>
+<circle cx="373.41" cy="195.00" r="5.3" fill="#007461"/>
+<text x="806.00" y="201.00" font-size="17" fill="#007461" text-anchor="end" font-weight="700">+0.0639</text>
+<text x="928.00" y="201.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">47 / 48</text>
+<text x="30.00" y="244.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">固定 LOD 1.5</text>
+<path d="M391.66 238.00L402.67 238.00" stroke="#007461" stroke-width="5"/>
+<circle cx="394.73" cy="238.00" r="5.3" fill="#007461"/>
+<text x="806.00" y="244.00" font-size="17" fill="#007461" text-anchor="end" font-weight="700">+0.0729</text>
+<text x="928.00" y="244.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">47 / 48</text>
+<text x="30.00" y="287.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">固定 LOD 2.5</text>
+<path d="M380.87 281.00L392.85 281.00" stroke="#007461" stroke-width="5"/>
+<circle cx="382.77" cy="281.00" r="5.3" fill="#007461"/>
+<text x="806.00" y="287.00" font-size="17" fill="#007461" text-anchor="end" font-weight="700">+0.0678</text>
+<text x="928.00" y="287.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">47 / 48</text>
+<text x="30.00" y="330.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">连续 0–5</text>
+<path d="M389.88 324.00L401.08 324.00" stroke="#007461" stroke-width="5"/>
+<circle cx="391.38" cy="324.00" r="5.3" fill="#007461"/>
+<text x="806.00" y="330.00" font-size="17" fill="#007461" text-anchor="end" font-weight="700">+0.0715</text>
+<text x="928.00" y="330.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">45 / 48</text>
+<text x="30.00" y="373.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">随机 UV · 0.5</text>
+<path d="M312.64 367.00L333.69 367.00" stroke="#007461" stroke-width="5"/>
+<circle cx="313.63" cy="367.00" r="5.3" fill="#007461"/>
+<text x="806.00" y="373.00" font-size="17" fill="#007461" text-anchor="end" font-weight="700">+0.0387</text>
+<text x="928.00" y="373.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">48 / 48</text>
+<text x="30.00" y="416.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">0 / 1 · 分块</text>
+<path d="M256.86 410.00L259.64 410.00" stroke="#007461" stroke-width="5"/>
+<circle cx="258.18" cy="410.00" r="5.3" fill="#007461"/>
+<text x="806.00" y="416.00" font-size="17" fill="#007461" text-anchor="end" font-weight="700">+0.0153</text>
+<text x="928.00" y="416.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">46 / 48</text>
+<text x="30.00" y="459.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">0 / 1 · 交错</text>
+<path d="M347.34 453.00L356.66 453.00" stroke="#007461" stroke-width="5"/>
+<circle cx="350.24" cy="453.00" r="5.3" fill="#007461"/>
+<text x="806.00" y="459.00" font-size="17" fill="#007461" text-anchor="end" font-weight="700">+0.0541</text>
+<text x="928.00" y="459.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">46 / 48</text>
+<text x="30.00" y="502.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">0.5 / 1.5 · 分块</text>
+<path d="M383.09 496.00L395.54 496.00" stroke="#007461" stroke-width="5"/>
+<circle cx="386.62" cy="496.00" r="5.3" fill="#007461"/>
+<text x="806.00" y="502.00" font-size="17" fill="#007461" text-anchor="end" font-weight="700">+0.0695</text>
+<text x="928.00" y="502.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">42 / 48</text>
+<text x="30.00" y="545.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">0.5 / 1.5 · 交错</text>
+<path d="M574.62 539.00L607.06 539.00" stroke="#b24517" stroke-width="5"/>
+<circle cx="579.45" cy="539.00" r="5.3" fill="#b24517"/>
+<text x="806.00" y="545.00" font-size="17" fill="#b24517" text-anchor="end" font-weight="700">+0.1508</text>
+<text x="928.00" y="545.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">1 / 48</text>
+<path d="M30.00 575.00L930.00 575.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="604.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">预算线为 +0.10 ms。每场景包含 3 份材质各 16 轮，所有轮次均计入。</text>
+<text x="30.00" y="630.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">分块每 8 列切换一次 LOD，交错每 2 列切换一次。两种排列中两档 LOD 各占一半。</text>
+</g></svg>

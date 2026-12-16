@@ -4,7 +4,7 @@
 
 **桌面显卡上，哪些工作负载能把单链的访问优势转化为更短的 GPU 时间？**
 
-先做 [EXP-019A · Rank2 权重预合并与着色器寻址](../exp019a/README.md)。在 EXP-016 的 RTX 5060 上复用联合训练检查点，验证相同 BC7 块及权重下的输出等价性，分场景测量不同解码实现。见[本地执行单](../exp019a/AGENT_PROMPT.md)。
+[EXP-019A · Rank2 权重预合并与着色器寻址](../exp019a/REPORT.md) 已完成。在 RTX 5060 上，使用同一份联合训练权重，六端点 `switch` 将 1440p 连续 LOD 解码时间降低 83.0%。相对 B0，十种场景中有九种的配对中位差小于 0.10 ms。交错访问的代价仍然突出。见[场景对照](../exp019a/analysis/budget.svg)与[实验设计](../exp019a/README.md)。
 
 后续完整对照计划在 RTX 5060 Ti 上复用 [EXP-014 着色器](../../ntc_lab/src/ntc_lab/exp014.comp) 与[平衡计时顺序](../../ntc_lab/src/ntc_lab/exp014_bench.py)。比较传统 BCn、B0、G2、D1 和入选的 LOD 条件化解码器。使用相同输出属性和写回，分开计时采样与完整解码。
 

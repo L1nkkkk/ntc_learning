@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="566" viewBox="0 0 960 566" role="img"><title>同样的 LOD 比例，交错排列要多花多少时间？</title>
+<rect width="960" height="566" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">同样的 LOD 比例，交错排列要多花多少时间？</text>
+<text x="30.00" y="76.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">深色为低 LOD，浅色为高 LOD。每格代表 1 列像素，竖线分隔两个 8 列宽的工作组。</text>
+<text x="30.00" y="136.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">分块</text>
+<rect x="95.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="116.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="137.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="158.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="179.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="200.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="221.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="242.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="263.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="284.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="305.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="326.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="347.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="368.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="389.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="410.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<path d="M262.00 99.00L262.00 160.00" stroke="#122d42" stroke-width="1.5"/>
+<text x="499.00" y="136.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">交错</text>
+<rect x="564.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="585.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="606.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="627.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="648.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="669.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="690.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="711.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="732.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="753.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="774.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="795.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="816.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="837.00" y="105.00" width="19.00" height="49.00" fill="#9bc7e8"/>
+<rect x="858.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<rect x="879.00" y="105.00" width="19.00" height="49.00" fill="#23598c"/>
+<path d="M731.00 99.00L731.00 160.00" stroke="#122d42" stroke-width="1.5"/>
+<text x="30.00" y="193.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">每份材质先比较交错与分块各自的耗时中位数，再列出三份材质的百分比变化范围。</text>
+<rect x="23.00" y="451.00" width="915.00" height="41.00" fill="#e8f5f1"/>
+<text x="232.00" y="235.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="700">LOD 0 和 1</text>
+<path d="M232.00 250.00L232.00 494.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M402.00 250.00L402.00 494.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="273.00" font-size="17" fill="#48657b" text-anchor="start" font-weight="400">B0 共享</text>
+<rect x="232.00" y="259.00" width="0.67" height="16.00" fill="#48657b"/>
+<text x="559.00" y="273.00" font-size="16" fill="#48657b" text-anchor="end" font-weight="400">+0.3 至 +0.5%</text>
+<text x="30.00" y="314.00" font-size="17" fill="#48657b" text-anchor="start" font-weight="400">G2 共享</text>
+<rect x="232.00" y="300.00" width="3.94" height="16.00" fill="#48657b"/>
+<text x="559.00" y="314.00" font-size="16" fill="#48657b" text-anchor="end" font-weight="400">+2.3 至 +2.5%</text>
+<text x="30.00" y="355.00" font-size="17" fill="#48657b" text-anchor="start" font-weight="400">原始 Rank2</text>
+<rect x="231.94" y="341.00" width="0.06" height="16.00" fill="#48657b"/>
+<text x="559.00" y="355.00" font-size="16" fill="#48657b" text-anchor="end" font-weight="400">-3.2 至 +1.4%</text>
+<text x="30.00" y="396.00" font-size="17" fill="#23598c" text-anchor="start" font-weight="400">预合并 · 标量</text>
+<rect x="232.00" y="382.00" width="159.87" height="16.00" fill="#23598c"/>
+<text x="559.00" y="396.00" font-size="16" fill="#23598c" text-anchor="end" font-weight="400">+94.0 至 +94.6%</text>
+<text x="30.00" y="437.00" font-size="17" fill="#23598c" text-anchor="start" font-weight="400">预合并 · vec4</text>
+<rect x="232.00" y="423.00" width="155.21" height="16.00" fill="#23598c"/>
+<text x="559.00" y="437.00" font-size="16" fill="#23598c" text-anchor="end" font-weight="400">+91.3 至 +92.4%</text>
+<text x="30.00" y="478.00" font-size="17" fill="#007461" text-anchor="start" font-weight="700">switch · vec4</text>
+<rect x="232.00" y="464.00" width="62.53" height="16.00" fill="#007461"/>
+<text x="559.00" y="478.00" font-size="16" fill="#007461" text-anchor="end" font-weight="700">+36.3 至 +39.3%</text>
+<text x="602.00" y="235.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="700">LOD 0.5 和 1.5</text>
+<path d="M602.00 250.00L602.00 494.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M772.00 250.00L772.00 494.00" stroke="#d9e2e9" stroke-width="1"/>
+<rect x="602.00" y="259.00" width="2.45" height="16.00" fill="#48657b"/>
+<text x="929.00" y="273.00" font-size="16" fill="#48657b" text-anchor="end" font-weight="400">+1.3 至 +1.7%</text>
+<rect x="602.00" y="300.00" width="11.02" height="16.00" fill="#48657b"/>
+<text x="929.00" y="314.00" font-size="16" fill="#48657b" text-anchor="end" font-weight="400">+5.8 至 +6.7%</text>
+<rect x="602.00" y="341.00" width="52.85" height="16.00" fill="#48657b"/>
+<text x="929.00" y="355.00" font-size="16" fill="#48657b" text-anchor="end" font-weight="400">+31.1 至 +37.8%</text>
+<rect x="602.00" y="382.00" width="164.31" height="16.00" fill="#23598c"/>
+<text x="929.00" y="396.00" font-size="16" fill="#23598c" text-anchor="end" font-weight="400">+96.6 至 +96.9%</text>
+<rect x="602.00" y="423.00" width="162.01" height="16.00" fill="#23598c"/>
+<text x="929.00" y="437.00" font-size="16" fill="#23598c" text-anchor="end" font-weight="400">+95.3 至 +95.7%</text>
+<rect x="602.00" y="464.00" width="88.42" height="16.00" fill="#007461"/>
+<text x="929.00" y="478.00" font-size="16" fill="#007461" text-anchor="end" font-weight="700">+52.0 至 +53.7%</text>
+<path d="M30.00 505.00L930.00 505.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="538.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">条长代表三份材质的变化率中位数。左列两档使用同组特征，右列还改变了跨组采样路径。</text>
+</g></svg>
