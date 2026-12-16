@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="492" viewBox="0 0 960 492" role="img"><title>G2 与双链 B0 的 PSNR 差距</title>
+<rect width="960" height="492" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">G2 与双链 B0 的 PSNR 差距</text>
+<text x="30.00" y="75.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">三材质等权  /  41 个 LOD  /  同阶段 B0 减 G2，越接近零越好</text>
+<path d="M93.00 110.00L123.00 110.00" stroke="#466073" stroke-width="3.5"/>
+<text x="135.00" y="116.00" font-size="17" fill="#466073" text-anchor="start" font-weight="700">浮点特征</text>
+<path d="M292.00 110.00L322.00 110.00" stroke="#097963" stroke-width="3.5"/>
+<text x="334.00" y="116.00" font-size="17" fill="#097963" text-anchor="start" font-weight="700">直接 BC7 回拟合</text>
+<path d="M89.00 143.00L89.00 402.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="89.00" y="427.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">LOD 0</text>
+<path d="M253.00 143.00L253.00 402.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="253.00" y="427.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">LOD 1</text>
+<path d="M417.00 143.00L417.00 402.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="417.00" y="427.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">LOD 2</text>
+<path d="M581.00 143.00L581.00 402.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="581.00" y="427.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">LOD 3</text>
+<path d="M745.00 143.00L745.00 402.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="745.00" y="427.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">LOD 4</text>
+<path d="M909.00 143.00L909.00 402.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="909.00" y="427.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">LOD 5</text>
+<path d="M89.00 402.00L909.00 402.00" stroke="#466073" stroke-width="1"/>
+<text x="72.00" y="407.00" font-size="15" fill="#466073" text-anchor="end" font-weight="400">0 dB</text>
+<path d="M89.00 332.00L909.00 332.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="72.00" y="337.00" font-size="15" fill="#466073" text-anchor="end" font-weight="400">2 dB</text>
+<path d="M89.00 262.00L909.00 262.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="72.00" y="267.00" font-size="15" fill="#466073" text-anchor="end" font-weight="400">4 dB</text>
+<path d="M89.00 192.00L909.00 192.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="72.00" y="197.00" font-size="15" fill="#466073" text-anchor="end" font-weight="400">6 dB</text>
+<polyline points="89.0,313.5 109.5,316.7 130.0,314.6 150.5,304.3 171.0,284.9 191.5,257.9 212.0,227.5 232.5,197.8 253.0,172.1 273.5,181.6 294.0,191.1 314.5,199.3 335.0,204.5 355.5,205.0 376.0,199.3 396.5,187.5 417.0,171.1 437.5,198.8 458.0,225.7 478.5,246.7 499.0,255.3 519.5,248.4 540.0,228.6 560.5,201.7 581.0,173.0 601.5,189.2 622.0,206.5 642.5,223.4 663.0,237.8 683.5,247.5 704.0,251.0 724.5,248.3 745.0,240.0 765.5,266.1 786.0,294.2 806.5,320.5 827.0,338.7 847.5,343.1 868.0,333.4 888.5,314.7 909.0,292.8" fill="none" stroke="#466073" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="89" cy="313.4896857255235" r="4.5" fill="#466073"/>
+<circle cx="253" cy="172.08269193577829" r="4.5" fill="#466073"/>
+<circle cx="417" cy="171.1425606382404" r="4.5" fill="#466073"/>
+<circle cx="581" cy="172.98309468680122" r="4.5" fill="#466073"/>
+<circle cx="745" cy="240.02972326844437" r="4.5" fill="#466073"/>
+<circle cx="909" cy="292.8430800298924" r="4.5" fill="#466073"/>
+<text x="433.00" y="162.14" font-size="17" fill="#466073" text-anchor="start" font-weight="700">6.60 dB</text>
+<polyline points="89.0,358.8 109.5,360.4 130.0,360.4 150.5,357.8 171.0,352.1 191.5,343.6 212.0,333.2 232.5,322.4 253.0,312.6 273.5,313.2 294.0,313.3 314.5,312.2 335.0,309.5 355.5,305.3 376.0,300.0 396.5,294.7 417.0,290.1 437.5,293.6 458.0,298.6 478.5,304.6 499.0,311.0 519.5,316.6 540.0,320.5 560.5,322.8 581.0,323.7 601.5,324.7 622.0,325.2 642.5,324.8 663.0,323.3 683.5,321.2 704.0,318.7 724.5,316.2 745.0,313.8 765.5,318.8 786.0,325.4 806.5,333.7 827.0,343.0 847.5,351.4 868.0,357.3 888.5,359.9 909.0,359.6" fill="none" stroke="#097963" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="89" cy="358.77493990554626" r="4.5" fill="#097963"/>
+<circle cx="253" cy="312.5599955306672" r="4.5" fill="#097963"/>
+<circle cx="417" cy="290.10182568383794" r="4.5" fill="#097963"/>
+<circle cx="581" cy="323.7352643843236" r="4.5" fill="#097963"/>
+<circle cx="745" cy="313.8471526918018" r="4.5" fill="#097963"/>
+<circle cx="909" cy="359.5774121720911" r="4.5" fill="#097963"/>
+<text x="433.00" y="281.10" font-size="17" fill="#097963" text-anchor="start" font-weight="700">3.20 dB</text>
+<path d="M30.00 448.00L930.00 448.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="475.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">两条曲线都在 LOD 2 达到最大差距。压缩后差距缩小，B0 自身的 PSNR 也下降了。</text>
+</g></svg>

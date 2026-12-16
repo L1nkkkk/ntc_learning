@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img"><title>哪些属性贡献了最多的额外误差？</title>
+<rect width="960" height="440" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">哪些属性贡献了最多的额外误差？</text>
+<text x="30.00" y="75.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">BC7 回拟合  /  41 个 LOD  /  各属性在 G2 相对 B0 新增 MSE 中的占比</text>
+<text x="284.00" y="117.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="700">三材质平均</text>
+<text x="477.00" y="117.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="700">Stone</text>
+<text x="670.00" y="117.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="700">Ground</text>
+<text x="863.00" y="117.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="700">Metal</text>
+<path d="M30.00 132.00L930.00 132.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="162.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">环境光遮蔽</text>
+<rect x="192.00" y="148.00" width="62.24" height="16.00" fill="#097963"/>
+<text x="354.00" y="162.00" font-size="16" fill="#097963" text-anchor="end" font-weight="700">27.7%</text>
+<rect x="385.00" y="148.00" width="52.57" height="16.00" fill="#b2cfe2"/>
+<text x="547.00" y="162.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">23.4%</text>
+<rect x="578.00" y="148.00" width="94.42" height="16.00" fill="#097963"/>
+<text x="740.00" y="162.00" font-size="16" fill="#097963" text-anchor="end" font-weight="700">42.0%</text>
+<rect x="771.00" y="148.00" width="35.47" height="16.00" fill="#b2cfe2"/>
+<text x="933.00" y="162.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">15.8%</text>
+<text x="30.00" y="200.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">高度</text>
+<rect x="192.00" y="186.00" width="47.81" height="16.00" fill="#b2cfe2"/>
+<text x="354.00" y="200.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">21.2%</text>
+<rect x="385.00" y="186.00" width="55.33" height="16.00" fill="#b2cfe2"/>
+<text x="547.00" y="200.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">24.6%</text>
+<rect x="578.00" y="186.00" width="62.96" height="16.00" fill="#b2cfe2"/>
+<text x="740.00" y="200.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">28.0%</text>
+<rect x="771.00" y="186.00" width="25.02" height="16.00" fill="#b2cfe2"/>
+<text x="933.00" y="200.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">11.1%</text>
+<text x="30.00" y="238.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">基础色</text>
+<rect x="192.00" y="224.00" width="39.25" height="16.00" fill="#b2cfe2"/>
+<text x="354.00" y="238.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">17.4%</text>
+<rect x="385.00" y="224.00" width="76.73" height="16.00" fill="#097963"/>
+<text x="547.00" y="238.00" font-size="16" fill="#097963" text-anchor="end" font-weight="700">34.1%</text>
+<rect x="578.00" y="224.00" width="33.46" height="16.00" fill="#b2cfe2"/>
+<text x="740.00" y="238.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">14.9%</text>
+<rect x="771.00" y="224.00" width="13.92" height="16.00" fill="#b2cfe2"/>
+<text x="933.00" y="238.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">6.2%</text>
+<text x="30.00" y="276.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">粗糙度</text>
+<rect x="192.00" y="262.00" width="31.43" height="16.00" fill="#b2cfe2"/>
+<text x="354.00" y="276.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">14.0%</text>
+<rect x="385.00" y="262.00" width="10.45" height="16.00" fill="#b2cfe2"/>
+<text x="547.00" y="276.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">4.6%</text>
+<rect x="578.00" y="262.00" width="11.88" height="16.00" fill="#b2cfe2"/>
+<text x="740.00" y="276.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">5.3%</text>
+<rect x="771.00" y="262.00" width="70.31" height="16.00" fill="#b2cfe2"/>
+<text x="933.00" y="276.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">31.3%</text>
+<text x="30.00" y="314.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">金属度</text>
+<rect x="192.00" y="300.00" width="26.29" height="16.00" fill="#b2cfe2"/>
+<text x="354.00" y="314.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">11.7%</text>
+<text x="477.00" y="314.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">无此属性</text>
+<text x="670.00" y="314.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">无此属性</text>
+<rect x="771.00" y="300.00" width="76.99" height="16.00" fill="#097963"/>
+<text x="933.00" y="314.00" font-size="16" fill="#097963" text-anchor="end" font-weight="700">34.2%</text>
+<text x="30.00" y="352.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">法线</text>
+<rect x="192.00" y="338.00" width="17.99" height="16.00" fill="#b2cfe2"/>
+<text x="354.00" y="352.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">8.0%</text>
+<rect x="385.00" y="338.00" width="29.92" height="16.00" fill="#b2cfe2"/>
+<text x="547.00" y="352.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">13.3%</text>
+<rect x="578.00" y="338.00" width="22.28" height="16.00" fill="#b2cfe2"/>
+<text x="740.00" y="352.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">9.9%</text>
+<rect x="771.00" y="338.00" width="3.28" height="16.00" fill="#b2cfe2"/>
+<text x="933.00" y="352.00" font-size="16" fill="#122d42" text-anchor="end" font-weight="400">1.5%</text>
+<path d="M30.00 370.00L930.00 370.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="397.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">每列合计 100%。绿色表示本列最大贡献，所有条形使用同一比例。</text>
+<text x="30.00" y="423.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">先按各材质实际通道数计入误差，再跨材质平均。该比例不衡量人眼敏感度。</text>
+</g></svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="478" viewBox="0 0 960 478" role="img"><title>G2 的端点误差中，有多少来自共享输出？</title>
+<rect width="960" height="478" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">G2 的端点误差中，有多少来自共享输出？</text>
+<text x="30.00" y="76.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">三材质 × 三组端点等权  /  均方误差 × 1,000,000  /  越低越好</text>
+<rect x="30.00" y="101.00" width="25.00" height="15.00" fill="#175d91"/>
+<text x="66.00" y="115.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">共享输出下界</text>
+<rect x="212.00" y="101.00" width="25.00" height="15.00" fill="#cae5f1"/>
+<text x="248.00" y="115.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">偏离目标均值的误差</text>
+<path d="M492.00 98.00L492.00 120.00" stroke="#a15318" stroke-width="4"/>
+<text x="508.00" y="115.00" font-size="17" fill="#a15318" text-anchor="start" font-weight="400">同阶段 B0 总误差</text>
+<path d="M182.00 159.00L182.00 397.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="182.00" y="151.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">0</text>
+<path d="M310.00 159.00L310.00 397.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="310.00" y="151.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">100</text>
+<path d="M438.00 159.00L438.00 397.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="438.00" y="151.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">200</text>
+<path d="M566.00 159.00L566.00 397.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="566.00" y="151.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">300</text>
+<path d="M694.00 159.00L694.00 397.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="694.00" y="151.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">400</text>
+<text x="792.00" y="151.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">G2 合计</text>
+<text x="921.00" y="151.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">B0 合计</text>
+<text x="30.00" y="192.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">浮点特征</text>
+<rect x="182.00" y="170.00" width="157.45" height="32.00" fill="#175d91"/>
+<rect x="339.45" y="170.00" width="206.52" height="32.00" fill="#cae5f1"/>
+<text x="260.72" y="192.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">123.0</text>
+<text x="525.97" y="192.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">161.3</text>
+<path d="M305.35 164.00L305.35 208.00" stroke="#a15318" stroke-width="3.5"/>
+<text x="792.00" y="192.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">284.4</text>
+<text x="921.00" y="192.00" font-size="18" fill="#a15318" text-anchor="end" font-weight="700">96.4</text>
+<text x="30.00" y="252.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">U8 映射</text>
+<rect x="182.00" y="230.00" width="157.45" height="32.00" fill="#175d91"/>
+<rect x="339.45" y="230.00" width="206.95" height="32.00" fill="#cae5f1"/>
+<text x="260.72" y="252.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">123.0</text>
+<text x="526.40" y="252.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">161.7</text>
+<path d="M305.99 224.00L305.99 268.00" stroke="#a15318" stroke-width="3.5"/>
+<text x="792.00" y="252.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">284.7</text>
+<text x="921.00" y="252.00" font-size="18" fill="#a15318" text-anchor="end" font-weight="700">96.9</text>
+<text x="30.00" y="312.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="400">直接 BC7</text>
+<rect x="182.00" y="290.00" width="157.45" height="32.00" fill="#175d91"/>
+<rect x="339.45" y="290.00" width="358.54" height="32.00" fill="#cae5f1"/>
+<text x="260.72" y="312.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">123.0</text>
+<text x="677.99" y="312.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">280.1</text>
+<path d="M505.13 284.00L505.13 328.00" stroke="#a15318" stroke-width="3.5"/>
+<text x="792.00" y="312.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">403.1</text>
+<text x="921.00" y="312.00" font-size="18" fill="#a15318" text-anchor="end" font-weight="700">252.4</text>
+<text x="30.00" y="372.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="700">BC7 回拟合</text>
+<rect x="182.00" y="350.00" width="157.45" height="32.00" fill="#175d91"/>
+<rect x="339.45" y="350.00" width="319.23" height="32.00" fill="#cae5f1"/>
+<text x="260.72" y="372.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">123.0</text>
+<text x="638.68" y="372.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">249.4</text>
+<path d="M474.81 344.00L474.81 388.00" stroke="#a15318" stroke-width="3.5"/>
+<text x="792.00" y="372.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">372.4</text>
+<text x="921.00" y="372.00" font-size="18" fill="#a15318" text-anchor="end" font-weight="700">228.8</text>
+<path d="M30.00 406.00L930.00 406.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="434.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">共享下界由真值决定，四个阶段保持不变。回拟合后，它占 G2 端点总误差的 33.03%。</text>
+<text x="30.00" y="459.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">浅色部分包含网格、解码器、训练及量化等因素，当前实验只能分离其中一部分。</text>
+</g></svg>
