@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="575" viewBox="0 0 960 575" role="img"><title>秩 2 缩小了组内差分误差，平均外观仍有差距</title>
+<rect width="960" height="575" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">秩 2 缩小了组内差分误差，平均外观仍有差距</text>
+<text x="30.00" y="76.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">联合训练  /  三个材质、每材质三组端点等权  /  端点 MSE × 1,000,000，越低越好</text>
+<rect x="30.00" y="99.00" width="25.00" height="16.00" fill="#225998"/>
+<text x="65.00" y="114.00" font-size="17" fill="#225998" text-anchor="start" font-weight="700">均值误差</text>
+<rect x="201.00" y="99.00" width="25.00" height="16.00" fill="#00755e"/>
+<text x="236.00" y="114.00" font-size="17" fill="#00755e" text-anchor="start" font-weight="700">差分误差 ÷ 4</text>
+<path d="M209.00 152.00L209.00 492.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="209.00" y="144.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">0</text>
+<path d="M389.00 152.00L389.00 492.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="389.00" y="144.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">100</text>
+<path d="M569.00 152.00L569.00 492.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="569.00" y="144.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">200</text>
+<path d="M749.00 152.00L749.00 492.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="749.00" y="144.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">300</text>
+<text x="918.00" y="145.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">合计</text>
+<text x="30.00" y="182.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">B0/shared</text>
+<rect x="209.00" y="161.00" width="250.45" height="30.00" fill="#225998"/>
+<rect x="459.45" y="161.00" width="101.78" height="30.00" fill="#00755e"/>
+<text x="334.22" y="182.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">139.1</text>
+<text x="510.33" y="182.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">56.5</text>
+<text x="918.00" y="182.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">195.7</text>
+<text x="30.00" y="230.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">B0/direct6</text>
+<rect x="209.00" y="209.00" width="234.03" height="30.00" fill="#225998"/>
+<rect x="443.03" y="209.00" width="94.06" height="30.00" fill="#00755e"/>
+<text x="326.02" y="230.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">130.0</text>
+<text x="490.06" y="230.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">52.3</text>
+<text x="918.00" y="230.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">182.3</text>
+<text x="30.00" y="278.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">G2/shared</text>
+<rect x="209.00" y="257.00" width="343.61" height="30.00" fill="#225998"/>
+<rect x="552.61" y="257.00" width="221.41" height="30.00" fill="#00755e"/>
+<text x="380.80" y="278.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">190.9</text>
+<text x="663.31" y="278.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">123.0</text>
+<text x="918.00" y="278.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">313.9</text>
+<text x="30.00" y="326.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">G2/group_mean</text>
+<rect x="209.00" y="305.00" width="311.75" height="30.00" fill="#225998"/>
+<rect x="520.75" y="305.00" width="221.41" height="30.00" fill="#00755e"/>
+<text x="364.88" y="326.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">173.2</text>
+<text x="631.46" y="326.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">123.0</text>
+<text x="918.00" y="326.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">296.2</text>
+<text x="30.00" y="374.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">G2/rank1</text>
+<rect x="209.00" y="353.00" width="312.41" height="30.00" fill="#225998"/>
+<rect x="521.41" y="353.00" width="135.80" height="30.00" fill="#00755e"/>
+<text x="365.20" y="374.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">173.6</text>
+<text x="589.31" y="374.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">75.4</text>
+<text x="918.00" y="374.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">249.0</text>
+<text x="30.00" y="422.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">G2/rank2</text>
+<rect x="209.00" y="401.00" width="313.42" height="30.00" fill="#225998"/>
+<rect x="522.42" y="401.00" width="126.93" height="30.00" fill="#00755e"/>
+<text x="365.71" y="422.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">174.1</text>
+<text x="585.89" y="422.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">70.5</text>
+<text x="918.00" y="422.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">244.6</text>
+<text x="30.00" y="470.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">G2/direct6</text>
+<rect x="209.00" y="449.00" width="314.94" height="30.00" fill="#225998"/>
+<rect x="523.94" y="449.00" width="119.90" height="30.00" fill="#00755e"/>
+<text x="366.47" y="470.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">175.0</text>
+<text x="583.89" y="470.00" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">66.6</text>
+<text x="918.00" y="470.00" font-size="18" fill="#122d42" text-anchor="end" font-weight="700">241.6</text>
+<path d="M30.00 501.00L930.00 501.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="529.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">秩 2 相对 B0 共享多出的 48.96 中，均值项贡献 71.5%，差分项贡献 28.5%。</text>
+<text x="30.00" y="554.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">分解仅针对整数端点的均方误差，不能直接套用到全尺度 PSNR 上。</text>
+</g></svg>

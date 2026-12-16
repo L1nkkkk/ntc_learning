@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="628" viewBox="0 0 960 628" role="img"><title>连续 LOD 下，秩 2 的解码开销高于六套独立矩阵</title>
+<rect width="960" height="628" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">连续 LOD 下，秩 2 的解码开销高于六套独立矩阵</text>
+<text x="30.00" y="76.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">RTX 5060  /  冻结特征  /  1440p  /  横线为配对差值的第 25 至 75 百分位，点为中位数</text>
+<path d="M215.00 131.00L215.00 545.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="215.00" y="120.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">0</text>
+<path d="M265.50 131.00L265.50 545.00" stroke="#ad481a" stroke-width="1.5"/>
+<text x="265.50" y="120.00" font-size="15" fill="#ad481a" text-anchor="middle" font-weight="400">0.1</text>
+<path d="M341.25 131.00L341.25 545.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="341.25" y="120.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">0.25</text>
+<path d="M467.50 131.00L467.50 545.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="467.50" y="120.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">0.5</text>
+<path d="M593.75 131.00L593.75 545.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="593.75" y="120.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">0.75</text>
+<path d="M720.00 131.00L720.00 545.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="720.00" y="120.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">1</text>
+<text x="30.00" y="120.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">解码器</text>
+<text x="835.00" y="120.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">配对差值</text>
+<text x="931.00" y="120.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">独立耗时</text>
+<text x="30.00" y="160.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">B0/shared</text>
+<path d="M215.00 154.00L215.00 154.00" stroke="#00755e" stroke-width="4"/>
+<circle cx="215.000" cy="154.000" r="5" fill="#00755e"/>
+<text x="835.00" y="160.00" font-size="17" fill="#00755e" text-anchor="end" font-weight="700">+0.000</text>
+<text x="931.00" y="160.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">0.088</text>
+<text x="30.00" y="201.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">G2/shared</text>
+<path d="M220.03 195.00L221.21 195.00" stroke="#00755e" stroke-width="4"/>
+<circle cx="220.626" cy="195.000" r="5" fill="#00755e"/>
+<text x="835.00" y="201.00" font-size="17" fill="#00755e" text-anchor="end" font-weight="700">+0.011</text>
+<text x="931.00" y="201.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">0.098</text>
+<text x="30.00" y="242.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">G2/global_delta</text>
+<path d="M260.51 236.00L278.34 236.00" stroke="#00755e" stroke-width="4"/>
+<circle cx="260.911" cy="236.000" r="5" fill="#00755e"/>
+<text x="835.00" y="242.00" font-size="17" fill="#00755e" text-anchor="end" font-weight="700">+0.091</text>
+<text x="931.00" y="242.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">0.178</text>
+<text x="30.00" y="283.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">G2/group_mean</text>
+<path d="M392.59 277.00L418.79 277.00" stroke="#225998" stroke-width="4"/>
+<circle cx="393.172" cy="277.000" r="5" fill="#225998"/>
+<text x="835.00" y="283.00" font-size="17" fill="#225998" text-anchor="end" font-weight="700">+0.353</text>
+<text x="931.00" y="283.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">0.440</text>
+<text x="30.00" y="324.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">G2/mlp16_lod</text>
+<path d="M393.70 318.00L410.60 318.00" stroke="#225998" stroke-width="4"/>
+<circle cx="394.435" cy="318.000" r="5" fill="#225998"/>
+<text x="835.00" y="324.00" font-size="17" fill="#225998" text-anchor="end" font-weight="700">+0.355</text>
+<text x="931.00" y="324.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">0.442</text>
+<text x="30.00" y="365.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">G2/direct6</text>
+<path d="M490.07 359.00L546.72 359.00" stroke="#ad481a" stroke-width="4"/>
+<circle cx="521.827" cy="359.000" r="5" fill="#ad481a"/>
+<text x="835.00" y="365.00" font-size="17" fill="#ad481a" text-anchor="end" font-weight="700">+0.608</text>
+<text x="931.00" y="365.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">0.694</text>
+<text x="30.00" y="406.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">B0/direct6</text>
+<path d="M488.39 400.00L534.07 400.00" stroke="#225998" stroke-width="4"/>
+<circle cx="527.443" cy="400.000" r="5" fill="#225998"/>
+<text x="835.00" y="406.00" font-size="17" fill="#225998" text-anchor="end" font-weight="700">+0.619</text>
+<text x="931.00" y="406.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">0.712</text>
+<text x="30.00" y="447.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">G2/rank1</text>
+<path d="M558.84 441.00L607.22 441.00" stroke="#225998" stroke-width="4"/>
+<circle cx="605.636" cy="441.000" r="5" fill="#225998"/>
+<text x="835.00" y="447.00" font-size="17" fill="#225998" text-anchor="end" font-weight="700">+0.774</text>
+<text x="931.00" y="447.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">0.867</text>
+<text x="30.00" y="488.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">G2/mlp32_lod</text>
+<path d="M600.60 482.00L707.12 482.00" stroke="#225998" stroke-width="4"/>
+<circle cx="611.346" cy="482.000" r="5" fill="#225998"/>
+<text x="835.00" y="488.00" font-size="17" fill="#225998" text-anchor="end" font-weight="700">+0.785</text>
+<text x="931.00" y="488.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">0.876</text>
+<text x="30.00" y="529.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">G2/rank2</text>
+<path d="M644.41 523.00L699.28 523.00" stroke="#ad481a" stroke-width="4"/>
+<circle cx="645.475" cy="523.000" r="5" fill="#ad481a"/>
+<text x="835.00" y="529.00" font-size="17" fill="#ad481a" text-anchor="end" font-weight="700">+0.852</text>
+<text x="931.00" y="529.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">0.939</text>
+<path d="M30.00 552.00L930.00 552.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="580.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">单位 ms，竖线标出 +0.1 ms 预算。对每个材质、每轮先减 B0 共享耗时，再取 33 个差值的中位数。</text>
+<text x="30.00" y="606.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">最右列单独取中位数。两列中位数的差与配对差值的中位数可能不同。</text>
+</g></svg>
