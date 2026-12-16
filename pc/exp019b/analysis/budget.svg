@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="632" viewBox="0 0 960 632" role="img"><title>三路版在 8 个场景进入预算，六端点版在 9 个场景进入预算</title>
+<rect width="960" height="632" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">三路版在 8 个场景进入预算，六端点版在 9 个场景进入预算</text>
+<text x="30.00" y="77.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">RTX 5060   /   1440p   /   相对 B0 的配对耗时中位差，单位 ms   /   每个场景 144 对，越低越好</text>
+<circle cx="37.00" cy="111.00" r="5.3" fill="#007460"/>
+<text x="52.00" y="117.00" font-size="17" fill="#007460" text-anchor="start" font-weight="700">三路 Rank2</text>
+<rect x="220.20" y="106.20" width="9.60" height="9.60" fill="#225c97"/>
+<text x="241.00" y="117.00" font-size="17" fill="#225c97" text-anchor="start" font-weight="700">六端点预合并</text>
+<path d="M439.00 100.00L439.00 121.00" stroke="#aa431b" stroke-width="2"/>
+<text x="451.00" y="117.00" font-size="16" fill="#aa431b" text-anchor="start" font-weight="400">预算 +0.10 ms</text>
+<rect x="22.00" y="167.00" width="916.00" height="39.00" fill="#e8f5f1"/>
+<rect x="22.00" y="290.00" width="916.00" height="39.00" fill="#fff0e6"/>
+<rect x="22.00" y="536.00" width="916.00" height="39.00" fill="#fff0e6"/>
+<path d="M199.00 164.00L199.00 578.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="199.00" y="151.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.00</text>
+<path d="M350.50 164.00L350.50 578.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="350.50" y="151.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.05</text>
+<path d="M502.00 164.00L502.00 578.00" stroke="#aa431b" stroke-width="2"/>
+<text x="502.00" y="151.00" font-size="16" fill="#aa431b" text-anchor="middle" font-weight="400">0.10</text>
+<path d="M653.50 164.00L653.50 578.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="653.50" y="151.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0.15</text>
+<text x="30.00" y="151.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">LOD 与排列</text>
+<text x="810.00" y="151.00" font-size="16" fill="#007460" text-anchor="end" font-weight="700">三路</text>
+<text x="923.00" y="151.00" font-size="16" fill="#225c97" text-anchor="end" font-weight="700">六端点</text>
+<text x="30.00" y="192.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">连续 0–5</text>
+<path d="M419.16 182.00L417.30 190.00" stroke="#95aebd" stroke-width="2.2"/>
+<rect x="412.50" y="185.20" width="9.60" height="9.60" fill="#225c97"/>
+<circle cx="419.16" cy="182.00" r="5.3" fill="#007460"/>
+<text x="810.00" y="192.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+0.0727</text>
+<text x="923.00" y="192.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="700">+0.0720</text>
+<text x="30.00" y="233.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">固定 0</text>
+<path d="M313.40 223.00L241.19 231.00" stroke="#95aebd" stroke-width="2.2"/>
+<rect x="236.39" y="226.20" width="9.60" height="9.60" fill="#225c97"/>
+<circle cx="313.40" cy="223.00" r="5.3" fill="#007460"/>
+<text x="810.00" y="233.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+0.0378</text>
+<text x="923.00" y="233.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="700">+0.0139</text>
+<text x="30.00" y="274.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">固定 0.5</text>
+<path d="M309.31 264.00L392.89 272.00" stroke="#95aebd" stroke-width="2.2"/>
+<rect x="388.09" y="267.20" width="9.60" height="9.60" fill="#225c97"/>
+<circle cx="309.31" cy="264.00" r="5.3" fill="#007460"/>
+<text x="810.00" y="274.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+0.0364</text>
+<text x="923.00" y="274.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="700">+0.0640</text>
+<text x="30.00" y="315.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">固定 1.5</text>
+<path d="M578.76 305.00L419.11 313.00" stroke="#95aebd" stroke-width="2.2"/>
+<rect x="414.31" y="308.20" width="9.60" height="9.60" fill="#225c97"/>
+<circle cx="578.76" cy="305.00" r="5.3" fill="#007460"/>
+<text x="810.00" y="315.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+0.1253</text>
+<text x="923.00" y="315.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="700">+0.0726</text>
+<text x="30.00" y="356.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">固定 2.5</text>
+<path d="M310.12 346.00L404.55 354.00" stroke="#95aebd" stroke-width="2.2"/>
+<rect x="399.75" y="349.20" width="9.60" height="9.60" fill="#225c97"/>
+<circle cx="310.12" cy="346.00" r="5.3" fill="#007460"/>
+<text x="810.00" y="356.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+0.0367</text>
+<text x="923.00" y="356.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="700">+0.0678</text>
+<text x="30.00" y="397.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">随机 UV · 0.5</text>
+<path d="M232.25 387.00L312.20 395.00" stroke="#95aebd" stroke-width="2.2"/>
+<rect x="307.40" y="390.20" width="9.60" height="9.60" fill="#225c97"/>
+<circle cx="232.25" cy="387.00" r="5.3" fill="#007460"/>
+<text x="810.00" y="397.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+0.0110</text>
+<text x="923.00" y="397.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="700">+0.0374</text>
+<text x="30.00" y="438.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">0 / 1 分块</text>
+<path d="M316.82 428.00L245.53 436.00" stroke="#95aebd" stroke-width="2.2"/>
+<rect x="240.73" y="431.20" width="9.60" height="9.60" fill="#225c97"/>
+<circle cx="316.82" cy="428.00" r="5.3" fill="#007460"/>
+<text x="810.00" y="438.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+0.0389</text>
+<text x="923.00" y="438.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="700">+0.0154</text>
+<text x="30.00" y="479.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">0 / 1 交错</text>
+<path d="M315.47 469.00L362.35 477.00" stroke="#95aebd" stroke-width="2.2"/>
+<rect x="357.55" y="472.20" width="9.60" height="9.60" fill="#225c97"/>
+<circle cx="315.47" cy="469.00" r="5.3" fill="#007460"/>
+<text x="810.00" y="479.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+0.0384</text>
+<text x="923.00" y="479.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="700">+0.0539</text>
+<text x="30.00" y="520.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">0.5 / 1.5 分块</text>
+<path d="M447.92 510.00L407.44 518.00" stroke="#95aebd" stroke-width="2.2"/>
+<rect x="402.64" y="513.20" width="9.60" height="9.60" fill="#225c97"/>
+<circle cx="447.92" cy="510.00" r="5.3" fill="#007460"/>
+<text x="810.00" y="520.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+0.0822</text>
+<text x="923.00" y="520.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="700">+0.0688</text>
+<text x="30.00" y="561.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">0.5 / 1.5 交错</text>
+<path d="M567.65 551.00L655.10 559.00" stroke="#95aebd" stroke-width="2.2"/>
+<rect x="650.30" y="554.20" width="9.60" height="9.60" fill="#225c97"/>
+<circle cx="567.65" cy="551.00" r="5.3" fill="#007460"/>
+<text x="810.00" y="561.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+0.1217</text>
+<text x="923.00" y="561.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="700">+0.1505</text>
+<path d="M30.00 588.00L930.00 588.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="615.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">浅橙色标出三路版超预算的场景。固定 1.5 时六端点版更快，0.5 与 1.5 交错时三路版更快。</text>
+</g></svg>

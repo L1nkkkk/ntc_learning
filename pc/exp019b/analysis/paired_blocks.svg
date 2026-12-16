@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="518" viewBox="0 0 960 518" role="img"><title>连续 LOD 的差距不到 2 微秒，交错场景的收益约为 29 微秒</title>
+<rect width="960" height="518" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">连续 LOD 的差距不到 2 微秒，交错场景的收益约为 29 微秒</text>
+<text x="30.00" y="77.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">三路 Rank2 减六端点预合并   /   每个点为单份材质、单批 16 个配对差的中位数   /   单位 μs</text>
+<circle cx="39.00" cy="111.00" r="4.7" fill="#225c97"/>
+<text x="52.00" y="117.00" font-size="16" fill="#225c97" text-anchor="start" font-weight="700">Stone</text>
+<circle cx="180.00" cy="111.00" r="4.7" fill="#007460"/>
+<text x="193.00" y="117.00" font-size="16" fill="#007460" text-anchor="start" font-weight="700">Ground</text>
+<circle cx="335.00" cy="111.00" r="4.7" fill="#aa431b"/>
+<text x="348.00" y="117.00" font-size="16" fill="#aa431b" text-anchor="start" font-weight="700">Metal</text>
+<text x="928.00" y="117.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">各列独立刻度，负值表示三路更快</text>
+<text x="245.00" y="164.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="700">连续 0–5</text>
+<text x="136.00" y="196.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">0</text>
+<path d="M136.00 207.00L136.00 450.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="245.00" y="196.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">0.75</text>
+<path d="M245.00 207.00L245.00 450.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="354.00" y="196.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">1.5</text>
+<path d="M354.00 207.00L354.00 450.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="223.00" font-size="15" fill="#225c97" text-anchor="start" font-weight="400">Stone  /  1</text>
+<path d="M136.00 218.00L354.00 218.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="218.16" cy="218.00" r="5.0" fill="#225c97"/>
+<text x="30.00" y="249.00" font-size="15" fill="#225c97" text-anchor="start" font-weight="400">Stone  /  2</text>
+<path d="M136.00 244.00L354.00 244.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="222.81" cy="244.00" r="5.0" fill="#225c97"/>
+<text x="30.00" y="275.00" font-size="15" fill="#225c97" text-anchor="start" font-weight="400">Stone  /  3</text>
+<path d="M136.00 270.00L354.00 270.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="277.85" cy="270.00" r="5.0" fill="#225c97"/>
+<text x="30.00" y="301.00" font-size="15" fill="#007460" text-anchor="start" font-weight="400">Ground  /  1</text>
+<path d="M136.00 296.00L354.00 296.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="247.62" cy="296.00" r="5.0" fill="#007460"/>
+<text x="30.00" y="327.00" font-size="15" fill="#007460" text-anchor="start" font-weight="400">Ground  /  2</text>
+<path d="M136.00 322.00L354.00 322.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="209.25" cy="322.00" r="5.0" fill="#007460"/>
+<text x="30.00" y="353.00" font-size="15" fill="#007460" text-anchor="start" font-weight="400">Ground  /  3</text>
+<path d="M136.00 348.00L354.00 348.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="166.23" cy="348.00" r="5.0" fill="#007460"/>
+<text x="30.00" y="379.00" font-size="15" fill="#aa431b" text-anchor="start" font-weight="400">Metal  /  1</text>
+<path d="M136.00 374.00L354.00 374.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="311.18" cy="374.00" r="5.0" fill="#aa431b"/>
+<text x="30.00" y="405.00" font-size="15" fill="#aa431b" text-anchor="start" font-weight="400">Metal  /  2</text>
+<path d="M136.00 400.00L354.00 400.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="263.51" cy="400.00" r="5.0" fill="#aa431b"/>
+<text x="30.00" y="431.00" font-size="15" fill="#aa431b" text-anchor="start" font-weight="400">Metal  /  3</text>
+<path d="M136.00 426.00L354.00 426.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="242.97" cy="426.00" r="5.0" fill="#aa431b"/>
+<text x="517.00" y="164.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="700">交错 0.5 / 1.5</text>
+<text x="408.00" y="196.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">-30</text>
+<path d="M408.00 207.00L408.00 450.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="517.00" y="196.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">-29</text>
+<path d="M517.00 207.00L517.00 450.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="626.00" y="196.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">-28</text>
+<path d="M626.00 207.00L626.00 450.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M408.00 218.00L626.00 218.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="474.85" cy="218.00" r="5.0" fill="#225c97"/>
+<path d="M408.00 244.00L626.00 244.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="509.73" cy="244.00" r="5.0" fill="#225c97"/>
+<path d="M408.00 270.00L626.00 270.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="572.52" cy="270.00" r="5.0" fill="#225c97"/>
+<path d="M408.00 296.00L626.00 296.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="569.61" cy="296.00" r="5.0" fill="#007460"/>
+<path d="M408.00 322.00L626.00 322.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="494.04" cy="322.00" r="5.0" fill="#007460"/>
+<path d="M408.00 348.00L626.00 348.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="490.84" cy="348.00" r="5.0" fill="#007460"/>
+<path d="M408.00 374.00L626.00 374.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="582.69" cy="374.00" r="5.0" fill="#aa431b"/>
+<path d="M408.00 400.00L626.00 400.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="517.87" cy="400.00" r="5.0" fill="#aa431b"/>
+<path d="M408.00 426.00L626.00 426.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="605.65" cy="426.00" r="5.0" fill="#aa431b"/>
+<text x="789.00" y="164.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="700">固定 1.5</text>
+<text x="680.00" y="196.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">50</text>
+<path d="M680.00 207.00L680.00 450.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="789.00" y="196.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">57.5</text>
+<path d="M789.00 207.00L789.00 450.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="898.00" y="196.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">65</text>
+<path d="M898.00 207.00L898.00 450.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M680.00 218.00L898.00 218.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="714.92" cy="218.00" r="5.0" fill="#225c97"/>
+<path d="M680.00 244.00L898.00 244.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="718.64" cy="244.00" r="5.0" fill="#225c97"/>
+<path d="M680.00 270.00L898.00 270.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="725.00" cy="270.00" r="5.0" fill="#225c97"/>
+<path d="M680.00 296.00L898.00 296.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="717.13" cy="296.00" r="5.0" fill="#007460"/>
+<path d="M680.00 322.00L898.00 322.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="723.44" cy="322.00" r="5.0" fill="#007460"/>
+<path d="M680.00 348.00L898.00 348.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="724.92" cy="348.00" r="5.0" fill="#007460"/>
+<path d="M680.00 374.00L898.00 374.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="844.44" cy="374.00" r="5.0" fill="#aa431b"/>
+<path d="M680.00 400.00L898.00 400.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="848.55" cy="400.00" r="5.0" fill="#aa431b"/>
+<path d="M680.00 426.00L898.00 426.00" stroke="#eaf0f4" stroke-width="1"/>
+<circle cx="846.07" cy="426.00" r="5.0" fill="#aa431b"/>
+<path d="M30.00 462.00L930.00 462.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="493.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">三个场景中，九个材质与批次组合各自的差值方向一致。每列表示同一次 GPU 会话内的重复测量。</text>
+</g></svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="502" viewBox="0 0 960 502" role="img"><title>LOD 比例相同，交错访问的代价取决于怎样选择权重</title>
+<rect width="960" height="502" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">LOD 比例相同，交错访问的代价取决于怎样选择权重</text>
+<text x="30.00" y="77.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">分块每 8 列切换，交错每 2 列切换。每个色块代表 1 列，深浅区分两档 LOD。</text>
+<text x="30.00" y="129.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">分块</text>
+<rect x="93.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="114.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="135.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="156.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="177.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="198.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="219.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="240.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="261.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="282.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="303.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="324.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="345.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="366.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="387.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="408.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<path d="M260.00 97.00L260.00 148.00" stroke="#122d42" stroke-width="1.5"/>
+<text x="505.00" y="129.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">交错</text>
+<rect x="568.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="589.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="610.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="631.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="652.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="673.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="694.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="715.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="736.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="757.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="778.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="799.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="820.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="841.00" y="101.00" width="19.00" height="42.00" fill="#a2c9ea"/>
+<rect x="862.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<rect x="883.00" y="101.00" width="19.00" height="42.00" fill="#225c97"/>
+<path d="M735.00 97.00L735.00 148.00" stroke="#122d42" stroke-width="1.5"/>
+<text x="30.00" y="184.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">相对分块排列的耗时增幅   /   先按材质和批次比较两个场景的中位数，再对 9 个增幅取中位数</text>
+<rect x="22.00" y="241.00" width="916.00" height="44.00" fill="#e8f5f1"/>
+<text x="238.00" y="226.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">0 与 1 · 同组</text>
+<path d="M238.00 242.00L238.00 417.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M343.00 242.00L343.00 417.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M448.00 242.00L448.00 417.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="269.00" font-size="17" fill="#007460" text-anchor="start" font-weight="700">三路 Rank2</text>
+<rect x="237.78" y="255.00" width="0.22" height="16.00" fill="#007460"/>
+<text x="552.00" y="269.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">-0.06%</text>
+<text x="30.00" y="313.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">六路 Rank2</text>
+<rect x="238.00" y="299.00" width="160.17" height="16.00" fill="#122d42"/>
+<text x="552.00" y="313.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">+45.76%</text>
+<text x="30.00" y="357.00" font-size="17" fill="#225c97" text-anchor="start" font-weight="400">六端点预合并</text>
+<rect x="238.00" y="343.00" width="128.09" height="16.00" fill="#225c97"/>
+<text x="552.00" y="357.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="400">+36.60%</text>
+<text x="30.00" y="401.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">三路强制双解码</text>
+<rect x="237.45" y="387.00" width="0.55" height="16.00" fill="#122d42"/>
+<text x="552.00" y="401.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">-0.16%</text>
+<text x="608.00" y="226.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">0.5 与 1.5 · 组内与跨组</text>
+<path d="M608.00 242.00L608.00 417.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M713.00 242.00L713.00 417.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M818.00 242.00L818.00 417.00" stroke="#d9e2e9" stroke-width="1"/>
+<rect x="608.00" y="255.00" width="83.15" height="16.00" fill="#007460"/>
+<text x="922.00" y="269.00" font-size="17" fill="#007460" text-anchor="end" font-weight="700">+23.76%</text>
+<rect x="608.00" y="299.00" width="217.87" height="16.00" fill="#122d42"/>
+<text x="922.00" y="313.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">+62.25%</text>
+<rect x="608.00" y="343.00" width="182.84" height="16.00" fill="#225c97"/>
+<text x="922.00" y="357.00" font-size="17" fill="#225c97" text-anchor="end" font-weight="400">+52.24%</text>
+<rect x="608.00" y="387.00" width="117.01" height="16.00" fill="#122d42"/>
+<text x="922.00" y="401.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">+33.43%</text>
+<path d="M30.00 430.00L930.00 430.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="459.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">0 与 1 共享一组权重。选择三路后，两种排列耗时几乎相同。</text>
+<text x="30.00" y="483.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">交错 0.5 与 1.5 时，部分像素还需要第二组特征，三路版仍然存在额外开销。</text>
+</g></svg>
