@@ -1,0 +1,48 @@
+# PC 端神经纹理压缩研究
+
+**研究问题**　在桌面 GPU 上，能否用一条 BC7 特征纹理和轻量解码器，在可接受的帧时间内保留双纹理 FNTC 的画质？
+
+本线暂称 **LFNTC**（Lightweight Filterable Neural Texture Compression）。长期分支为 `pc`，从 [EXP-014 报告提交 5a26d67](https://github.com/L1nkkkk/ntc_learning/commit/5a26d67de6a0c6b51e5fa3cebb51100bf35e71a0) 分出。新实验按编号放在本目录，沿用 [NTC-Lab](../ntc_lab/README.md) 的环境、材质加载和评测代码。
+
+## 从哪里开始
+
+先看 [EXP-015](exp015/README.md)，确认直接编码 BC7 后，G2 的误差有多少来自同组两个 LOD 共用输出。这决定下一步优先研究 LOD 条件化、特征分辨率还是编码误差。
+
+| 实验 | 要回答的问题 | 当前状态 |
+|---|---|---|
+| [EXP-015 · BC7 基线与误差分解](exp015/README.md) | 传统 BCn、双链 B0、单链 G2 各自花多少字节，画质损失来自哪里？ | 优先规划 |
+| [EXP-016 · Tiny MLP 与 LOD 条件化](exp016/README.md) | 增益有多少来自网络容量，有多少来自显式尺度输入？ | 待验证 |
+| [EXP-017 · 特征分辨率与网络容量](exp017/README.md) | 多花少量解码时间能换回多少纹理空间？ | 待验证 |
+| [EXP-018 · BC7 量化感知训练与选块](exp018/README.md) | 离线优化能否在保持部署格式和着色器不变时提高画质？ | 待验证 |
+| [EXP-019 · 桌面 GPU 着色器与性能分析](exp019/README.md) | 在哪些访问模式下受带宽、过滤或计算限制？ | 待验证 |
+| [EXP-020 · 多材质场景与动态稳定性](exp020/README.md) | 真实镜头、纹理驻留和各向异性过滤会怎样改变结论？ | 待验证 |
+
+这些目录目前记录研究设计。每轮有可执行脚本后，再在对应目录加入 `EXPERIMENT_PLAN.md` 和本地执行命令。
+
+## 已有证据与目标
+
+[EXP-014](../ntc_lab/reports/exp014/REPORT.md) 在 RTX 5060 Ti 上测得，三个 256² 材质的 BC7 单链纹理净字节比 B0 少 20.01%。G2 的 41 个 LOD 平均 PSNR 低 1.32 dB，连续 UV 解码耗时中位差为 +9.61%。该轮 GPU 原生采样 BC7，但特征之前经过 ASTC 优化和再编码。4096² 测试使用合成纹理，只回答访问与耗时问题。
+
+本线先用以下目标筛选候选。比较基准是同输入、同属性的直接 BC7 双链 B0，结果按[统一评测约定](EVALUATION.md)记录。
+
+| 维度 | 暂定研究目标 |
+|---|---|
+| 纹理净载荷 | 比 B0 少 30%～50%，同时报告含参数的总 bpp |
+| 画质 | LOD 0 和连续 LOD 内点平均 PSNR 分别损失小于 0.5 dB |
+| GPU 时间 | 1440p 全屏解码相对 B0 额外耗时小于 0.1 ms，另测完整场景 |
+| 部署 | 一条 BC7 特征链，解码参数小于 2 KiB，支持随机 UV 访问 |
+
+## 协作与归档
+
+- 每轮的脚本、配置、着色器和测试放在 `pc/expNNN/`。PC 专用的共享实现可放在 `pc/common/`。既有实验和资料保留在原路径。
+- 本地 Agent 按该轮执行单跑实验、校验并上传 `pc/expNNN/data/` 的原始记录。数据集继续放在本地 `datasets/`，检查点、日志、缓存放在已被 Git 忽略的 `pc/runs/expNNN/`。
+- 数据回传后，在同一目录提交复算脚本、`analysis/` 下的派生表图与 `REPORT.md`，并在上表更新状态及报告链接。
+
+已有克隆可从仓库根目录切到 PC 分支。首次获取时使用下列命令。
+
+```powershell
+git fetch origin refs/heads/pc:refs/remotes/origin/pc
+git switch -c pc origin/pc
+```
+
+本地已有 `pc` 分支时，使用 `git switch pc` 和 `git pull --ff-only origin pc`。

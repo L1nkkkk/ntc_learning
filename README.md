@@ -3,6 +3,8 @@
 Learning workspace for neural texture compression, focused on **FNTC** (Fast NTC),
 with NVIDIA RTXNTC as background reference.
 
+PC 端研究从 [pc/](pc/README.md) 进入，涵盖 EXP-015 至 EXP-020 的 BC7 基线、轻量解码器和桌面 GPU 验证。
+
 ## Layout
 
 ```
