@@ -1,0 +1,508 @@
+{
+  "experiment": "EXP-019A",
+  "smoke": false,
+  "revision": "4c6a317cf9b45bfe6cb59a12e220ba22dd13c5e5",
+  "source_sha256": {
+    "pc/exp015/run_exp015.py": "ef28acf856e3f127090abe7e407c4d9d33837b50c8405aa2ff730bb6da0eec63",
+    "ntc_lab/run_exp011b.py": "fbec6951da9520af544fdc70749ed6616304494f5ee5843415bc21d923d49202",
+    "ntc_lab/configs/exp011b_assets.json": "825a88d76ffeec780d3db34258308bc7c087aa856cbe2381cbb68ebcaaf0012f",
+    "ntc_lab/configs/exp009_sca.yaml": "521e6008087a5f966261797be95cd3aa9966a412388d09b78f9fc252bce047ec",
+    "pc/exp015/data/manifest.json": "8197abb8e64160951f2c20eb3b271144443be1a40e145b81d6ac8362cf9e5217",
+    "ntc_lab/src/ntc_lab/__init__.py": "a31c8f9bef4202931add1c9eee9285fb88d83965d1fd9fcd276e0bc117ebabf7",
+    "ntc_lab/src/ntc_lab/analysis/__init__.py": "81c815df1eb1d6fb71440e6461d5daabd02ba515d594f28c9f12d713f5664001",
+    "ntc_lab/src/ntc_lab/analysis/exp002_report.py": "6a86a1d41661d6c7bce0c8f7b10b4f32e9efbdbb4825c32fcf56823a2b71aa01",
+    "ntc_lab/src/ntc_lab/analysis/pbr_stats.py": "eae237f4080ce2175d283c1352865962709b5148eb5782f49819a61ad08f15ca",
+    "ntc_lab/src/ntc_lab/analysis/plots.py": "295405c7b72d9c426b9d5979d22e0a64c569b435f4a842c2ca2689f28d89590b",
+    "ntc_lab/src/ntc_lab/analysis/plots2.py": "ce57df006913cdc7fb02ec7e383a1ddd9c097258883ab2a18b1ee463fdbe8cdf",
+    "ntc_lab/src/ntc_lab/analysis/plots3.py": "b29b84e4cafef9fbcb3c6e67bf3791a177d30bcc99dc5188cbe3cbfce7d11cda",
+    "ntc_lab/src/ntc_lab/analysis/plots4.py": "1995b0c44c589d55e31857297c4854f32507543d1e18740ddd32faa2a0bb4544",
+    "ntc_lab/src/ntc_lab/analysis/spectrum.py": "3712e36d4bd2eadd15f7c731cdfb9730ed852be0a5762ae923ad259e78736ed8",
+    "ntc_lab/src/ntc_lab/analysis/structure.py": "447f6cf16101954ca6ad44a3c516eeb4c0ee03f5d2930f3ccdc722516b4004fd",
+    "ntc_lab/src/ntc_lab/cli.py": "5ebe7d2e7696a82ab10948bfeb0e8252c1fdd029843d3233ed590936880f7cae",
+    "ntc_lab/src/ntc_lab/codecs/__init__.py": "30f31b2c6c723302cf7c67f5472b122945235eb6cac26cc2d7296ce04a8e7569",
+    "ntc_lab/src/ntc_lab/codecs/analytic.py": "795170faac156aa4f0a15956af6fa1651881035bb04630163605f7df8aea6678",
+    "ntc_lab/src/ntc_lab/codecs/astc_aware.py": "3e8a048aa0a4c9f2914a4862b84d28206e066b479012a6de579bd28a62fbca13",
+    "ntc_lab/src/ntc_lab/codecs/astc_codec.py": "c747529c41e63a9e1bf6011241eb6e1449e018d59e96f73025d8c77f9c07e310",
+    "ntc_lab/src/ntc_lab/codecs/astc_inspector.py": "d7cfbb5e0c478469107dcf62c7cc2247f5b67a57725a2c45ceaf2c41497cee76",
+    "ntc_lab/src/ntc_lab/codecs/base.py": "994b305fd94952bef204b437db9973708b7a973025b26ff8f81f3a57b8d5506f",
+    "ntc_lab/src/ntc_lab/codecs/pbr_baselines.py": "03b0285df035ad2648d809361f08e08a10a6f1efe9d25f369b9941e1c675d05f",
+    "ntc_lab/src/ntc_lab/codecs/spatial.py": "2251d82b243b3e2b7ba11de15fa68db69642f1c6277f34c2df498435263a6478",
+    "ntc_lab/src/ntc_lab/codecs/spectral.py": "753fa65d95288e7f15bcb79343d6bd583cb424ff15d4a0e8db8bac961c98cddc",
+    "ntc_lab/src/ntc_lab/config.py": "8bea58ed69fcb64e4c74e30348d8e4aea21e528c84a4b15af3132db56a94b360",
+    "ntc_lab/src/ntc_lab/data/__init__.py": "575f387e5795d875e950b45d41e6837fd264bc5eb7b481efbef8080bbbea0f3a",
+    "ntc_lab/src/ntc_lab/data/dataset.py": "6e432e552f68db84cffee7218b5cfc96a4faa442ea1e0481ee21d969045e0c46",
+    "ntc_lab/src/ntc_lab/data/pbr.py": "8e0a3ba28b434dcf65eb4fc95bd1d9a645e6cd95c3b20aa74fef8273b0db62fc",
+    "ntc_lab/src/ntc_lab/data/structures.py": "2fbd5b1f7f2c6ce31dc81a8e6fbd8d95d1f563cc5fc140637bca27bca3a3aaa7",
+    "ntc_lab/src/ntc_lab/data/synthetic.py": "ae82ac13f86a2f08ad54b6629f67678741de921607fe68745d5b87750dc705d8",
+    "ntc_lab/src/ntc_lab/envcheck.py": "ad8559354781a23b07a8e0403b06734728e18614f814b6e9e709fb0098d3c70c",
+    "ntc_lab/src/ntc_lab/exp001.py": "849f7880da834cd2c5213259819b5043ffa4cb52d762900a408109f4560f1f43",
+    "ntc_lab/src/ntc_lab/exp002.py": "89d6e2c37af24c19a9d87639370b56867706baae91cf5cc034f25bc6ca726c32",
+    "ntc_lab/src/ntc_lab/exp003.py": "fd9065835db39431237afcfbcd24352e7a705108ed32d109380c47b30d5c18dd",
+    "ntc_lab/src/ntc_lab/exp004.py": "2f27e70378732e3b633ed7510cd4deae1bd5edd2751e482ad7e34e5aadd0f6ba",
+    "ntc_lab/src/ntc_lab/exp005.py": "3ba7ff46af425b09d1201ae18e110519b38a8bcb8b40bbbd5e85ba6606902e00",
+    "ntc_lab/src/ntc_lab/exp005_explainer.py": "c5721e7173a818d28d8718c3026c03120b9826c55bb4eebdcaaaadde8548e046",
+    "ntc_lab/src/ntc_lab/exp005_phases.py": "528655a497a7f409bdb5e61a685e693ff6b5e1a5c16292e1da83e3ac212dd626",
+    "ntc_lab/src/ntc_lab/exp005_plots.py": "142c02a1a9c39b83f4babf2b42b163c46b8f26d01726a47d2245e22f99857dc9",
+    "ntc_lab/src/ntc_lab/exp005_rd_filtering.py": "68484eadc0f7d3259ed9b0739a140c627223e135f419615ed7541c1b1337f85c",
+    "ntc_lab/src/ntc_lab/exp006.py": "7c9025fb216ab0779b9ee1bd15afdc1a00d8db18826c032ed79857e85f299b6b",
+    "ntc_lab/src/ntc_lab/exp006_alternating.py": "1d1ea3e6b1909ec1396d8742ac89d0258b796f89b0d79087a552f94e14c4e6bb",
+    "ntc_lab/src/ntc_lab/exp006_astc_block_opt.py": "1239792e2ff158374760e77cce80c79ed67f04d99610d60fe67ca3c34ea1f615",
+    "ntc_lab/src/ntc_lab/exp006_baseline.py": "33a92b44cba8dc45928636dcf803b7168bdc5a97704f82e5cce26f11d7a5940c",
+    "ntc_lab/src/ntc_lab/exp006_decoders.py": "8a625edb37f1461b7fb04284f545dc5927eee15e2f8be87ed1d262ea5c4a82f9",
+    "ntc_lab/src/ntc_lab/exp006_explainer.py": "c12cfd1cf2b6665262099449f478ca62778b600f63892683cdd29a4615ad68cd",
+    "ntc_lab/src/ntc_lab/exp006_latent_opt.py": "e3605d4507a78c4f0db332d1ce3ca777c80f8d5e3e06beaacff05c25202024d5",
+    "ntc_lab/src/ntc_lab/exp006_multiscale.py": "e99d2ed2047c4667429a06c7b0ff8bd5c5c60f6330bd7d01ee720bcefb6e212b",
+    "ntc_lab/src/ntc_lab/exp006_optimizer.py": "36c459391ce58256fb920253075e75cf7aaa73f3fb6bf655eae4cf1555a0d4d3",
+    "ntc_lab/src/ntc_lab/exp006_plots.py": "8da9bd52a5c3427f15cd6fbc2efba5dbb6eaec01812617184bdb7cb36f5a9aa9",
+    "ntc_lab/src/ntc_lab/exp006_rate_alloc.py": "cd90dd69f9bb2c5bd4527be390a7074128ea953d4b7926749613b3697ac6b9b6",
+    "ntc_lab/src/ntc_lab/exp006_res_budget.py": "503960b13c46f24f279538853e7000565cf356662c3dfa50cee2397a6d8b9739",
+    "ntc_lab/src/ntc_lab/exp007.py": "020362e3ee8328afcdb635ee948718a11fbfbec3401470ffcbb466b549759a32",
+    "ntc_lab/src/ntc_lab/exp007_astc_math.py": "61389b79bb617024d80f231adea1175482d29f10e69d5d6dacf58b1046d88bdd",
+    "ntc_lab/src/ntc_lab/exp007_baseline.py": "fa9219e5b62cccde5e1acb2c15c54698f1675014cc1db9bbdc1dd4567b556ceb",
+    "ntc_lab/src/ntc_lab/exp007_explainer.py": "c2d7b4ab6133c6c6c3df4cee7dd5d837c8fe24f9a002acbf69f4040500c9162b",
+    "ntc_lab/src/ntc_lab/exp007_multiscale.py": "b08670f6def15a9d4324822cc915f374e41bb4fee1c3d9867a36cc77d7d6c6d4",
+    "ntc_lab/src/ntc_lab/exp007_native_param.py": "5b3601e9ea81b010d6dd5ca05765f76655471bd846199ed1af9db1796b3cff63",
+    "ntc_lab/src/ntc_lab/exp007_optimizer.py": "a24d1090a5bb964aa21e0006cb283f90d20de231a1fb53ca9784ed13e8dc5dbd",
+    "ntc_lab/src/ntc_lab/exp007_plots.py": "532f45a8efb1492488d721b18f67cddd7e0482a76319b05c1e8ac6f91da03f0a",
+    "ntc_lab/src/ntc_lab/exp007_reg_losses.py": "f9a7bc81cb96d24e2c9cfdddc97050a825f2ccc443542ae1a19ce98cdc3f6251",
+    "ntc_lab/src/ntc_lab/exp007_semantics.py": "3e448b69604951a422036d4fd8956e124b82db9f3c94024f3502d6d2df1231b5",
+    "ntc_lab/src/ntc_lab/exp007_ultralow_bitrate.py": "e1cb6df046ca5e4ea2fc1e64a01bf5d788819e9868690ab57c66a2ce95362724",
+    "ntc_lab/src/ntc_lab/exp008.py": "74ee41869618bd728abe00b269654371b691c3fc597c1ec3c10f29fa75c6ba9e",
+    "ntc_lab/src/ntc_lab/exp008_ablation_rd.py": "9421846c6d19742b7ec6615fa5ae73afe2ef35fc97f6b77e193288f951b9cb3c",
+    "ntc_lab/src/ntc_lab/exp008_conflict_diag.py": "52f5ecf095a998e3d5813ed019cabf19618c9b9e6298f9c7b503a5d198e55df7",
+    "ntc_lab/src/ntc_lab/exp008_cont_joint.py": "efc9f250d98afc9f608e103311d185d87364940a53839f088cd3ce6670012acf",
+    "ntc_lab/src/ntc_lab/exp008_engine.py": "2fbde1e425a89e339ce0d819033581871e0bfb8c482690d3398e9fbcd2db484b",
+    "ntc_lab/src/ntc_lab/exp008_infra.py": "f8e117f3b7b965a9e3c35bf619bec84521ae96e9c8d2c41bf986e8e7712acb99",
+    "ntc_lab/src/ntc_lab/exp008_plots.py": "9a368f8aeb77107d502f83b10dd0184f9e4274973f47523751d96d4347e3c587",
+    "ntc_lab/src/ntc_lab/exp008_tasks1_4.py": "e2982580c1fd7c326d7063b1a1db57d07648a75f2a4f1c75fb988313c792a908",
+    "ntc_lab/src/ntc_lab/exp009.py": "a247f61d565c7f73ee74f7772a42f717e481f15e35e844f77b235309b55bd0ad",
+    "ntc_lab/src/ntc_lab/exp009_benchmark.py": "83c346e96061a801e8622e7a7b99605c4e328b74b729db50ce4390c7d968682c",
+    "ntc_lab/src/ntc_lab/exp009_common.py": "02e35efe77148c2a470fa2313e52c1a72bf1375ae4e55573b0f604d9631a79da",
+    "ntc_lab/src/ntc_lab/exp009_engine.py": "7d23ea1e2a6733252cfcf8cc0c202b8f8e0fdc0d1aab36e210b7c9e8009944ae",
+    "ntc_lab/src/ntc_lab/exp009_eval.py": "63e01162b395056e44555c65569234bafda4a86313e6495be1df4716338b2082",
+    "ntc_lab/src/ntc_lab/exp009_infra.py": "9431fff9698336feccf901cca1bbd9c3caf38c6cd74d677db95b2cfcdaa52b75",
+    "ntc_lab/src/ntc_lab/exp009_plots.py": "5e6967ac9fde460152f05e2eb3f7f97be41e3ce17b665c94e475ee0f9b8ec021",
+    "ntc_lab/src/ntc_lab/exp009_task1.py": "f6debcf49cefadc244c91414f353eca558d65810df6b84efb48249155b2a5975",
+    "ntc_lab/src/ntc_lab/exp009_task4.py": "1166da2978a033edf63db38e6f18fb0ebcf9073c52b6c40a5795cfcc3f37bb85",
+    "ntc_lab/src/ntc_lab/exp009_task5.py": "d3aa2e65f00cbea890df19318f8dbdcb467efb71a3697ee5c879ef8d1865fcf8",
+    "ntc_lab/src/ntc_lab/exp009_task7.py": "5e0ff38413eb9ef292159c51c509ae303736cc4ba225b0f9c00ce3d059351104",
+    "ntc_lab/src/ntc_lab/exp009_tasks0_1.py": "5e7b283f656bbae97dd6b76aafac6ea1aabd831c8360c322887e7efc0368f9ad",
+    "ntc_lab/src/ntc_lab/exp009_tasks2_3.py": "b17cea54a4e36eab50e3e5d9eca7984cf8ac6c13e964ac303955a4417c878302",
+    "ntc_lab/src/ntc_lab/exp010.py": "1a45b838beb5f25593e2b1d63dee01acb2144234cee49e38e11d656190d66869",
+    "ntc_lab/src/ntc_lab/exp010_fit.py": "581715350a7681a143f0bc01890aa39eba27cd91ff1e140c6baf7c6370e71263",
+    "ntc_lab/src/ntc_lab/exp010_model.py": "c0a0ff47f6db9ebbf6b51942fd5c7f6b15f52910748778d31eaee313b9ce5cd8",
+    "ntc_lab/src/ntc_lab/exp010_report.py": "cc923600ee0999a94c0b3b8578d13c51682a9384ac1056a728c36867d052c5af",
+    "ntc_lab/src/ntc_lab/exp010_train.py": "80079922775360a0ea91bb06e71faa7f8fcbac102c47006da59e166744902b00",
+    "ntc_lab/src/ntc_lab/exp011.py": "9372b1f1c0b1b36779774c9e678a2a11f35781bf3f3e7b8f8866a2e58596214a",
+    "ntc_lab/src/ntc_lab/exp011b.py": "ba5ead7bf4b268a93c43548f1e9c2e5ac20202aa914cc6ef670a26bbf50fd998",
+    "ntc_lab/src/ntc_lab/exp011b_inputs.py": "f887f081cd723b5a9c16128104a2fe114e74be833e65520b3ec6637a1fca5ec5",
+    "ntc_lab/src/ntc_lab/exp012.py": "ede5a379a0ce5f6787bc57cad50fa263cb9b92ae9ede4f6cfc92dba5e7b87c3f",
+    "ntc_lab/src/ntc_lab/exp012_bench.py": "f6a0050301a5606c0ad5bf0987e5c69d1f2b1eced8135b398499f88265577952",
+    "ntc_lab/src/ntc_lab/exp012_data.py": "9bc2441b632b414e25987ae290b92728329ce2a58c82268ae14f3f3f53c6e8ac",
+    "ntc_lab/src/ntc_lab/exp012_gl.py": "229cb4d2915a9391f859f9fceb3043f2f80f7dd81470a10f445280c2b6ce3a01",
+    "ntc_lab/src/ntc_lab/exp012_models.py": "39caff0dfb28b2467d10fd0b581520ce908f470ba5f25607f5d2d794c65ff484",
+    "ntc_lab/src/ntc_lab/exp013.py": "ba934e051bc7e31aaa40393c36eccfe0c2b2a0ad3ffd3c1830ff439fadd03654",
+    "ntc_lab/src/ntc_lab/exp013_cache.py": "adfdaa9fa9ebf2c7530b73d5dd70ea9e58b413f2f771ad1668c3b2f846dfd858",
+    "ntc_lab/src/ntc_lab/exp013_data.py": "4101dd3f3def1aecf2f14f7f0300878f59ca1fa51840c5f5c6b440b384444e3f",
+    "ntc_lab/src/ntc_lab/exp013_fit.py": "b480ae34a74aa6fa96f00d8eda0acde5badc4383d972b850d8f14076ff0c2479",
+    "ntc_lab/src/ntc_lab/exp013_trace.py": "9343841bc64b7745c276128fd31cb6404bfbcf9ba866ff274233608a29f41b96",
+    "ntc_lab/src/ntc_lab/exp014.py": "d246c2ecf360bc43c7f1188c33eddb36d7eeb874cb16c876e3faad8bd33cebb8",
+    "ntc_lab/src/ntc_lab/exp014_bench.py": "486c48bdb1d1fc9fafa194df49c90a32c81e99e670c9704454c6bed421e4fff1",
+    "ntc_lab/src/ntc_lab/exp014_data.py": "b9eebb34b0538b237f4df58cf702e7adfb9c7998f4ba9deed4c1c062f1435c5e",
+    "ntc_lab/src/ntc_lab/exp014_gl.py": "8ab12bc01bc64808e361447bdf466ff2922d9ce4216cb0e80b0b5cb271919fff",
+    "ntc_lab/src/ntc_lab/exp014_models.py": "6c3255c81c7a45511994eaae16a132f4ead9e1b93584118fa35f5c23d56f9abf",
+    "ntc_lab/src/ntc_lab/fntc_filtering.py": "8c5e08c9955445f680c879801fac792a6669630a1b7fb1dd2a14b5a9590ee6f0",
+    "ntc_lab/src/ntc_lab/fntc_jacobian.py": "1bf2450b08fd50921ec5775e1e21f53c794bd352fc04187ed24a41f13a40ea85",
+    "ntc_lab/src/ntc_lab/fntc_train.py": "91287435c68d6ddf6b1399cb62de9904e63623b5b003861b41aa03bd652f7b7d",
+    "ntc_lab/src/ntc_lab/metrics.py": "d612712089c587048122b092c660e9296dddffab540764c142fc72f2763dd379",
+    "ntc_lab/src/ntc_lab/models/__init__.py": "356af0681e41a4313b72817cf6d9ef1b8afb96f4447a441ef5bf010e82fd2d3d",
+    "ntc_lab/src/ntc_lab/models/base.py": "61c79b3e67af9f4770a36bee816dbb9a783171d6041da8b1e47f447908658606",
+    "ntc_lab/src/ntc_lab/models/budget.py": "bb985d7d52d885889d18aa71a4331059da6cfdee32a5fd4abb079ad4b50879a9",
+    "ntc_lab/src/ntc_lab/models/fntc.py": "ab1bc8fc71baa1ec1d5738b579bd4f81ca670f00660dbb2b432231dadafb004e",
+    "ntc_lab/src/ntc_lab/models/fourier.py": "0de6629500803fe606e912c909cbea97de347a87746bdade2356ca1fa1bb3d51",
+    "ntc_lab/src/ntc_lab/models/grid.py": "b6d8b98094ce32bab643e37ea1b1f5acd0e7b339648786270e8ea34c43f041cc",
+    "ntc_lab/src/ntc_lab/models/grid_variants.py": "c84576a56be5ac6fac592addbf3bf84e6f461a0450416ae4088cb5b51db64c37",
+    "ntc_lab/src/ntc_lab/models/mlp.py": "38eafa50142810289d782c4640ad5e95944ccf030545a90473ff1ccdd1a73022",
+    "ntc_lab/src/ntc_lab/models/pbr_models.py": "7a26eaf879ee865abab19c31d0a65acf5a0b5242b710af0b06c081d3c3b6a77b",
+    "ntc_lab/src/ntc_lab/models/siren.py": "c85cee47ac717c1220f2a49652b24930d5d95c2e400263589066696921b5ef87",
+    "ntc_lab/src/ntc_lab/pbr_metrics.py": "57c569157321d63095426938ae027fd13db209a7564e1928e2affb9d4ddde3d9",
+    "ntc_lab/src/ntc_lab/pbr_train.py": "203f3502e78f3e1dbb698f8e138a83d64572e81b14a48b8f5ad955ae4fcb9660",
+    "ntc_lab/src/ntc_lab/registry.py": "d64199cc6aaa88d9318e49104ea4b5282c471b38dfa05366e226da9278180a85",
+    "ntc_lab/src/ntc_lab/runner.py": "f17ee84f2065aed427ee87531d511135b1a2c7d0409c451c0c2f8f22d0c71806",
+    "ntc_lab/src/ntc_lab/storage.py": "ceb262c9d480efc18bb4fd3674528286c3fc59cc1ebed78e0b183ee0df054c32",
+    "ntc_lab/src/ntc_lab/train.py": "e685a86a74855643ca9e30d16419104dbab5499ad0081b6fe462b11ba3fd9e75",
+    "pc/exp016/decoder016.comp": "430965c97e304f16806f4e28a820d5e8ddbf0847fbc4a0a598e7e6f45279d3e7",
+    "pc/exp016/run_exp016.py": "5c1c04d279761bb9a1791832a12563e58390e51272636421bd4864e41017999a",
+    "pc/exp016/models016.py": "47e303190acecf6dda57d6cd2026fd01f4b56b3661e89d0e6103fe6a68d9cbbf",
+    "pc/exp016/gl016.py": "7c853e515248a3eb951a40d26cebc772fcf1fa8f201bea56a864f4278e4467b8",
+    "pc/exp016/records016.py": "b511fc8870945add4ebb1b2affdad545c78ddadbd610558d8b7ad97c382fb55f",
+    "pc/exp016/collect016.py": "72615a8079ea2661f2693adb45358aeee6bf4f5e2be3ae64cd8c99f4eaa75fb5",
+    "pc/exp019a/run_exp019a.py": "9ace14743a5da6afb12c11cf569f157e4eefb3f5976589f5ead5738967df22a1",
+    "pc/exp019a/gpu019a.py": "1163025946979a1a715545d68a04695852afeeacc8282819f745312d7c64acbf",
+    "pc/exp019a/collect019a.py": "41bfb288dea104a376ab044b7a76af5046a8d30db8a7f63f61084ec6ec0f0ff0",
+    "pc/exp019a/inputs019a.py": "d8b379af72e21075cce2e21c5d10ddee2173daa7cda29a8f535f420ed1f13499",
+    "pc/exp019a/plan019a.py": "6135b9ffbc82c81827c55d04fe91fd910ce05d3f4c6cde8bb3494910dd6a5a25",
+    "pc/exp019a/records019a.py": "4e9e40d8a0d3651cd561947520a7355eaaf895e46b6e79491feee8e4f43d2b67",
+    "pc/exp016/check_fold.py": "a4e413205b4f1b9eed3ba31095ef52dc553f5e76d3999f82beace8d1517018ae",
+    "pc/exp016/data/manifest.json": "99e3d8f842199071b5894187521188b765abf3798269e207225b981e90d16f0a"
+  },
+  "session016": "1f7197e3f98fe97e5b8393e760c1f7510bee49f5ffb7bb901337fbaa590dff3a",
+  "protocol": {
+    "stage": "joint",
+    "channel_counts": [
+      9,
+      10
+    ],
+    "variants": [
+      "B0_shared",
+      "G2_shared",
+      "G2_direct6",
+      "rank2",
+      "fold_scalar",
+      "fold_vec4",
+      "switch_scalar",
+      "switch_vec4",
+      "fixed_rank2",
+      "fixed_scalar",
+      "fixed_vec4",
+      "fold_fp16"
+    ],
+    "jobs": [
+      [
+        "main",
+        "lod_0.0",
+        [
+          "B0_shared",
+          "G2_shared",
+          "G2_direct6",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "switch_scalar",
+          "switch_vec4"
+        ]
+      ],
+      [
+        "main",
+        "lod_0.5",
+        [
+          "B0_shared",
+          "G2_shared",
+          "G2_direct6",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "switch_scalar",
+          "switch_vec4"
+        ]
+      ],
+      [
+        "main",
+        "lod_1.5",
+        [
+          "B0_shared",
+          "G2_shared",
+          "G2_direct6",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "switch_scalar",
+          "switch_vec4"
+        ]
+      ],
+      [
+        "main",
+        "lod_2.5",
+        [
+          "B0_shared",
+          "G2_shared",
+          "G2_direct6",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "switch_scalar",
+          "switch_vec4"
+        ]
+      ],
+      [
+        "main",
+        "ramp",
+        [
+          "B0_shared",
+          "G2_shared",
+          "G2_direct6",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "switch_scalar",
+          "switch_vec4"
+        ]
+      ],
+      [
+        "main",
+        "tiled_50",
+        [
+          "B0_shared",
+          "G2_shared",
+          "G2_direct6",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "switch_scalar",
+          "switch_vec4"
+        ]
+      ],
+      [
+        "main",
+        "mixed_50",
+        [
+          "B0_shared",
+          "G2_shared",
+          "G2_direct6",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "switch_scalar",
+          "switch_vec4"
+        ]
+      ],
+      [
+        "main",
+        "random_uv",
+        [
+          "B0_shared",
+          "G2_shared",
+          "G2_direct6",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "switch_scalar",
+          "switch_vec4"
+        ]
+      ],
+      [
+        "main",
+        "tiled_01",
+        [
+          "B0_shared",
+          "G2_shared",
+          "G2_direct6",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "switch_scalar",
+          "switch_vec4"
+        ]
+      ],
+      [
+        "main",
+        "mixed_01",
+        [
+          "B0_shared",
+          "G2_shared",
+          "G2_direct6",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "switch_scalar",
+          "switch_vec4"
+        ]
+      ],
+      [
+        "index0",
+        "lod_0.0",
+        [
+          "B0_shared",
+          "G2_shared",
+          "rank2",
+          "fold_scalar",
+          "fold_vec4",
+          "fixed_rank2",
+          "fixed_scalar",
+          "fixed_vec4"
+        ]
+      ]
+    ],
+    "scenes": {
+      "lod_0.0": [
+        0,
+        0.0
+      ],
+      "lod_0.5": [
+        0,
+        0.5
+      ],
+      "lod_1.5": [
+        0,
+        1.5
+      ],
+      "lod_2.5": [
+        0,
+        2.5
+      ],
+      "ramp": [
+        1,
+        0.0
+      ],
+      "tiled_50": [
+        2,
+        0.0
+      ],
+      "mixed_50": [
+        3,
+        0.0
+      ],
+      "random_uv": [
+        4,
+        0.5
+      ],
+      "tiled_01": [
+        5,
+        0.0
+      ],
+      "mixed_01": [
+        6,
+        0.0
+      ]
+    },
+    "probes": 4096,
+    "side": 256,
+    "size": [
+      2560,
+      1440
+    ],
+    "warmup": 3,
+    "batch": 6,
+    "rounds": 16,
+    "gl_limits": {
+      "mae": 0.005,
+      "p99": 0.025
+    },
+    "max_fold_error": 0.0005,
+    "max_dispatch_error": 0.005,
+    "max_reference_db": 0.01,
+    "weights": "EXP-016 deployed FP16 to FP32, fold in FP32. Only fold_fp16 rounded again.",
+    "timer": "GL_TIMESTAMP per batch, 8x8 compute, SSBO scalar output and barrier per dispatch"
+  },
+  "gl": {
+    "GL_RENDERER": "NVIDIA GeForce RTX 5060/PCIe/SSE2",
+    "GL_VENDOR": "NVIDIA Corporation",
+    "GL_VERSION": "4.3.0 NVIDIA 595.71",
+    "software": false,
+    "timestamp_bits": 64,
+    "preflight": 48
+  },
+  "cuda_gpu": "NVIDIA GeForce RTX 5060",
+  "platform": "Windows",
+  "python": "3.12.13",
+  "versions": {
+    "torch": "2.9.1+cu128",
+    "numpy": "2.5.5",
+    "moderngl": "5.12.0",
+    "PyOpenGL": "3.1.10",
+    "ispc-texcomp": "1.0.1",
+    "texture2ddecoder": "1.0.6"
+  },
+  "materials": {
+    "stone_paving070": {
+      "channels": 9,
+      "test_sha256": "6212fb789aebccb4ea0c4b7ddc353e2114bc8e8ba2097249da086dc1d99cbf9b",
+      "tensor_sha256": "c2efe118252675ab215e21ef127e38a62e40b6669c519a634b0ab1542884ef43",
+      "sources": {
+        "B0_shared": {
+          "payload_hash": "34398e716301bad179c38dd10b91e80ca59be08523151583b39cda3372f8be3e",
+          "decoder_hash": "a2d278ece9a1ceec8ff3cc49c13445b956e142c72c376fc07534408aab429ba6",
+          "feature_bytes": 109280,
+          "params_bytes": 162
+        },
+        "G2_shared": {
+          "payload_hash": "e784a0234fa5b9b11c5ea350409ea6262ffbd5f497f117ab46afbfd8e7d3ebf9",
+          "decoder_hash": "20cf650c459fa1d808750c0d25da14e75871ddd0166f5d5f4de1c91a90f2628f",
+          "feature_bytes": 87408,
+          "params_bytes": 162
+        },
+        "G2_direct6": {
+          "payload_hash": "587682e2d9b0131d31d5e3afc1c2639a89ceffc2f5521cf6bff2ac309033a8eb",
+          "decoder_hash": "ef63593f574d94ad24e1fcf729b1d804af26d42af8733397daf14dba5e44987f",
+          "feature_bytes": 87408,
+          "params_bytes": 972
+        },
+        "rank2": {
+          "payload_hash": "828958c7c6a364791d66ed415e5e5b0e8066f7bbd96a88bde2f82c4dccb8eec2",
+          "decoder_hash": "c41b75b31966c61092dff6e262d305c2cfd5cb3ed7b313c4b79982f72e8510ab",
+          "feature_bytes": 87408,
+          "params_bytes": 744
+        }
+      },
+      "invocation": "5518779c7e8b4bc78380915f5e3ee125"
+    },
+    "ground_068": {
+      "channels": 9,
+      "test_sha256": "8da93795970ca5e590b517e06c1bc0c5ba899d52d7aaee55b999fdc27aaa5308",
+      "tensor_sha256": "eaa5624aaaf10cb3a196886ba354df07b915649a8fc86de3973a05359584dcf0",
+      "sources": {
+        "B0_shared": {
+          "payload_hash": "19ace44d89ba6acb7f78d4afac2a5d817230f68a46386c34bb841755d35e7e5a",
+          "decoder_hash": "4614cd623166bbfbb7fc601d7e1ec2ab25916ad7018201a932ac78be35be2dd9",
+          "feature_bytes": 109280,
+          "params_bytes": 162
+        },
+        "G2_shared": {
+          "payload_hash": "648a97e274b08b10c357ccf82fae2abd1ea1ac0bdf8dbd183edaeb35b7719ace",
+          "decoder_hash": "a1350540c04253bed0050b0ebbd56e49ef5295a9f034f4af71586fe3131e3359",
+          "feature_bytes": 87408,
+          "params_bytes": 162
+        },
+        "G2_direct6": {
+          "payload_hash": "9845208e5093fbce3326418c93ad66cd95e90a10c04e767c1d74e8ac1931905f",
+          "decoder_hash": "f3b680e533c60deadafa8ff947a529f14158ea1883a3987507ed4063c0b5aa79",
+          "feature_bytes": 87408,
+          "params_bytes": 972
+        },
+        "rank2": {
+          "payload_hash": "ee1017ee4dc8c4677a17ef17a6097c61daa880f710631888e387e3e29f5752e6",
+          "decoder_hash": "93c18a5535c3c9d4d8c3e52b358b2214555419e38e767e536cfea8c79a13f3a4",
+          "feature_bytes": 87408,
+          "params_bytes": 744
+        }
+      },
+      "invocation": "5518779c7e8b4bc78380915f5e3ee125"
+    },
+    "metal_plates013": {
+      "channels": 10,
+      "test_sha256": "c62fe21f0fc038b66af545691b2ada8bb5e8e4afe52d7c1bba26849c53b857e0",
+      "tensor_sha256": "13ed7e9c0ff93614c2bd72a172ab363aaa1b88d075332d294802c63b326c54df",
+      "sources": {
+        "B0_shared": {
+          "payload_hash": "055c9b742a74d0de43862e827d3ba08092fde6deb7dffe87214d34cd3b150449",
+          "decoder_hash": "ecc14ccc4de9d67742f342a35ca372640e94f32a62761259de091556d0dd8ee3",
+          "feature_bytes": 109280,
+          "params_bytes": 180
+        },
+        "G2_shared": {
+          "payload_hash": "192d8668049a9ac939eca075be0e429e1db6cad7898919ac57d5a7e0172ddf12",
+          "decoder_hash": "2821cff79ed3db55250d8fafab251a1f01c271a66bf406198c051652201c7eab",
+          "feature_bytes": 87408,
+          "params_bytes": 180
+        },
+        "G2_direct6": {
+          "payload_hash": "4bec06cd58d13014cfbd7e5748c27c6f1c3f70ce74c8daa8494558fe7948675d",
+          "decoder_hash": "7aab40a12a3bc8c4fc7276a908bcffa636381557d062c1ecc9780d18ae44a691",
+          "feature_bytes": 87408,
+          "params_bytes": 1080
+        },
+        "rank2": {
+          "payload_hash": "bfc5e607864830e9e0036434153a20e6d333d516fcec72f44c91392e66c6730a",
+          "decoder_hash": "5a88d8425296087d1b8b9ceda0032a1108e1131b8ae11285b81cfeef8ab40542",
+          "feature_bytes": 87408,
+          "params_bytes": 816
+        }
+      },
+      "invocation": "5518779c7e8b4bc78380915f5e3ee125"
+    }
+  },
+  "started_utc": "2026-12-16T05:08:07+00:00",
+  "invocation": "5518779c7e8b4bc78380915f5e3ee125",
+  "finished_utc": "2026-12-16T05:08:25+00:00",
+  "invocation_seconds": 17.469
+}
