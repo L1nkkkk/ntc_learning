@@ -1,0 +1,19 @@
+{
+  "experiment": "EXP-019B",
+  "smoke": false,
+  "rows": {
+    "models": 24,
+    "quality": 984,
+    "bounds": 180,
+    "dispatch": 240,
+    "timings": 11520
+  },
+  "sha256": {
+    "run.json": "b32d8ba514cd799c9f08ce08c0cd8b351d4097ffe098c07270fbb9481910c44c",
+    "models.csv": "4ade8d0b20e404b9303cd1098119732fd7f5f1e68784bc185f074ff1c290f001",
+    "quality.csv": "65c9acbcdec9d560134847d1e2a021205c6e8eedf102d590cae0139d8cb789e8",
+    "bounds.csv": "b8b0a3cbc453a6f47b84644682ab4d4bfb83dbcebfcbedab9af9637510c0f88b",
+    "dispatch.csv": "0d1653ea51eee3b74d3f98b7e3abad2c37585ea16dc86388c71160f98da08ae1",
+    "timings.csv": "4470d38be77447473833935f7640f0ee02a88a5a3b8077c1bb5925fe58a3b89b"
+  }
+}
