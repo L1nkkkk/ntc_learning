@@ -1,0 +1,147 @@
+#version 430
+// Explicit 0..5 material LOD. Same probes, live outputs and workgroup size as EXP-014.
+layout(local_size_x=8, local_size_y=8) in;
+layout(binding=0) uniform sampler2D atlas;
+layout(binding=1) uniform sampler2D coarse;
+layout(std430, binding=0) writeonly buffer Result { float outData[]; };
+#ifdef CHECK
+layout(std430, binding=1) readonly buffer Reference { vec4 probes[]; };
+#endif
+uniform float P[NP];
+uniform int width, count, pattern, crossCount;
+uniform float fixedLod;
+
+vec4 fetchFeature(sampler2D tex, vec2 uv, float level) {
+    return (textureLod(tex, uv, level) - .5) * (255. / 256.);
+}
+
+void fetchPair(vec2 uv, int i, out vec4 a, out vec4 b) {
+#ifdef DUAL
+    a = fetchFeature(atlas, uv, float(i));
+    b = fetchFeature(coarse, uv, float(max(0, i-1)));
+#else
+    float base = float(i & ~1);
+    a = fetchFeature(atlas, uv, base);
+    b = fetchFeature(atlas, uv, base + 1.);
+#endif
+}
+
+float dot8(int i, vec4 a, vec4 b) {
+    return dot(a, vec4(P[i], P[i+1], P[i+2], P[i+3])) +
+           dot(b, vec4(P[i+4], P[i+5], P[i+6], P[i+7]));
+}
+
+void decode(vec4 a, vec4 b, int level, float s, out float v[C]) {
+#if H > 0
+    float h[H];
+    for (int k=0; k<H; ++k) {
+        float x = dot8(k*IN_DIM,a,b) + P[H*IN_DIM+k];
+#ifdef LOD_INPUT
+        x += P[k*IN_DIM+8]*s;
+#endif
+        h[k] = max(x, .1*x);
+    }
+    for (int j=0; j<C; ++j) {
+        float val = P[NP-C+j];
+        for (int k=0; k<H; ++k) val += h[k]*P[H*(IN_DIM+1+j)+k];
+        v[j] = val;
+    }
+#else
+    int g = GROUPS == 1 ? 0 : (GROUPS == 3 ? level/2 : level);
+#if R > 0
+    float projected[R];
+    for (int k=0; k<R; ++k) projected[k] = dot8(27*C+(g*R+k)*8,a,b);
+#endif
+    for (int j=0; j<C; ++j) {
+        int row = g*C+j;
+#ifdef SIX_BIAS
+        float val = dot8(row*8, a,b) + P[8*C+level*C+j];
+#else
+        float val = dot8(row*8, a,b) + P[8*GROUPS*C+row];
+#endif
+#if R > 0
+        float d = P[NP-3*C+row];
+        for (int k=0; k<R; ++k) d += P[27*C+24*R+row*R+k]*projected[k];
+        val += s*d;
+#elif defined(GLOBAL_DELTA)
+        val += s*(dot8(9*C+j*8,a,b) + P[NP-C+j]);
+#elif defined(LOD_BIAS)
+        val += s*P[NP-C+j];
+#endif
+        v[j] = val;
+    }
+#endif
+}
+
+void main() {
+    ivec2 xy = ivec2(gl_GlobalInvocationID.xy);
+    int idx = xy.y*width + xy.x;
+    if (xy.x >= width || idx >= count) return;
+#ifdef CHECK
+    vec2 uv = probes[idx].xy;
+    float lod = probes[idx].z;
+#else
+    vec2 uv = (vec2(xy)+.5)/vec2(width, count/width);
+    float lod = fixedLod;
+    if (pattern == 1) lod = 5.*uv.x;
+    if (pattern == 3) lod = (xy.x & 3) < crossCount ? 1.5 : .5;
+    if (pattern == 4) {
+        uint q = uint(idx)*747796405u+2891336453u;
+        q = ((q >> ((q >> 28u) + 4u)) ^ q) * 277803737u;
+        q ^= q >> 22u;
+        uv = (vec2(q & 65535u, q >> 16u) + .5)/65536.;
+    }
+#endif
+    vec4 a, b;
+    float v[C];
+    int lo = int(floor(lod));
+    float t = fract(lod);
+#if defined(DUAL) && defined(SHARED)
+    // Keep hardware trilinear filtering on the dual-chain reference.
+    a = fetchFeature(atlas, uv, lod);
+    b = fetchFeature(coarse, uv, max(0.,lod-1.));
+    decode(a,b,0,0.,v);
+#else
+    fetchPair(uv, lo, a,b);
+    bool next = t > 0.;
+#ifndef DUAL
+    bool same = (lo & 1) == 0;
+#else
+    bool same = false;
+#endif
+#ifdef SHARED
+    if (!same && next) {
+        vec4 u, w;
+        fetchPair(uv,lo+1,u,w);
+        a = mix(a,u,t);
+        b = mix(b,w,t);
+    }
+    decode(a,b,0,0.,v);
+#else
+    float s = float(lo & 1)-.5;
+    // Linear in the group coordinate, or invariant to it. An LOD MLP
+    // requires both endpoint evaluations even when the inputs share a pair.
+#if !defined(DIRECT6) && !defined(LOD_INPUT) && !defined(SIX_BIAS)
+    if (same) { s += t; next = false; }
+#endif
+    decode(a,b,lo,s,v);
+    if (next) {
+        if (!same) fetchPair(uv,lo+1,a,b);
+        float right[C];
+        decode(a,b,lo+1,float((lo+1) & 1)-.5,right);
+        for (int i=0; i<C; ++i) v[i] = mix(v[i],right[i],t);
+    }
+#endif
+#endif
+    for (int j=0; j<C; ++j) v[j] = clamp(v[j],0.,1.);
+    vec3 n = vec3(v[3],v[4],v[5])*2.-1.;
+    n = .5 + .5*n/max(length(n),1.e-6);
+    v[3]=n.x; v[4]=n.y; v[5]=n.z;
+#ifdef CHECK
+    for (int j=0; j<C; ++j) outData[idx*C+j] = v[j];
+#else
+    float live = 0.;
+    for (int j=0; j<C; ++j) live += v[j]*float(j+1);
+    outData[idx] = live;
+#endif
+}
