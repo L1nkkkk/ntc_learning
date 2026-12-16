@@ -135,7 +135,8 @@ def start(opts):
 
 def main(argv, experiment="exp011b"):
     global EXPERIMENT, JOBS, CURRENT, LABEL
-    LABEL = {"exp011b": "EXP-011B", "exp012": "EXP-012", "exp013": "EXP-013"}[experiment]
+    LABEL = {"exp011b": "EXP-011B", "exp012": "EXP-012", "exp013": "EXP-013",
+             "exp014": "EXP-014"}[experiment]
     EXPERIMENT = experiment
     JOBS = ROOT / "runs" / (experiment + "_job")
     CURRENT = JOBS / "current.json"
