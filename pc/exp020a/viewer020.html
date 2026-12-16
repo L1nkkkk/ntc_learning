@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单链与双链的画质对照 · PC EXP-020A / 017A / 017B</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#142f41;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1264px;padding:24px 30px 42px;margin:auto}header,.controls,.right,.label,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.label,footer{justify-content:space-between}small,.sub,footer,p,label{color:#496278}header small{font-weight:700;letter-spacing:.09em}
+h1{font-size:clamp(24px,3.6vw,32px);line-height:1.25;margin:5px 0 12px;letter-spacing:-.035em}h2{font-size:20px;margin:0 0 6px}
+p{margin:6px 0}a{color:#016c63}select,button{background:white;border:1px solid #c1d0d9;border-radius:6px;font:inherit;font-size:14px;color:#142f41;padding:7px 11px;cursor:pointer}
+button:hover,select:hover{border-color:#087567}button.active,#blind{color:white;background:#006d61;border-color:#006d61}
+.controls{gap:14px;padding:14px 0 16px;align-items:flex-end}label{display:grid;gap:3px;font-size:12px;font-weight:600}
+.controls .right{margin-left:auto}#info{font-size:14px;padding:10px 15px;background:#dce9ed;border-radius:7px}
+#sheet{margin:14px 0 8px;background:#122737;color:#e8f1f4;padding:12px 14px 14px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center;align-items:end}
+#cols{font-weight:600;font-size:15px;line-height:1.6;padding:0 0 2px}
+.label{padding:7px 0;font-size:14px;line-height:1.5;color:#cedde6}.label strong{color:#fff}.label em{font-style:normal;color:#8ee2cc}
+.label .down{color:#ffb897}.row+.row{margin-top:4px}
+canvas{image-rendering:pixelated;display:block;width:100%;margin:auto;background:#274051;cursor:zoom-in;height:auto}
+.native canvas{max-width:192px}.note,footer{font-size:13px}.sub{font-size:14px}
+section{background:white;border:1px solid #dbe4ed;border-radius:12px;padding:20px;margin-top:20px}
+svg{display:block;width:100%;max-width:960px;height:auto;margin:18px auto 0}
+#timers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+#timers div{padding:12px 16px;border-left:3px solid #2a7182;background:#f1f6f9;font-size:14px}
+#timers b{font-size:21px;display:block}footer{margin-top:22px}
+dialog{max-width:min(1150px,98vw);background:#122737;color:white;border:0;border-radius:10px;padding:18px}
+dialog::backdrop{background:#051019d9}dialog canvas{width:min(80vw,1056px);cursor:zoom-out;margin:10px auto}
+dialog button{font-weight:600}#show{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){main{padding:15px 10px}.controls{gap:8px}.controls .right{margin:2px 0 0}.label{gap:2px}.label,#cols{font-size:12px}
+#timers{grid-template-columns:1fr 1fr}#timers b{font-size:18px}.grid{gap:5px}#sheet{padding:8px 6px}section{padding:12px}select,button{padding:6px 9px}header small{font-size:11px}}
+</style></head><body>
+<main>
+<header><small>LFNTC　/　PC　·　EXP-020A　+　017A / B</small><small>BC7　·　RTX 5060　·　192 × 112</small></header>
+<h1>单链与双链，放在同一帧里看</h1>
+<div class="sub">从 315 张实测代表帧中选择。点击任意画面可原位切换三列，观察细节。盲看时随机交换两种解码器的位置。</div>
+<div class="controls">
+<label>实验配对<select id="pair"></select></label>
+<label>镜头<select id="scene"><option value="pan">横移 · LOD 1.5</option><option value="glint">移动光源 · LOD 1.5</option><option value="push">镜头拉远</option><option value="ground">斜视地面 · 单点</option><option value="ground_af4">斜视地面 · 最多四点</option></select></label>
+<label>帧号<select id="frame"></select></label>
+<label>显示方式<select id="mode"><option value="raw">原始画面</option><option value="error">绝对误差 ×8</option><option value="tile">8×8 均值误差 ×32</option></select></label>
+<div class="right"><button id="native">原尺寸</button><button id="blind">随机盲看</button></div>
+</div>
+<div id="info"></div>
+<div id="sheet"><div id="cols" class="grid"></div><div id="rows"></div></div>
+<p class="note" id="caption"></p>
+<p class="note">所有画面均关闭 TAA。参考为未压缩原材质经 4×4 超采样着色的结果。误差视图左列保留原始参考，右两列逐通道取绝对值后放大并截断。分块模式先对每个色彩通道求块内平均，再取差的绝对值。</p>
+<div id="explain">
+<section><h2>同一配置在 1440p 的 GPU 耗时增量</h2>
+<div id="timers"></div>
+<p>上方随配对切换。每项为三份材质共 36 组配对差值的中位数。前两项是纯解码，目标为低于 +0.10 ms。后两项包含 PBR 着色与写回，均未计入 TAA 或整帧其他工作。</p></section>
+<section><h2>从这组对照里能看出什么</h2>
+<p>相近纹理预算下，四档 G2 的近景属性 PSNR 都更高。换成视频感知评分，石板路四档均值都更高，砂砾地面和金属板都更低。建议先看配对 8 的横移，再切到配对 1 的金属板。JOD 是 ColorVideoVDP 对完整视频的预测，不能代替真人盲评。</p>
+<!--materials-->
+<!--push-->
+<p>三份 256² 材质，单次训练，每个镜头 49 帧。图中汇总了关 TAA 和开简化 TAA 的两种设置。拉远曲线只展示本次轨迹，前段与后段的平均值不能外推到其他镜头。</p></section>
+<footer>来源　L1nkkkk/ntc_learning　·　pc / exp020a / data　·　b31a32f<a href="https://github.com/L1nkkkk/ntc_learning/blob/pc/pc/exp020a/REPORT.md" target="_blank" rel="noopener">打开完整报告 ↗</a></footer>
+</div>
+<dialog id="large"><div id="show"><span id="who"></span><div class="right"><button id="prev">←</button><button id="next">→</button><button id="close">关闭</button></div></div><canvas width="192" height="112" id="big"></canvas><div>左右方向键切换同一材质的三列。点击画面或按 Esc 关闭。</div></dialog>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), labels=['石板路','砂砾地面','金属板'];
+let blind=false,swapped=false,serial=0,focusRow,focusCol,names;
+const pair=$('pair'), scene=$('scene'), frame=$('frame'), mode=$('mode');
+data.pairs.forEach(([b,g],i)=>pair.add(new Option((i+1)+'　'+(i===0?'历史回放':i<5?'全尺寸基准':'相近预算')+'　'+b+' / '+g,i+1)));
+pair.value=8;
+const signed=(v,n=3)=>(v>=0?'+':'−')+Math.abs(v).toFixed(n);
+const style=v=>'<em class="'+(v<0?'down':'')+'">'+signed(v)+'</em>';
+async function decode(z){
+ const arr=Uint8Array.from(atob(z),c=>c.charCodeAt(0));
+ const stream=new Blob([arr]).stream().pipeThrough(new DecompressionStream('deflate'));
+ const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+ if(bytes.length!==192*112*3)throw Error('RGB size');
+ return bytes;
+}
+function paint(canvas,src,ref,type){
+ const ctx=canvas.getContext('2d'),im=ctx.createImageData(192,112),px=im.data;
+ const n=type==='tile'?8:1;
+ for(let y=0;y<112;y+=n)for(let x=0;x<192;x+=n){
+   let sum=[0,0,0];
+   for(let j=y;j<y+n;j++)for(let i=x;i<x+n;i++)for(let c=0;c<3;c++){
+     const k=(j*192+i)*3+c;sum[c]+=type==='raw'?src[k]:src[k]-ref[k];
+   }
+   const scale=type==='tile'?32/64:type==='error'?8:1;
+   for(let j=y;j<y+n;j++)for(let i=x;i<x+n;i++){
+     const k=(j*192+i)*4;
+     for(let c=0;c<3;c++)px[k+c]=Math.abs(sum[c])*scale;
+     px[k+3]=255;
+   }
+ }
+ ctx.putImageData(im,0,0);
+}
+function zoom(row,col){
+ focusRow=row;focusCol=(col+3)%3;
+ $('who').textContent=labels[row]+'　/　'+names[focusCol]+'　/　F'+frame.value;
+ $('big').getContext('2d').drawImage($('img'+row+focusCol),0,0);
+ if(!$('large').open)$('large').showModal();
+}
+function resetFrame(){
+ const f=scene.value==='push'?41:24;
+ frame.replaceChildren();
+ for(const i of (pair.value==='1'?[0,24,41,48]:[f]))frame.add(new Option('F'+i,i));
+ frame.value=f;refresh();
+}
+async function draw(){
+ const current=++serial;
+ document.body.dataset.state='loading';
+ const [b,g]=data.pairs[pair.value-1], sc=scene.value, i=frame.value;
+ const ids=swapped?['reference',g,b]:['reference',b,g];
+ const t=data.static,desc=id=>id+'　'+t[id].feature_bytes.toLocaleString('en-US')+' B';
+ names=blind?['参考','A','B']:['未压缩参考',...ids.slice(1).map(id=>(id===g?'单链 ':'双链 ')+desc(id))];
+ const frag=document.createDocumentFragment();
+ for(let j=0;j<3;j++){
+   const mat=data.names[j];
+   const get=id=>data.clips[[id,mat,sc,'off'].join('|')];
+   const base=get(b),cand=get(g);
+   const row=document.createElement('div');row.className='row';
+   const label=document.createElement('div');label.className='label';
+   label.innerHTML='<strong>'+labels[j]+'　'+mat+'</strong>'+(blind?'':'<span>渲染 PSNR　'+style(cand[0]-base[0])+' dB　　视频 JOD　'+style(cand[1]-base[1])+'</span>');
+   row.append(label);
+   const grid=document.createElement('div');grid.className='grid';
+   const imgs=await Promise.all(ids.map(id=>decode(data.rgb[[mat,id,sc,i].join('|')])));
+   if(serial!==current)return;
+   imgs.forEach((src,k)=>{
+     const c=document.createElement('canvas');c.width=192;c.height=112;c.id='img'+j+k;c.tabIndex=0;
+     c.setAttribute('aria-label',labels[j]+' '+names[k]);
+     paint(c,src,imgs[0],k===0?'raw':mode.value);
+     c.onclick=()=>zoom(j,k);c.onkeydown=e=>{if(e.key==='Enter')zoom(j,k)};
+     grid.append(c);
+   });row.append(grid);frag.append(row);
+ }
+ $('cols').replaceChildren(...names.map(n=>{const el=document.createElement('div');el.textContent=n;return el}));
+ $('rows').replaceChildren(frag);
+ const loc=sc==='push'?'　·　LOD '+(.75+1.75*i/48).toFixed(3):'';
+ const pct=100*(1-t[g].feature_bytes/t.B0_256.feature_bytes);
+ $('info').textContent=blind?'A / B 顺序已随机化，同一轮的三行顺序一致。选择「揭晓」查看指标和标签。':
+  (swapped?'刚才 A 为单链，B 为双链。　':'')+'G2 相对全尺寸 B0 节省 '+pct.toFixed(2)+'% 纹理字节　·　含参数平均 bpp　B0 '+t[b].bpp.toFixed(3)+'  /  G2 '+t[g].bpp.toFixed(3)+loc;
+ $('caption').textContent=blind?'盲看期间暂停显示指标。':'各行数值为本镜头关 TAA 的整段差值（G2 − B0），正值有利于单链。PSNR 为 49 帧的均值，JOD 由浮点视频计算。切换帧号时，整段指标保持不变。';
+ $('timers').innerHTML=[['ramp','连续 LOD'],['mixed_50','交错 LOD'],['ground','斜视 PBR'],['ground_af4','斜视 PBR · 最多四点']].map(([k,label])=>'<div>'+label+'<b>'+signed(data.ms[pair.value][k],4)+' ms</b></div>').join('');
+ $('explain').hidden=blind;
+ document.body.dataset.state='ready';
+}
+function refresh(){draw().catch(e=>{$('info').textContent='画面读取失败，请用近期版本的 Chrome、Edge、Firefox 或 Safari 打开完整文件。';console.error(e);document.body.dataset.state='error'})}
+pair.onchange=scene.onchange=()=>{if(!blind)swapped=false;resetFrame()};
+frame.onchange=mode.onchange=refresh;
+$('native').onclick=()=>{const on=$('sheet').classList.toggle('native');$('native').classList.toggle('active',on);$('native').textContent=on?'铺满三列':'原尺寸'};
+$('blind').onclick=()=>{blind=!blind;if(blind){swapped=Math.random()<.5;mode.value='raw'}$('blind').textContent=blind?'揭晓':'随机盲看';refresh()};
+$('prev').onclick=()=>zoom(focusRow,focusCol-1);
+$('next').onclick=()=>zoom(focusRow,focusCol+1);
+$('big').onclick=$('close').onclick=()=>$('large').close();
+$('large').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();zoom(focusRow,focusCol+(e.key==='ArrowLeft'?-1:1))}};
+resetFrame();
+</script></body></html>

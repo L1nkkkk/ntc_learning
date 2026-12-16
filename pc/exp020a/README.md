@@ -1,6 +1,6 @@
 # EXP-020A + EXP-017A/B · 一次运行三组 PC 实验
 
-[本机执行单](AGENT_PROMPT.md) · [预注册配置](plan020.py) · [统一口径](../EVALUATION.md) · [已归档的 EXP-018](../exp018/REPORT.md)
+[联合报告](REPORT.md) · [复算与看图](REPORT.md#复算与看图) · [本机执行单](AGENT_PROMPT.md) · [预注册配置](plan020.py) · [统一口径](../EVALUATION.md) · [已归档的 EXP-018](../exp018/REPORT.md)
 
 研究问题是单链省下的纹理字节在运动中要付出多少画质代价，以及同样的存储用来缩小双链会怎样。运行入口为 `pc/exp020a/run_exp020a.py launch`。三份材质、11 个配置，包含 6 个历史模型和 27 个独立新训练。当前目录存共同的配置、原始记录和校验，网格训练与渲染实现分别在 [017](../exp017/resize017.py) 和 [020](../exp020/render020.py)。
 

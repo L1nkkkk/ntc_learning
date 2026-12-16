@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" width="960" height="432">
+<title>相近纹理预算下，三份材质的判断并不相同</title><desc>整段视频评分差值  ·  G2 − B0  ·  每格取 5 个镜头 × 2 种抗锯齿设置的均值</desc>
+<rect width="960" height="432" fill="#f9fbfd" rx="14"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft Yahei, sans-serif">
+<text x="34.00" y="43.00" font-size="24" font-weight="700" text-anchor="start" fill="#152d3f">相近纹理预算下，三份材质的判断并不相同</text>
+<text x="34.00" y="74.00" font-size="15" font-weight="400" text-anchor="start" fill="#496278">整段视频评分差值  ·  G2 − B0  ·  每格取 5 个镜头 × 2 种抗锯齿设置的均值</text>
+<text x="34.00" y="117.00" font-size="16" font-weight="600" text-anchor="start" fill="#496278">G2 / B0</text>
+<text x="180.00" y="117.00" font-size="16" font-weight="600" text-anchor="middle" fill="#496278">G2 纹理节省</text>
+<text x="410.00" y="117.00" font-size="16" font-weight="600" text-anchor="middle" fill="#496278">石板路</text>
+<text x="620.00" y="117.00" font-size="16" font-weight="600" text-anchor="middle" fill="#496278">砂砾地面</text>
+<text x="830.00" y="117.00" font-size="16" font-weight="600" text-anchor="middle" fill="#496278">金属板</text>
+<text x="34.00" y="161.00" font-size="17" font-weight="600" text-anchor="start" fill="#152d3f">256 / 226</text>
+<text x="180.00" y="161.00" font-size="17" font-weight="400" text-anchor="middle" fill="#152d3f">20.01%</text>
+<rect x="312" y="131" rx="6" width="196" height="50" fill="#d6eee8"/>
+<text x="330.00" y="162.00" font-size="21" font-weight="700" text-anchor="start" fill="#007867">+0.153</text>
+<text x="490.00" y="161.00" font-size="15" font-weight="400" text-anchor="end" fill="#007867">9/10</text>
+<rect x="522" y="131" rx="6" width="196" height="50" fill="#f8e3dc"/>
+<text x="540.00" y="162.00" font-size="21" font-weight="700" text-anchor="start" fill="#aa432a">-0.524</text>
+<text x="700.00" y="161.00" font-size="15" font-weight="400" text-anchor="end" fill="#aa432a">0/10</text>
+<rect x="732" y="131" rx="6" width="196" height="50" fill="#f8e3dc"/>
+<text x="750.00" y="162.00" font-size="21" font-weight="700" text-anchor="start" fill="#aa432a">-0.254</text>
+<text x="910.00" y="161.00" font-size="15" font-weight="400" text-anchor="end" fill="#aa432a">1/10</text>
+<text x="34.00" y="223.00" font-size="17" font-weight="600" text-anchor="start" fill="#152d3f">240 / 212</text>
+<text x="180.00" y="223.00" font-size="17" font-weight="400" text-anchor="middle" fill="#152d3f">29.56%</text>
+<rect x="312" y="193" rx="6" width="196" height="50" fill="#d6eee8"/>
+<text x="330.00" y="224.00" font-size="21" font-weight="700" text-anchor="start" fill="#007867">+0.074</text>
+<text x="490.00" y="223.00" font-size="15" font-weight="400" text-anchor="end" fill="#007867">7/10</text>
+<rect x="522" y="193" rx="6" width="196" height="50" fill="#f8e3dc"/>
+<text x="540.00" y="224.00" font-size="21" font-weight="700" text-anchor="start" fill="#aa432a">-0.470</text>
+<text x="700.00" y="223.00" font-size="15" font-weight="400" text-anchor="end" fill="#aa432a">0/10</text>
+<rect x="732" y="193" rx="6" width="196" height="50" fill="#f8e3dc"/>
+<text x="750.00" y="224.00" font-size="21" font-weight="700" text-anchor="start" fill="#aa432a">-0.243</text>
+<text x="910.00" y="223.00" font-size="15" font-weight="400" text-anchor="end" fill="#aa432a">2/10</text>
+<text x="34.00" y="285.00" font-size="17" font-weight="600" text-anchor="start" fill="#152d3f">224 / 197</text>
+<text x="180.00" y="285.00" font-size="17" font-weight="400" text-anchor="middle" fill="#152d3f">38.70%</text>
+<rect x="312" y="255" rx="6" width="196" height="50" fill="#d6eee8"/>
+<text x="330.00" y="286.00" font-size="21" font-weight="700" text-anchor="start" fill="#007867">+0.237</text>
+<text x="490.00" y="285.00" font-size="15" font-weight="400" text-anchor="end" fill="#007867">9/10</text>
+<rect x="522" y="255" rx="6" width="196" height="50" fill="#f8e3dc"/>
+<text x="540.00" y="286.00" font-size="21" font-weight="700" text-anchor="start" fill="#aa432a">-0.442</text>
+<text x="700.00" y="285.00" font-size="15" font-weight="400" text-anchor="end" fill="#aa432a">0/10</text>
+<rect x="732" y="255" rx="6" width="196" height="50" fill="#f8e3dc"/>
+<text x="750.00" y="286.00" font-size="21" font-weight="700" text-anchor="start" fill="#aa432a">-0.178</text>
+<text x="910.00" y="285.00" font-size="15" font-weight="400" text-anchor="end" fill="#aa432a">3/10</text>
+<text x="34.00" y="347.00" font-size="17" font-weight="600" text-anchor="start" fill="#152d3f">192 / 169</text>
+<text x="180.00" y="347.00" font-size="17" font-weight="400" text-anchor="middle" fill="#152d3f">54.98%</text>
+<rect x="312" y="317" rx="6" width="196" height="50" fill="#d6eee8"/>
+<text x="330.00" y="348.00" font-size="21" font-weight="700" text-anchor="start" fill="#007867">+0.222</text>
+<text x="490.00" y="347.00" font-size="15" font-weight="400" text-anchor="end" fill="#007867">9/10</text>
+<rect x="522" y="317" rx="6" width="196" height="50" fill="#f8e3dc"/>
+<text x="540.00" y="348.00" font-size="21" font-weight="700" text-anchor="start" fill="#aa432a">-0.319</text>
+<text x="700.00" y="347.00" font-size="15" font-weight="400" text-anchor="end" fill="#aa432a">0/10</text>
+<rect x="732" y="317" rx="6" width="196" height="50" fill="#f8e3dc"/>
+<text x="750.00" y="348.00" font-size="21" font-weight="700" text-anchor="start" fill="#aa432a">-0.144</text>
+<text x="910.00" y="347.00" font-size="15" font-weight="400" text-anchor="end" fill="#aa432a">5/10</text>
+<text x="34.00" y="405.00" font-size="15" font-weight="400" text-anchor="start" fill="#496278">绿色表示单链 JOD 更高，橙色表示双链更高。右侧数字为单链胜出的条件数。节省相对 B0 256。</text>
+</g></svg>

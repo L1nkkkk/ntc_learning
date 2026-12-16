@@ -2,7 +2,7 @@
 
 [PC 研究目录](../README.md) · [评测约定](../EVALUATION.md)
 
-本次通过 [EXP-020A + EXP-017A/B 联合入口](../exp020a/README.md) 运行。[本机执行单](../exp020a/AGENT_PROMPT.md) 列出正式范围与数据上传步骤。下面保留完整研究规划。
+[017A/B 联合报告](../exp020a/REPORT.md) 已完成相近纹理预算和单链尺寸对照。保留其余解码器容量研究计划。 [联合实验设计](../exp020a/README.md) · [本机执行单](../exp020a/AGENT_PROMPT.md)
 
 **用多少解码计算可以换回多少纹理空间？** 固定源材质与测试 UV，交叉改变主网格边长和 [EXP-016](../exp016/README.md) 的解码器容量，保留 Affine 对照。
 
