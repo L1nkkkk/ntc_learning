@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="526" viewBox="0 0 960 526" role="img"><title>D1 相对双纹理 B0 的完整解码耗时变化</title>
+<rect width="960" height="526" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">D1 相对双纹理 B0 的完整解码耗时变化</text>
+<text x="30.00" y="75.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">4096² 合成纹理  /  1080p  /  RTX 5060 Ti  /  每个条件 12 轮同轮配对</text>
+<text x="30.00" y="125.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">场景</text>
+<text x="151.00" y="125.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">格式</text>
+<text x="806.00" y="125.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">中位数</text>
+<text x="927.00" y="125.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">D1 更快</text>
+<path d="M30.00 143.00L930.00 143.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="296.80" y="125.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">-60%</text>
+<path d="M296.80 144.00L296.80 442.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="400.40" y="125.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">-40%</text>
+<path d="M400.40 144.00L400.40 442.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="504.00" y="125.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">-20%</text>
+<path d="M504.00 144.00L504.00 442.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="607.60" y="125.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">0</text>
+<path d="M607.60 144.00L607.60 442.00" stroke="#466073" stroke-width="1.5"/>
+<text x="711.20" y="125.00" font-size="15" fill="#466073" text-anchor="middle" font-weight="400">+20%</text>
+<path d="M711.20 144.00L711.20 442.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="200.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="700">LOD 0 → 5</text>
+<text x="151.00" y="180.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">BC7</text>
+<path d="M640.11 174.00L683.02 174.00" stroke="#466073" stroke-width="3"/>
+<path d="M640.11 168.00L640.11 180.00" stroke="#466073" stroke-width="1.7"/>
+<path d="M683.02 168.00L683.02 180.00" stroke="#466073" stroke-width="1.7"/>
+<circle cx="647.60" cy="174" r="7" fill="#b44230"/>
+<text x="806.00" y="180.00" font-size="18" fill="#b44230" text-anchor="end" font-weight="700">+7.7%</text>
+<text x="927.00" y="180.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">2 / 12</text>
+<text x="151.00" y="221.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">RGBA8</text>
+<path d="M472.11 215.00L532.80 215.00" stroke="#466073" stroke-width="3"/>
+<path d="M472.11 209.00L472.11 221.00" stroke="#466073" stroke-width="1.7"/>
+<path d="M532.80 209.00L532.80 221.00" stroke="#466073" stroke-width="1.7"/>
+<circle cx="504.60" cy="215" r="7" fill="#087b63"/>
+<text x="806.00" y="221.00" font-size="18" fill="#087b63" text-anchor="end" font-weight="700">-19.9%</text>
+<text x="927.00" y="221.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">12 / 12</text>
+<path d="M30.00 243.00L930.00 243.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="299.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="700">LOD 1.5</text>
+<text x="151.00" y="279.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">BC7</text>
+<path d="M569.06 273.00L642.96 273.00" stroke="#466073" stroke-width="3"/>
+<path d="M569.06 267.00L569.06 279.00" stroke="#466073" stroke-width="1.7"/>
+<path d="M642.96 267.00L642.96 279.00" stroke="#466073" stroke-width="1.7"/>
+<circle cx="639.57" cy="273" r="7" fill="#b44230"/>
+<text x="806.00" y="279.00" font-size="18" fill="#b44230" text-anchor="end" font-weight="700">+6.2%</text>
+<text x="927.00" y="279.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">4 / 12</text>
+<text x="151.00" y="320.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">RGBA8</text>
+<path d="M283.99 314.00L323.16 314.00" stroke="#466073" stroke-width="3"/>
+<path d="M283.99 308.00L283.99 320.00" stroke="#466073" stroke-width="1.7"/>
+<path d="M323.16 308.00L323.16 320.00" stroke="#466073" stroke-width="1.7"/>
+<circle cx="305.37" cy="314" r="7" fill="#087b63"/>
+<text x="806.00" y="320.00" font-size="18" fill="#087b63" text-anchor="end" font-weight="700">-58.3%</text>
+<text x="927.00" y="320.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">12 / 12</text>
+<path d="M30.00 342.00L930.00 342.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="398.00" font-size="18" fill="#122d42" text-anchor="start" font-weight="700">LOD 0.5</text>
+<text x="151.00" y="378.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">BC7</text>
+<path d="M526.24 372.00L632.73 372.00" stroke="#466073" stroke-width="3"/>
+<path d="M526.24 366.00L526.24 378.00" stroke="#466073" stroke-width="1.7"/>
+<path d="M632.73 366.00L632.73 378.00" stroke="#466073" stroke-width="1.7"/>
+<circle cx="621.61" cy="372" r="7" fill="#b44230"/>
+<text x="806.00" y="378.00" font-size="18" fill="#b44230" text-anchor="end" font-weight="700">+2.7%</text>
+<text x="927.00" y="378.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">5 / 12</text>
+<text x="151.00" y="419.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">RGBA8</text>
+<path d="M513.46 413.00L569.60 413.00" stroke="#466073" stroke-width="3"/>
+<path d="M513.46 407.00L513.46 419.00" stroke="#466073" stroke-width="1.7"/>
+<path d="M569.60 407.00L569.60 419.00" stroke="#466073" stroke-width="1.7"/>
+<circle cx="545.22" cy="413" r="7" fill="#087b63"/>
+<text x="806.00" y="419.00" font-size="18" fill="#087b63" text-anchor="end" font-weight="700">-12.0%</text>
+<text x="927.00" y="419.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="400">11 / 12</text>
+<path d="M30.00 441.00L930.00 441.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="477.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">圆点为配对耗时变化的中位数，线段为第 25 至 75 百分位。负值表示 D1 更快。</text>
+<text x="30.00" y="504.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">同一台显卡、同一次采集的波动范围，不能用作跨设备置信区间。</text>
+</g></svg>

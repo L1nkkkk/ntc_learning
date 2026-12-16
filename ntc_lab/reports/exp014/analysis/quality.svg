@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="512" viewBox="0 0 960 512" role="img"><title>BC7 各 LOD 的 PSNR 与 B0 相差多少</title>
+<rect width="960" height="512" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">BC7 各 LOD 的 PSNR 与 B0 相差多少</text>
+<text x="30.00" y="75.00" font-size="17" fill="#466073" text-anchor="start" font-weight="400">256² 真实材质  /  三个材质等权  /  41 个 LOD  /  越接近 0 dB，越接近 B0</text>
+<path d="M92.00 114.00L124.00 114.00" stroke="#14619c" stroke-width="4"/>
+<text x="135.00" y="120.00" font-size="18" fill="#14619c" text-anchor="start" font-weight="700">G2 + β</text>
+<path d="M312.00 114.00L344.00 114.00" stroke="#a54578" stroke-width="4"/>
+<text x="355.00" y="120.00" font-size="18" fill="#a54578" text-anchor="start" font-weight="700">D1 + 逐级偏置</text>
+<path d="M593.00 114.00L625.00 114.00" stroke="#466073" stroke-width="4"/>
+<text x="636.00" y="120.00" font-size="18" fill="#466073" text-anchor="start" font-weight="700">D1</text>
+<text x="73.00" y="159.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">0 dB</text>
+<path d="M93.00 153.00L913.00 153.00" stroke="#466073" stroke-width="1"/>
+<text x="73.00" y="236.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">-1 dB</text>
+<path d="M93.00 230.00L913.00 230.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="73.00" y="313.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">-2 dB</text>
+<path d="M93.00 307.00L913.00 307.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="73.00" y="390.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">-3 dB</text>
+<path d="M93.00 384.00L913.00 384.00" stroke="#d9e2e9" stroke-width="1"/>
+<path d="M93.00 153.00L93.00 429.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="93.00" y="450.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="400">LOD 0</text>
+<path d="M257.00 153.00L257.00 429.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="257.00" y="450.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="400">LOD 1</text>
+<path d="M421.00 153.00L421.00 429.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="421.00" y="450.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="400">LOD 2</text>
+<path d="M585.00 153.00L585.00 429.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="585.00" y="450.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="400">LOD 3</text>
+<path d="M749.00 153.00L749.00 429.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="749.00" y="450.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="400">LOD 4</text>
+<path d="M913.00 153.00L913.00 429.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="913.00" y="450.00" font-size="17" fill="#122d42" text-anchor="middle" font-weight="400">LOD 5</text>
+<polyline points="93.00,229.19 113.50,240.11 134.00,253.99 154.50,270.70 175.00,289.26 195.50,308.32 216.00,325.88 236.50,340.42 257.00,351.14 277.50,365.50 298.00,377.85 318.50,386.00 339.00,387.45 359.50,381.15 380.00,367.25 400.50,348.04 421.00,326.35 441.50,339.13 462.00,350.66 482.50,358.94 503.00,361.49 523.50,356.72 544.00,344.28 564.50,325.91 585.00,304.48 605.50,323.34 626.00,343.90 646.50,364.67 667.00,383.33 687.50,396.78 708.00,402.30 728.50,398.80 749.00,387.83 769.50,396.13 790.00,402.59 810.50,405.12 831.00,401.47 851.50,389.68 872.00,370.36 892.50,345.88 913.00,320.08" fill="none" stroke="#466073" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="93" cy="229.19" r="4.8" fill="#466073"/>
+<circle cx="257" cy="351.14" r="4.8" fill="#466073"/>
+<circle cx="421" cy="326.35" r="4.8" fill="#466073"/>
+<circle cx="585" cy="304.48" r="4.8" fill="#466073"/>
+<circle cx="749" cy="387.83" r="4.8" fill="#466073"/>
+<circle cx="913" cy="320.08" r="4.8" fill="#466073"/>
+<polyline points="93.00,172.06 113.50,182.41 134.00,196.78 154.50,215.09 175.00,236.47 195.50,259.34 216.00,281.57 236.50,301.33 257.00,317.42 277.50,330.89 298.00,342.40 318.50,349.76 339.00,350.60 359.50,343.77 380.00,329.44 400.50,309.83 421.00,287.84 441.50,301.27 462.00,313.43 482.50,322.28 503.00,325.56 523.50,321.92 544.00,311.09 564.50,294.80 585.00,275.79 605.50,293.87 626.00,313.18 646.50,332.07 667.00,348.22 687.50,358.60 708.00,360.88 728.50,354.20 749.00,340.16 769.50,347.40 790.00,352.57 810.50,353.51 831.00,347.95 851.50,334.08 872.00,312.88 892.50,287.15 913.00,260.90" fill="none" stroke="#a54578" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="93" cy="172.06" r="4.8" fill="#a54578"/>
+<circle cx="257" cy="317.42" r="4.8" fill="#a54578"/>
+<circle cx="421" cy="287.84" r="4.8" fill="#a54578"/>
+<circle cx="585" cy="275.79" r="4.8" fill="#a54578"/>
+<circle cx="749" cy="340.16" r="4.8" fill="#a54578"/>
+<circle cx="913" cy="260.90" r="4.8" fill="#a54578"/>
+<polyline points="93.00,200.41 113.50,199.90 134.00,199.45 154.50,199.23 175.00,199.15 195.50,199.28 216.00,199.29 236.50,198.99 257.00,198.31 277.50,213.15 298.00,221.26 318.50,222.95 339.00,221.69 359.50,225.03 380.00,240.58 400.50,271.67 421.00,315.21 441.50,317.14 462.00,315.80 482.50,309.71 503.00,297.61 523.50,279.65 544.00,257.29 564.50,233.37 585.00,210.75 605.50,218.01 626.00,223.14 646.50,226.89 667.00,232.17 687.50,243.63 708.00,265.78 728.50,298.54 749.00,337.23 769.50,334.95 790.00,329.54 810.50,319.50 831.00,303.91 851.50,282.77 872.00,258.87 892.50,235.87 913.00,217.14" fill="none" stroke="#14619c" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="93" cy="200.41" r="4.8" fill="#14619c"/>
+<circle cx="257" cy="198.31" r="4.8" fill="#14619c"/>
+<circle cx="421" cy="315.21" r="4.8" fill="#14619c"/>
+<circle cx="585" cy="210.75" r="4.8" fill="#14619c"/>
+<circle cx="749" cy="337.23" r="4.8" fill="#14619c"/>
+<circle cx="913" cy="217.14" r="4.8" fill="#14619c"/>
+<path d="M30.00 467.00L930.00 467.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="494.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">逐级偏置提高了 D1 的近景画质。与 G2 + β 相比，优势集中在 LOD 0 和 2 附近。</text>
+</g></svg>
