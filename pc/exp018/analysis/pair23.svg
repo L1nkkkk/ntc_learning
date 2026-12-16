@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="383" viewBox="0 0 960 383" role="img"><title>LOD 2 / 3 的端点误差在压缩前后呈现不同结构</title>
+<rect width="960" height="383" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">LOD 2 / 3 的端点误差在压缩前后呈现不同结构</text>
+<text x="30.00" y="76.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">单链 G2 减双链 B0 的超额端点 MSE × 10⁶   /   每条为两端平均   /   三材质等权</text>
+<rect x="31.00" y="101.00" width="22.00" height="15.00" fill="#006b5c"/>
+<text x="62.00" y="116.00" font-size="16" fill="#006b5c" text-anchor="start" font-weight="700">均值误差项</text>
+<rect x="211.00" y="101.00" width="22.00" height="15.00" fill="#376499"/>
+<text x="242.00" y="116.00" font-size="16" fill="#376499" text-anchor="start" font-weight="700">差分误差项 ÷ 4</text>
+<text x="827.00" y="116.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">合计</text>
+<text x="927.00" y="116.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">均值占比</text>
+<text x="31.00" y="156.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">浮点网格</text>
+<rect x="188.00" y="136.00" width="157.36" height="28.00" fill="#006b5c"/>
+<text x="266.68" y="155.00" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">21.7</text>
+<rect x="345.36" y="136.00" width="339.08" height="28.00" fill="#376499"/>
+<text x="514.90" y="155.00" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">46.8</text>
+<text x="827.00" y="156.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">68.47</text>
+<text x="927.00" y="156.00" font-size="17" fill="#006b5c" text-anchor="end" font-weight="700">31.7%</text>
+<text x="31.00" y="198.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">直接 BC7</text>
+<rect x="188.00" y="178.00" width="416.55" height="28.00" fill="#006b5c"/>
+<text x="396.28" y="197.00" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">57.5</text>
+<rect x="604.55" y="178.00" width="38.98" height="28.00" fill="#376499"/>
+<text x="624.04" y="197.00" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">5.4</text>
+<text x="827.00" y="198.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">62.83</text>
+<text x="927.00" y="198.00" font-size="17" fill="#006b5c" text-anchor="end" font-weight="700">91.4%</text>
+<text x="31.00" y="240.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">历史回拟合</text>
+<rect x="188.00" y="220.00" width="418.16" height="28.00" fill="#006b5c"/>
+<text x="397.08" y="239.00" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">57.7</text>
+<rect x="606.16" y="220.00" width="55.75" height="28.00" fill="#376499"/>
+<text x="634.03" y="239.00" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">7.7</text>
+<text x="827.00" y="240.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">65.37</text>
+<text x="927.00" y="240.00" font-size="17" fill="#006b5c" text-anchor="end" font-weight="700">88.2%</text>
+<text x="31.00" y="282.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">局部 QAT</text>
+<rect x="188.00" y="262.00" width="468.48" height="28.00" fill="#006b5c"/>
+<text x="422.24" y="281.00" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">64.6</text>
+<rect x="656.48" y="262.00" width="69.09" height="28.00" fill="#376499"/>
+<text x="691.02" y="281.00" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">9.5</text>
+<text x="827.00" y="282.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">74.15</text>
+<text x="927.00" y="282.00" font-size="17" fill="#006b5c" text-anchor="end" font-weight="700">87.1%</text>
+<rect x="23.00" y="299.00" width="914.00" height="38.00" fill="#e7f5f1"/>
+<text x="31.00" y="324.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">选块并回拟合</text>
+<rect x="188.00" y="304.00" width="443.49" height="28.00" fill="#006b5c"/>
+<text x="409.75" y="323.00" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">61.2</text>
+<rect x="631.49" y="304.00" width="82.96" height="28.00" fill="#376499"/>
+<text x="672.97" y="323.00" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">11.4</text>
+<text x="827.00" y="324.00" font-size="17" fill="#122d42" text-anchor="end" font-weight="700">72.61</text>
+<text x="927.00" y="324.00" font-size="17" fill="#006b5c" text-anchor="end" font-weight="700">84.2%</text>
+<path d="M30.00 345.00L930.00 345.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="370.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">占比取两种架构各项误差之差后再计算，不能当作单链自身误差的构成。</text>
+</g></svg>

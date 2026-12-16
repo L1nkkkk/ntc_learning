@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="446" viewBox="0 0 960 446" role="img"><title>单链 BC7 的近景最优方案和连续内点最优方案不同</title>
+<rect width="960" height="446" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">单链 BC7 的近景最优方案和连续内点最优方案不同</text>
+<text x="30.00" y="76.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">G2 相对自身历史回拟合结果的 PSNR 增益，单位 dB   /   原尺寸、相同 Rank2 解码器结构</text>
+<rect x="31.00" y="101.00" width="19.00" height="14.00" fill="#376499"/>
+<text x="61.00" y="115.00" font-size="16" fill="#376499" text-anchor="start" font-weight="700">LOD 0</text>
+<rect x="176.00" y="101.00" width="19.00" height="14.00" fill="#006b5c"/>
+<text x="205.00" y="115.00" font-size="16" fill="#006b5c" text-anchor="start" font-weight="700">35 个连续内点</text>
+<text x="925.00" y="115.00" font-size="16" fill="#466073" text-anchor="end" font-weight="400">选中 QAT 块占比</text>
+<text x="30.00" y="157.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">局部 QAT</text>
+<rect x="186.00" y="136.00" width="0.00" height="12.00" fill="#376499"/>
+<text x="195.00" y="147.00" font-size="15" fill="#376499" text-anchor="start" font-weight="700">0.000</text>
+<rect x="186.00" y="154.00" width="215.70" height="12.00" fill="#006b5c"/>
+<text x="410.70" y="165.00" font-size="15" fill="#006b5c" text-anchor="start" font-weight="700">+0.419</text>
+<text x="920.00" y="157.00" font-size="17" fill="#466073" text-anchor="end" font-weight="400">—</text>
+<rect x="22.00" y="175.00" width="914.00" height="42.00" fill="#e7f5f1"/>
+<text x="30.00" y="202.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">全链 QAT</text>
+<rect x="186.00" y="181.00" width="459.02" height="12.00" fill="#376499"/>
+<text x="654.02" y="192.00" font-size="15" fill="#376499" text-anchor="start" font-weight="700">+0.891</text>
+<rect x="186.00" y="199.00" width="327.26" height="12.00" fill="#006b5c"/>
+<text x="522.26" y="210.00" font-size="15" fill="#006b5c" text-anchor="start" font-weight="700">+0.635</text>
+<text x="920.00" y="202.00" font-size="17" fill="#466073" text-anchor="end" font-weight="400">—</text>
+<text x="30.00" y="247.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">按特征选块</text>
+<rect x="186.00" y="226.00" width="14.54" height="12.00" fill="#376499"/>
+<text x="209.54" y="237.00" font-size="15" fill="#376499" text-anchor="start" font-weight="700">+0.028</text>
+<rect x="186.00" y="244.00" width="60.24" height="12.00" fill="#006b5c"/>
+<text x="255.24" y="255.00" font-size="15" fill="#006b5c" text-anchor="start" font-weight="700">+0.117</text>
+<text x="920.00" y="247.00" font-size="17" fill="#466073" text-anchor="end" font-weight="400">0.00%</text>
+<text x="30.00" y="292.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">按整数选块</text>
+<rect x="186.00" y="271.00" width="313.76" height="12.00" fill="#376499"/>
+<text x="508.76" y="282.00" font-size="15" fill="#376499" text-anchor="start" font-weight="700">+0.609</text>
+<rect x="186.00" y="289.00" width="421.28" height="12.00" fill="#006b5c"/>
+<text x="616.28" y="300.00" font-size="15" fill="#006b5c" text-anchor="start" font-weight="700">+0.818</text>
+<text x="920.00" y="292.00" font-size="17" fill="#466073" text-anchor="end" font-weight="400">46.32%</text>
+<text x="30.00" y="337.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="400">按连续目标选块</text>
+<rect x="186.00" y="316.00" width="316.95" height="12.00" fill="#376499"/>
+<text x="511.95" y="327.00" font-size="15" fill="#376499" text-anchor="start" font-weight="700">+0.615</text>
+<rect x="186.00" y="334.00" width="439.27" height="12.00" fill="#006b5c"/>
+<text x="634.27" y="345.00" font-size="15" fill="#006b5c" text-anchor="start" font-weight="700">+0.853</text>
+<text x="920.00" y="337.00" font-size="17" fill="#466073" text-anchor="end" font-weight="400">47.84%</text>
+<rect x="22.00" y="355.00" width="914.00" height="42.00" fill="#e7f5f1"/>
+<text x="30.00" y="382.00" font-size="17" fill="#122d42" text-anchor="start" font-weight="700">选块并回拟合</text>
+<rect x="186.00" y="361.00" width="355.50" height="12.00" fill="#376499"/>
+<text x="550.50" y="372.00" font-size="15" fill="#376499" text-anchor="start" font-weight="700">+0.690</text>
+<rect x="186.00" y="379.00" width="491.45" height="12.00" fill="#006b5c"/>
+<text x="686.45" y="390.00" font-size="15" fill="#006b5c" text-anchor="start" font-weight="700">+0.954</text>
+<text x="920.00" y="382.00" font-size="17" fill="#466073" text-anchor="end" font-weight="400">47.84%</text>
+<path d="M30.00 406.00L930.00 406.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="30.00" y="431.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">三种选块评分共用同一候选池。最后一行沿用连续目标选出的块，只更新解码参数。</text>
+</g></svg>

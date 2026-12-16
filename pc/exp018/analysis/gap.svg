@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="458" viewBox="0 0 960 458" role="img"><title>同样优化两种架构后，单链在近景更接近双链，在中段落后更多</title>
+<rect width="960" height="458" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="30.00" y="42.00" font-size="26" fill="#122d42" text-anchor="start" font-weight="700">同样优化两种架构后，单链在近景更接近双链，在中段落后更多</text>
+<text x="30.00" y="78.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">双链 B0 减单链 G2 的 PSNR，单位 dB   /   三材质等权   /   正值越大，双链领先越多</text>
+<rect x="233.40" y="132.10" width="326.80" height="244.90" fill="#e7f5f1"/>
+<path d="M70.00 377.00L70.00 132.10" stroke="#d9e2e9" stroke-width="1"/>
+<text x="70.00" y="404.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">0</text>
+<path d="M233.40 377.00L233.40 132.10" stroke="#d9e2e9" stroke-width="1"/>
+<text x="233.40" y="404.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">1</text>
+<path d="M396.80 377.00L396.80 132.10" stroke="#d9e2e9" stroke-width="1"/>
+<text x="396.80" y="404.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">2</text>
+<path d="M560.20 377.00L560.20 132.10" stroke="#d9e2e9" stroke-width="1"/>
+<text x="560.20" y="404.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">3</text>
+<path d="M723.60 377.00L723.60 132.10" stroke="#d9e2e9" stroke-width="1"/>
+<text x="723.60" y="404.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">4</text>
+<path d="M887.00 377.00L887.00 132.10" stroke="#d9e2e9" stroke-width="1"/>
+<text x="887.00" y="404.00" font-size="16" fill="#466073" text-anchor="middle" font-weight="400">5</text>
+<path d="M70.00 377.00L887.00 377.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="53.00" y="383.00" font-size="15" fill="#466073" text-anchor="end" font-weight="400">0</text>
+<path d="M70 337.5H887" stroke="#aa4515" stroke-dasharray="6 5" stroke-width="1.6"/>
+<text x="53.00" y="343.50" font-size="15" fill="#aa4515" text-anchor="end" font-weight="400">0.5</text>
+<path d="M70.00 298.00L887.00 298.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="53.00" y="304.00" font-size="15" fill="#466073" text-anchor="end" font-weight="400">1</text>
+<path d="M70.00 258.50L887.00 258.50" stroke="#d9e2e9" stroke-width="1"/>
+<text x="53.00" y="264.50" font-size="15" fill="#466073" text-anchor="end" font-weight="400">1.5</text>
+<path d="M70.00 219.00L887.00 219.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="53.00" y="225.00" font-size="15" fill="#466073" text-anchor="end" font-weight="400">2</text>
+<path d="M70.00 179.50L887.00 179.50" stroke="#d9e2e9" stroke-width="1"/>
+<text x="53.00" y="185.50" font-size="15" fill="#466073" text-anchor="end" font-weight="400">2.5</text>
+<path d="M70.00 140.00L887.00 140.00" stroke="#d9e2e9" stroke-width="1"/>
+<text x="53.00" y="146.00" font-size="15" fill="#466073" text-anchor="end" font-weight="400">3</text>
+<text x="939.00" y="404.00" font-size="15" fill="#466073" text-anchor="end" font-weight="400">LOD</text>
+<path d="M34.00 111.00L62.00 111.00" stroke="#376499" stroke-width="3.5"/>
+<text x="73.00" y="117.00" font-size="17" fill="#376499" text-anchor="start" font-weight="700">历史回拟合</text>
+<polyline fill="none" stroke="#376499" stroke-width="3.6" stroke-linejoin="round" points="70.00,340.96 90.42,345.20 110.85,347.14 131.28,345.86 151.70,340.43 172.12,330.33 192.55,315.95 212.97,299.06 233.40,282.09 253.83,283.39 274.25,281.17 294.68,273.55 315.10,260.03 335.53,241.96 355.95,223.73 376.38,207.67 396.80,194.74 417.23,192.31 437.65,195.85 458.07,208.52 478.50,231.10 498.93,261.89 519.35,296.81 539.78,330.59 560.20,359.29 580.62,356.16 601.05,349.23 621.48,338.21 641.90,324.14 662.33,309.41 682.75,296.44 703.18,286.61 723.60,280.10 744.02,277.61 764.45,278.10 784.88,283.22 805.30,294.16 825.73,310.79 846.15,331.14 866.58,352.19 887.00,371.07"/>
+<circle cx="70.00" cy="340.96" r="4.5" fill="#376499" stroke="white" stroke-width="1.4"/>
+<circle cx="233.40" cy="282.09" r="4.5" fill="#376499" stroke="white" stroke-width="1.4"/>
+<circle cx="396.80" cy="194.74" r="4.5" fill="#376499" stroke="white" stroke-width="1.4"/>
+<circle cx="560.20" cy="359.29" r="4.5" fill="#376499" stroke="white" stroke-width="1.4"/>
+<circle cx="723.60" cy="280.10" r="4.5" fill="#376499" stroke="white" stroke-width="1.4"/>
+<circle cx="887.00" cy="371.07" r="4.5" fill="#376499" stroke="white" stroke-width="1.4"/>
+<circle cx="417.23" cy="192.31" r="6" fill="#376499" stroke="white" stroke-width="1.4"/>
+<path d="M417.23 187.31L342.23 173.31" stroke="#376499" stroke-width="1.3"/>
+<text x="336.23" y="178.31" font-size="16" fill="#376499" text-anchor="end" font-weight="700">LOD 2.125  ·  2.338 dB</text>
+<path d="M234.00 111.00L262.00 111.00" stroke="#006b5c" stroke-width="3.5"/>
+<text x="273.00" y="117.00" font-size="17" fill="#006b5c" text-anchor="start" font-weight="700">选块并回拟合</text>
+<polyline fill="none" stroke="#006b5c" stroke-width="3.6" stroke-linejoin="round" points="70.00,355.80 90.42,353.13 110.85,346.56 131.28,335.05 151.70,318.61 172.12,298.34 192.55,277.19 212.97,258.62 233.40,244.98 253.83,246.73 274.25,244.99 294.68,237.46 315.10,222.86 335.53,204.03 355.95,185.79 376.38,169.93 396.80,157.34 417.23,148.20 437.65,144.47 458.07,150.85 478.50,171.21 498.93,205.35 519.35,247.20 539.78,287.90 560.20,321.19 580.62,315.90 601.05,304.96 621.48,286.84 641.90,263.36 662.33,240.48 682.75,224.34 703.18,216.81 723.60,215.86 744.02,207.34 764.45,203.33 784.88,208.18 805.30,225.73 825.73,256.45 846.15,295.05 866.58,332.95 887.00,363.72"/>
+<circle cx="70.00" cy="355.80" r="4.5" fill="#006b5c" stroke="white" stroke-width="1.4"/>
+<circle cx="233.40" cy="244.98" r="4.5" fill="#006b5c" stroke="white" stroke-width="1.4"/>
+<circle cx="396.80" cy="157.34" r="4.5" fill="#006b5c" stroke="white" stroke-width="1.4"/>
+<circle cx="560.20" cy="321.19" r="4.5" fill="#006b5c" stroke="white" stroke-width="1.4"/>
+<circle cx="723.60" cy="215.86" r="4.5" fill="#006b5c" stroke="white" stroke-width="1.4"/>
+<circle cx="887.00" cy="363.72" r="4.5" fill="#006b5c" stroke="white" stroke-width="1.4"/>
+<circle cx="437.65" cy="144.47" r="6" fill="#006b5c" stroke="white" stroke-width="1.4"/>
+<path d="M437.65 139.47L492.65 125.47" stroke="#006b5c" stroke-width="1.3"/>
+<text x="498.65" y="130.47" font-size="16" fill="#006b5c" text-anchor="start" font-weight="700">LOD 2.25  ·  2.943 dB</text>
+<text x="925.00" y="117.00" font-size="16" fill="#aa4515" text-anchor="end" font-weight="400">虚线为 0.5 dB 参考值</text>
+<text x="30.00" y="438.00" font-size="16" fill="#466073" text-anchor="start" font-weight="400">浅绿区域内含 14 个非整数采样点。曲线连接实测值，采样间隔为 1/8 LOD。</text>
+</g></svg>
