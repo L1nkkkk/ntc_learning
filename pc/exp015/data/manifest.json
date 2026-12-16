@@ -1,0 +1,17 @@
+{
+  "experiment": "EXP-015",
+  "smoke": false,
+  "rows": {
+    "models": 27,
+    "quality": 1107,
+    "decomposition": 228,
+    "beta": 414
+  },
+  "sha256": {
+    "run.json": "3b522f77de51044b7e9324f501b276c2bf1d89b8c2b1a246086b6dffa6332314",
+    "models.csv": "3a3055f12b1eeb9d0c988cd11c48e18823aaf03fa7d5fd5e2d7557801faa424c",
+    "quality.csv": "e9b5094ea7e55b75dae9f7f787b10bf129ba42bb4bc698685053c904d6a324e6",
+    "decomposition.csv": "86cc107e548b08251dc7b1ac955957b4e9c778b78e80f3c4d17ba1a837a03713",
+    "beta.csv": "e49aa2a4b4ea318515063e94b57c670a3011824de7e926e293ad879d8392c52a"
+  }
+}
