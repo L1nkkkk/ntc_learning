@@ -1,0 +1,25 @@
+{
+  "experiment": "EXP-020A+017AB",
+  "smoke": false,
+  "rows": {
+    "models": 33,
+    "levels": 408,
+    "quality": 1353,
+    "frames": 16170,
+    "perception": 330,
+    "samples": 315,
+    "timings": 3024,
+    "memory": 33
+  },
+  "sha256": {
+    "run.json": "705680a2b50e5db54c24cba86a137c3ffc31e4bf300ea2580e2487b218ea6b57",
+    "models.csv": "a3aa122b7d319932a7f362c6a1fa4f6b1e5bc83211805b6794f89357726f4176",
+    "levels.csv": "5c5e0230d7dbbb6e2c523f68e0fc3e7f7e7496c65838fd6caf805ed35b3f6d35",
+    "quality.csv": "6d6c4c8dfa4942e8f9159a1868eea1a493086ce79c04b044411f52ae573571a8",
+    "frames.csv": "773a5b8f632ef4fa917b2db8101bf9a2bb0ec5a742b9c8829d435a719f407f21",
+    "perception.csv": "e6e55bffcb192991ae0f52e37cec59e001b7a99bc8946e555dae23b6b5f5ab7a",
+    "samples.csv": "4276adcb9762aabd82cce68b8ba4c7194483bcfcaf81d99ebf8433a91eae18b6",
+    "timings.csv": "2c12ae363956f7aa09dcae77be247ae04c609eac6c9005eeb8f1b35be70b6701",
+    "memory.csv": "d832818db5ac76586e63a576ce4011f2977a21fb09ab962b715a9bf134800344"
+  }
+}
