@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP-021B · 单链与双链的关卡实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152d3e;background:#f3f5f7;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:36px 22px 55px}header{padding:0 3px 12px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4.2vw,43px);line-height:1.3;margin:6px 0}h2{font-size:21px;margin-bottom:4px}h3{font-size:16px}
+small,p,footer{color:#50687a}small{font-size:13px}.tag{font-weight:700;letter-spacing:.12em;color:#176461;font-size:13px}section,.card{background:white;border:1px solid #d9e1e7;border-radius:16px;padding:23px;margin:16px 0}
+.flex,.grid{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}.card{margin:8px 0 0;padding:16px 20px}.card strong{display:block;font-size:29px;line-height:1.45}
+select,button{color:inherit;font:inherit;padding:8px 12px;border:1px solid #b3c4d2;border-radius:8px;background:#fff;max-width:100%;cursor:pointer}button[aria-pressed="true"]{background:#183d56;color:white;border-color:#183d56}button:hover{border-color:#167875}
+.plus{color:#057566}.minus{color:#ad4425}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;text-align:right}
+th,td{padding:10px 12px 10px 0;border-bottom:1px solid #e2e9ee}tr>*:first-child{text-align:left}th{font-size:13px;color:#50687a;font-weight:500}tr>*:last-child{padding-right:0}
+.scroll{overflow:auto;margin:12px 0 10px}tbody tr.active{background:#edf6fa}td small{display:block}td button{font-size:14px;padding:5px 10px}
+.cell{display:flex;justify-content:flex-end;align-items:center;gap:8px}.rail{width:95px;height:14px;position:relative;background:linear-gradient(90deg,#f0f3f6 49.3%,#8fa2af 49.3% 50.7%,#f0f3f6 50.7%);border-radius:3px}
+.rail i{position:absolute;top:3px;height:8px;border-radius:2px}.cell b{min-width:65px}.minor{padding:12px 15px;border-radius:9px;background:#f1f5f8;font-size:14px;margin:15px 0 5px}
+#strip{margin-top:24px}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font:13px system-ui;fill:#50687a}input[type=range]{display:block;width:100%;accent-color:#176461;margin:3px 0 8px}
+footer{font-size:13px}#frame{font-weight:650}.mini{font-size:13px}hr{margin:22px 0;border:0;border-top:1px solid #e2e9ee}
+@media(max-width:720px){main{padding:21px 10px}section{padding:15px 12px}.grid{grid-template-columns:1fr}.card{padding:11px 14px;margin:0}.card strong{display:inline;font-size:20px;margin-right:10px}.rail{display:none}.grid{margin-top:10px}.cell b{min-width:0}svg text{font-size:17px}th,td{font-size:12px;padding-right:10px}.minor{font-size:13px}select{font-size:14px}}
+</style>
+<main>
+<header><div class="tag">LFNTC &nbsp; / &nbsp; EXP-021B &nbsp; · &nbsp; GODOT TPS DEMO</div>
+<h1>单链的空间收益与渲染代价</h1>
+<p>RTX 5060 Ti　·　Vulkan Forward+　·　2560 × 1440　·　6 种材质　·　4 条相机轨迹</p></header>
+<div class="grid" id="cards"></div>
+<section>
+<div class="flex"><h2>01　换一组预算看画质</h2>
+<select id="pair" aria-label="比较组合"></select></div>
+<p id="intro"></p>
+<div class="scroll"><table><thead><tr><th>镜头</th><th>目标区 PSNR<br>B0 → G2</th><th>Δ dB</th><th>全片 Δ JOD</th><th>G2 误差更低</th></tr></thead><tbody id="shots"></tbody></table></div>
+<small>差值均为 G2 减 B0，绿色为画质分数更高。主结果只计四个 AF1 镜头，地面 AF4 是同一路径的四点采样对照。</small>
+<p class="minor" id="summary"></p>
+<div class="flex" id="strip"><h3 id="scene"></h3><span id="frame"></span></div>
+<div id="plot"></div><input id="scrub" type="range" min="0" max="119" value="60" aria-label="查看第几帧">
+<p class="mini" id="readout"></p>
+</section>
+<section>
+<h2>02　原尺寸视口 GPU 时间</h2>
+<p>每个点代表同一轮的 G2 与 B0 帧时间中位数之差。数值越大，单链的额外时间越长。</p>
+<div id="dots"></div>
+<div class="scroll"><table><thead><tr><th>镜头</th><th>B0 P50</th><th>G2 P50</th><th>配对 Δ P50</th><th>Δ P95</th><th>Δ P99</th></tr></thead><tbody id="times"></tbody></table></div>
+<small>单位为 ms。先在每轮 300 帧内求分位数，再对 12 轮配对差取中位数。只测原尺寸 AF1 视口，未单测材质着色器、256² 或 AF4。</small>
+</section>
+<section><h2>03　内存变化落在哪里</h2>
+<p>六材质使用原尺寸投影。Godot 的计数来自独立计时进程的末次采样。</p>
+<div class="scroll"><table><thead><tr><th>MiB</th><th>原版</th><th>B0</th><th>G2</th><th>G2 − B0</th></tr></thead><tbody id="memory"></tbody></table></div>
+<small>原版载荷按导入格式与 Mip 数估算。神经载荷含 BC7、FP16 权重和尾部。引擎计数无法证明驱动实际驻留量，原版的过滤和编码条件也不同。</small>
+</section>
+<footer>正式归档 cc4b3a2 · 相机重复回放 480/480 帧哈希吻合。视频评分由 ColorVideoVDP 0.5.7 在 standard_fhd、30 fps 下预测。这里展示实验指标，截图和模型保存在实验机。单种子、固定光照的静态关卡，结论仅适用于本次测量。</footer>
+</main>
+<script>
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id), fmt=(v,n=3)=>v.toFixed(n), sign=(v,n=3)=>(v>=0?"+":"−")+fmt(Math.abs(v),n);
+const tracks=["pan","pull","ground","glint"], names=["立柱横移","斜向拉远","地面掠射","金属高光","地面 AF4"];
+const labels=["约 88 KB · G2 256 对 B0 226","同主网格 · G2 256 对 B0 256","约 68 KB · G2 224 对 B0 197","减量档 · G2 224 对 B0 256","原尺寸 · G2 对 B0"];
+const notes=["四镜头的 PSNR 和 JOD 都更高。高光镜头的感知分数差最大。","立柱的正差拉高了平均值。拉远和高光各 120 帧都由双链胜出。","地面掠射是例外，单链在这个镜头的目标区 PSNR 明显更低。","四条主轨迹中，双链每一帧的目标区误差都更低。","投影本身对双链的损伤更大。立柱的 PSNR 与感知评分方向相反。"];
+const colors=["#057566","#ad4425"], tone=v=>v>=0?"plus":"minus", ink=v=>colors[+(v<0)];
+const gpu=(k,p)=>D.timing.find(t=>t.track===k && t.clock==="gpu" && t.percentile===p);
+let which=0,shot=0;
+function bar(v,max){
+ const w=Math.abs(v)/max*49;
+ return '<div class="cell"><span class="rail"><i style="width:'+w+'%;left:'+(v>=0?50:50-w)+'%;background:'+ink(v)+'"></i></span><b class="'+tone(v)+'">'+sign(v)+'</b></div>';
+}
+function draw(){
+ const r=D.summary[which], curves=D.curves.filter(c=>c.base===r.base && c.test===r.test);
+ const cost=a=>D.memory.find(v=>v.arm===a).total;
+ const size=a=>which===4?fmt(cost(a)/1048576)+" MiB":(cost(a)/6).toLocaleString("en-US")+" B";
+ $("intro").textContent=(which===4?"快速投影，六材质合计 ":"联合训练，每材质 ")+size(r.base)+" → "+size(r.test)+"（"+sign(r.payload_pct,2)+"%）。对照采用同源、同尺寸的线性贴图。";
+ $("shots").innerHTML=curves.map((c,i)=>{
+  const score=a=>D.quality.find(x=>x.clip===c.clip && x.arm===a).target_db;
+  return '<tr class="'+(i===shot?"active":"")+'"><td><button aria-pressed="'+(shot===i)+'" data-shot="'+i+'">'+names[i]+'</button></td><td>'+fmt(score(c.base),2)+' → '+fmt(score(c.test),2)+'</td><td>'+bar(c.delta_target_db,8)+'</td><td>'+bar(c.delta_jod,1.6)+'</td><td>'+c.wins+' / 120</td></tr>';
+ }).join("");
+ $("summary").textContent="四镜头等权平均 "+sign(r.delta_target_db)+" dB，"+sign(r.delta_jod)+" JOD。先合并 480 帧目标区 MSE 再转分贝，差值为 "+sign(r.pooled_delta_db)+" dB。"+notes[which];
+ const c=curves[shot], v=D.coverage.find(x=>x.clip===c.clip), f=+$("scrub").value;
+ $("scene").textContent=names[shot]+" · 逐帧目标区 Δ PSNR";
+ $("frame").textContent="第 "+f+" 帧　"+sign(c.frames[f])+" dB";
+ $("frame").className=tone(c.frames[f]);
+ $("readout").textContent="点选上表的镜头，拖动滑块查看第 0–119 帧。目标材质覆盖画面 "+fmt(v.screen_pct,1)+"%，其中 "+fmt(v.bin0_pct,1)+"% 落在估计 LOD 第 0 桶。JOD 只有整段评分。";
+ const hi=Math.max(0,...c.frames), lo=Math.min(0,...c.frames), pad=Math.max(.01,(hi-lo)*.12);
+ const y=v=>12+125*(hi+pad-v)/(hi-lo+pad*2), x=i=>65+i*812/119;
+ let s="";
+ for(const h of [hi,0,lo].filter((v,i,a)=>a.indexOf(v)===i)){
+  s+='<path stroke="'+(h===0?"#8fa2af":"#dde5eb")+'" d="M65 '+y(h)+' H877"/><text x="57" text-anchor="end" y="'+(y(h)+5)+'">'+fmt(h,2)+'</text>';
+ }
+ s+='<polyline fill="none" stroke="#23678b" stroke-width="2.5" points="'+c.frames.map((v,i)=>x(i)+","+y(v)).join(" ")+'"/>';
+ s+='<path d="M'+x(f)+' 8V145" stroke="#8096a5" stroke-dasharray="4 4"/><circle cx="'+x(f)+'" cy="'+y(c.frames[f])+'" r="5.5" fill="'+ink(c.frames[f])+'" stroke="white" stroke-width="2"/>';
+ $("plot").innerHTML='<svg viewBox="0 0 900 150" role="img" aria-label="逐帧目标区域分数差">'+s+'</svg>';
+}
+function fixed(){
+ const mem=D.memory.filter(m=>m.tier==="native"),g=D.summary[0];
+ const avg=tracks.reduce((s,k)=>s+gpu(k,50).median_delta_ms/4,0);
+ const diff=(a,b)=>sign((a-b)/1048576,2);
+ $("cards").innerHTML=[[sign(g.delta_target_db,2)+" dB","约 88 KB 档的目标区画质"],[diff(mem[2].texture_bytes,mem[1].texture_bytes)+" MiB","原尺寸的场景纹理计数"],[sign(avg)+" ms","原尺寸视口的 GPU 增量"]].map(([v,t])=>'<div class="card"><strong>'+v+'</strong>'+t+'</div>').join("");
+ $("memory").innerHTML=[["六材质载荷","total"],["引擎纹理内存","texture_bytes"],["引擎视频内存","video_bytes"]].map(([t,k])=>"<tr><td>"+t+"</td>"+mem.map(m=>"<td>"+fmt(m[k]/1048576)+"</td>").join("")+"<td>"+diff(mem[2][k],mem[1][k])+"</td></tr>").join("");
+ $("times").innerHTML=tracks.map((k,i)=>{
+  const a=gpu(k,50);
+  return "<tr><td>"+names[i]+"</td><td>"+fmt(a.B0_ms,4)+"</td><td>"+fmt(a.G2_ms,4)+"</td>"+[50,95,99].map(p=>'<td class="minus">'+sign(gpu(k,p).median_delta_ms,4)+"</td>").join("")+"</tr>";
+ }).join("");
+ let v="",x=a=>104+a*2170;
+ for(let j=0;j<=7;j++){
+  v+='<path stroke="#dde5eb" d="M'+x(j*.05)+' 10V166"/><text text-anchor="middle" x="'+x(j*.05)+'" y="187">'+fmt(j*.05,2)+'</text>';
+ }
+ tracks.forEach((k,i)=>{
+  const y=28+i*40;
+  v+='<text x="5" y="'+(y+5)+'">'+names[i]+'</text>';
+  D.rounds[k].forEach((d,j)=>{
+   v+='<circle fill="#b8552b" fill-opacity=".75" cx="'+x(d)+'" cy="'+(y+(j%4-1.5)*5.8)+'" r="4.6"><title>第 '+(j+1)+' 轮　'+sign(d,4)+' ms</title></circle>';
+  });
+ });
+ $("dots").innerHTML='<svg viewBox="0 0 900 200" role="img" aria-label="各镜头 12 轮 GPU 时间增量">'+v+'</svg>';
+}
+if(D){
+ $("pair").innerHTML=labels.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join("");
+ $("pair").onchange=e=>{which=+e.target.value;draw()};
+ $("shots").onclick=e=>{const b=e.target.closest("button");if(b){shot=+b.dataset.shot;draw();$("shots").querySelector('[aria-pressed="true"]').focus({preventScroll:true})}};
+ $("scrub").oninput=draw;
+ fixed();draw();
+}else{
+ document.querySelector("main").textContent="这是模板。请在仓库根目录运行 python pc/exp021b/analysis/summarize.py --html exp021b.html 后打开生成的页面。";
+}
+</script></html>

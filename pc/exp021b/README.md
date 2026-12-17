@@ -2,7 +2,9 @@
 
 [四段合并的本地 Agent 提示词](AGENT_PROMPT.md) · [021A 原版环境和研究依据](../exp021/README.md) · [020A 对照实验](../exp020a/REPORT.md)
 
-**[B1～B3 已在 Windows 实测](B1-B3.md)。B4 请使用[固定相机恢复入口](replay/README.md)和[新版执行单](replay/AGENT_PROMPT.md)。** 原入口仅用于复核已归档的前缀和保留旧实验条件。先确认引擎在读正确的特征，再分别检验真实材料的重建、分辨率扩展和场景渲染。只使用已部署的 [Godot 4.7.2](https://github.com/godotengine/godot/tree/ed1daf0bf001b61586d9930840f2f1394092c079) 与 [TPS Demo 固定版](https://github.com/godotengine/tps-demo/tree/a82f15448e9b015440d3bbdf5e10801b260c4e9f)。保留[上游许可](https://github.com/godotengine/tps-demo/blob/a82f15448e9b015440d3bbdf5e10801b260c4e9f/LICENSE.md)，资源和截图仅留在本机。
+**[B1～B4 完整报告](REPORT.md)已发布。** [端口与训练结果](B1-B3.md) · [画质、速度与内存复算](analysis/) · [固定相机验收](replay/README.md)
+
+原入口仅用于复核已归档的前缀和保留旧实验条件。先确认引擎在读正确的特征，再分别检验真实材料的重建、分辨率扩展和场景渲染。只使用已部署的 [Godot 4.7.2](https://github.com/godotengine/godot/tree/ed1daf0bf001b61586d9930840f2f1394092c079) 与 [TPS Demo 固定版](https://github.com/godotengine/tps-demo/tree/a82f15448e9b015440d3bbdf5e10801b260c4e9f)。保留[上游许可](https://github.com/godotengine/tps-demo/blob/a82f15448e9b015440d3bbdf5e10801b260c4e9f/LICENSE.md)，资源和截图仅留在本机。
 
 ## 原版运行方式（仅供追溯）
 
@@ -68,4 +70,4 @@ $run = "pc/exp021b/run_exp021b.py"
 
 ## 原始数据
 
-每阶段产出 `pc/exp021b/data/bN/manifest.json` 和 `raw.json`。前者包含固定协议、会话、输入摘要、前一步收据与规范化 JSON 哈希。后者是模型、探针或场景原始记录。先在忽略目录验证完整前缀，再按阶段发布。所有阶段合计八个文件。远端数据到齐后，按同一材质、同一参考、同一镜头、同一轮次配对分析。
+每阶段产出 `pc/exp021b/data/bN/manifest.json` 和 `raw.json`。前者包含固定协议、会话、输入摘要、前一步收据与规范化 JSON 哈希。后者是模型、探针或场景原始记录。先在忽略目录验证完整前缀，再按阶段发布。所有阶段合计八个文件。八份文件均已验收，见[完整报告](REPORT.md)。
