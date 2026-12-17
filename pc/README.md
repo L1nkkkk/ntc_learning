@@ -6,11 +6,13 @@
 
 ## 从哪里开始
 
-**下一轮**　[EXP-024 · 原尺寸联合训练模型的 Godot 评测](exp024/README.md) 复用 [TRAIN-001](../training/train001/README.md) 验收的模型，分开比较同网格与相近字节预算，并归档固定镜头的游戏截图。两项均处于计划阶段。离线训练与快速投影由 [training 分支](https://github.com/L1nkkkk/ntc_learning/tree/training/training) 维护，原 EXP-023B 草案归入 [TRAIN-002](../training/train002/README.md)。
+**TPS 计划**　[EXP-024 · 原尺寸联合训练模型的 Godot 评测](exp024/README.md) 复用 [TRAIN-001](../training/train001/README.md) 验收的模型，分开比较同网格与相近字节预算，并归档固定镜头的游戏截图。EXP-024 仍在等待全套模型。离线训练与快速投影由 [training 分支](https://github.com/L1nkkkk/ntc_learning/tree/training/training) 维护，原 EXP-023B 草案归入 [TRAIN-002](../training/train002/README.md)。
 
-**最新结果**　[EXP-023A · 原尺寸 BC7 投影](exp023a/REPORT.md) 只改离线编码，四镜头目标区 PSNR 平均提升 4.017 dB（单链）和 9.883 dB（双链）。旧双链的特征截断损失很大。相同新方法下，单链的六材质载荷少 19.90%，目标区平均低 4.334 dB，整段视频平均低 0.292 JOD。256² 单链重新投影的非整数 LOD 比自身联合训练低 11.162 dB。本轮未重测 GPU 时间。[实验设计](exp023a/README.md) · [复算表和交互图代码](exp023a/analysis/)
+**最新结果**　[EXP-025 · Sponza 画质实测](exp025/REPORT.md) 在 Godot 中对四张 1K 材质做 R2 联合训练。G2 比 B0 913 多用 0.244% 字节，五机位目标区平均高 1.640 dB，漫游高 2.521 dB。相对完整 B0 1024，G2 少用 19.87% 字节，静态平均低 0.812 dB，漫游低 1.116 dB。未测 GPU 时间。[原始截图](exp025/data/screenshots/) · [复算表](exp025/analysis/)
 
-**上一轮**　[EXP-022A · Godot 单链解码加速](exp022a/REPORT.md) 复用 021B 原尺寸模型，六材质载荷比双链少 19.90%。同轮 AF1 的 1440p 视口 GPU 额外耗时由原单链的 0.211 ms 降到 V6 的 0.043 ms。V2 只改组索引，额外耗时 0.044 ms，480 帧与原单链完全一致。V6 的独立交错 LOD 测试仍多用 0.120 ms。手动四点过滤的 V8 接近双链速度，金属高光有画质损失。
+**投影对照**　[EXP-023A · 原尺寸 BC7 投影](exp023a/REPORT.md) 只改离线编码，四镜头目标区 PSNR 平均提升 4.017 dB（单链）和 9.883 dB（双链）。旧双链的特征截断损失很大。相同新方法下，单链的六材质载荷少 19.90%，目标区平均低 4.334 dB，整段视频平均低 0.292 JOD。256² 单链重新投影的非整数 LOD 比自身联合训练低 11.162 dB。本轮未重测 GPU 时间。[实验设计](exp023a/README.md) · [复算表和交互图代码](exp023a/analysis/)
+
+**解码对照**　[EXP-022A · Godot 单链解码加速](exp022a/REPORT.md) 复用 021B 原尺寸模型，六材质载荷比双链少 19.90%。同轮 AF1 的 1440p 视口 GPU 额外耗时由原单链的 0.211 ms 降到 V6 的 0.043 ms。V2 只改组索引，额外耗时 0.044 ms，480 帧与原单链完全一致。V6 的独立交错 LOD 测试仍多用 0.120 ms。手动四点过滤的 V8 接近双链速度，金属高光有画质损失。
 
 **关卡基线**　[EXP-021B · Godot TPS Demo 实测](exp021b/REPORT.md) 已完成。256² 联合训练时，G2 256 比 B0 226 多 0.62% 载荷，四镜头目标区 PSNR 平均高 3.353 dB，整段 JOD 高 0.565。原尺寸快速投影时，G2 相对 B0 减少 19.90% 的六材质载荷和 3.28% 的场景纹理内存计数，1440p 视口 GPU 时间多 0.196 ms。两档的编码流程和参考图不同。[021A 原版部署](exp021/AGENT_PROMPT.md)另覆盖两款游戏。
 
@@ -36,7 +38,7 @@
 | [EXP-022A · Godot 单链解码加速](exp022a/README.md) | 保持现有纹理与权重，能否缩小单链与双链在实际镜头中的耗时差？ | [已完成 · 报告](exp022a/REPORT.md) · [复算表](exp022a/analysis/) |
 | [EXP-023A · 原尺寸投影](exp023a/README.md) | 范围校准和双线性求解能否改善单链画质，双链接受相同优化后表现如何？ | [已完成 · 报告](exp023a/REPORT.md) · [复算表](exp023a/analysis/) |
 | [EXP-024 · 原尺寸联合训练模型](exp024/README.md) | 复用 TRAIN-001 模型时，单链能保留多少游戏画质，GPU 与显存成本如何？ | [计划 · 等待训练基准](../training/train001/README.md) |
-| [EXP-025 · Sponza 中庭画质对照](exp025/README.md) | 固定 4 张 1K 材质和 5 个机位，比较同网格和近等字节下的单链、双链、直接 BC7 与参考画面 | [本机执行单](exp025/AGENT_PROMPT.md) · 等待正式数据 |
+| [EXP-025 · Sponza 中庭画质对照](exp025/README.md) | 固定 4 张 1K 材质和 5 个机位，比较同网格和近等字节下的单链、双链、直接 BC7 与参考画面 | [已完成 · 报告](exp025/REPORT.md) · [截图](exp025/data/screenshots/) · [复算表](exp025/analysis/) |
 
 各目录的 README 记录实验设计。已完成的实验附执行说明、原始数据和复算代码，见 [EXP-015 执行与复算](exp015/EXPERIMENT_PLAN.md)。
 

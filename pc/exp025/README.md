@@ -1,6 +1,6 @@
 # EXP-025 · Sponza 中庭的单链与双链画质对照
 
-[本机执行单](AGENT_PROMPT.md) · [PC 实验目录](../README.md) · [评测约定](../EVALUATION.md) · [场景来源和署名](CREDITS.md)
+[正式报告](REPORT.md) · [分区与逐帧表](analysis/) · [正式截图](data/screenshots/) · [本机执行单](AGENT_PROMPT.md) · [PC 实验目录](../README.md) · [评测约定](../EVALUATION.md) · [场景来源和署名](CREDITS.md)
 
 **问题**　在同一个真实机位，近处的布纹、石雕和远处的石板接缝能否看出单链与双链的差异？把 B0 的总字节降到与 G2 相近，答案会变吗？
 
