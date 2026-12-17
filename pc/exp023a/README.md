@@ -1,6 +1,6 @@
 # EXP-023A · 原尺寸 BC7 投影的范围校准与双线性求解
 
-[本机执行单](AGENT_PROMPT.md) · [投影代码](projection23.py) · [训练与评测](fit23.py) · [回放](collect23.py) · [验收](verify23.py)
+[结果报告](REPORT.md) · [复算表](analysis/) · [本机执行单](AGENT_PROMPT.md) · [投影代码](projection23.py) · [训练与评测](fit23.py) · [回放](collect23.py) · [验收](verify23.py)
 
 **主要问题**　在不增加材质载荷、不修改着色器的前提下，让离线编码考虑特征可表示范围和真实的双线性采样，能否提高原尺寸单链 G2 的画质？双链 B0 接受相同处理，同时复测单链相对双链的差距。
 
@@ -19,9 +19,9 @@
 
 ### 相关工作给出的线索
 
-- [Vaidyanathan 等，Random-Access Neural Compression of Material Textures，`4.3–4.5](https://arxiv.org/abs/2305.17105) 联合优化网格与解码器，粗网格使用双线性插值。[Weinreich 等，Real-Time Neural Materials using Block-Compressed Features，`4.3–5.1](https://arxiv.org/abs/2311.16121) 在训练中显式考虑硬件兼容的多级过滤和块约束。这里的线索是拟合时让粗纹素对邻近细纹素的影响与读出路径一致。本文的固定仿射头、BC7 编码和数值目标与两项工作有差异。
-- [SmoothQuant，`4](https://arxiv.org/abs/2211.10438) 把逐通道缩放迁移到线性层权重中。这里借用其代数等价性，加入偏移并处理秩 2 分支。分位数范围由本实验指定，BC7 的多通道块共享可能抵消标量量化的收益。
-- [Beck 与 Teboulle，FISTA](https://doi.org/10.1137/080716542) 及 [Parikh 与 Boyd，Proximal Algorithms，`4.2–4.3](https://stanford.edu/~boyd/papers/pdf/prox_algs.pdf) 给出加速近端梯度法。对盒约束，近端步就是逐分量截断。这里仅在固定解码头、量化前、整数端点的原始输出二次目标上使用该方法。理论收敛结果没有覆盖 BC7、法线归一化、FP16 舍入、后续 Adam 回拟合和 JOD。
+- [Vaidyanathan 等，Random-Access Neural Compression of Material Textures，第 4.3–4.5 节](https://arxiv.org/abs/2305.17105) 联合优化网格与解码器，粗网格使用双线性插值。[Weinreich 等，Real-Time Neural Materials using Block-Compressed Features，第 4.3–5.1 节](https://arxiv.org/abs/2311.16121) 在训练中显式考虑硬件兼容的多级过滤和块约束。这里的线索是拟合时让粗纹素对邻近细纹素的影响与读出路径一致。本文的固定仿射头、BC7 编码和数值目标与两项工作有差异。
+- [SmoothQuant，第 4 节](https://arxiv.org/abs/2211.10438) 把逐通道缩放迁移到线性层权重中。这里借用其代数等价性，加入偏移并处理秩 2 分支。分位数范围由本实验指定，BC7 的多通道块共享可能抵消标量量化的收益。
+- [Beck 与 Teboulle，FISTA](https://doi.org/10.1137/080716542) 及 [Parikh 与 Boyd，Proximal Algorithms，第 4.2–4.3 节](https://stanford.edu/~boyd/papers/pdf/prox_algs.pdf) 给出加速近端梯度法。对盒约束，近端步就是逐分量截断。这里仅在固定解码头、量化前、整数端点的原始输出二次目标上使用该方法。理论收敛结果没有覆盖 BC7、法线归一化、FP16 舍入、后续 Adam 回拟合和 JOD。
 - [EXP-018](../exp018/REPORT.md) 已显示离线增强可能让 B0 提升更多。因此两种架构共用采样协议、BC7 配置和回拟合预算。新 G2 对旧 B0 只表示更换资产的效果。
 
 ## 2　预先固定的对照

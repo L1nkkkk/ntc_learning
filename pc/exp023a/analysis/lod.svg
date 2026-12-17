@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 424" width="1040" height="424" role="img">
+<title>EXP-023A | 原尺寸双链与单链，以及 256² 同尺寸单链对照</title>
+<desc>FR 下单链在高 LOD 持续下降，256² 的联合训练对照没有同样的下降。</desc>
+<rect width="1040" height="424" fill="#f7fafb" rx="16"/>
+<g font-family="system-ui, sans-serif" font-size="15" fill="#263c48">
+<text x="61" y="36" font-size="20" font-weight="650">原尺寸  ·  同一套投影方法</text>
+<text x="51" y="368" text-anchor="end">20</text>
+<path d="M61 363 L481 363" stroke="#d9e4e8" stroke-width="1"/>
+<text x="51" y="332" text-anchor="end">24</text>
+<path d="M61 327 L481 327" stroke="#d9e4e8" stroke-width="1"/>
+<text x="51" y="296" text-anchor="end">28</text>
+<path d="M61 291 L481 291" stroke="#d9e4e8" stroke-width="1"/>
+<text x="51" y="260" text-anchor="end">32</text>
+<path d="M61 255 L481 255" stroke="#d9e4e8" stroke-width="1"/>
+<text x="51" y="224" text-anchor="end">36</text>
+<path d="M61 219 L481 219" stroke="#d9e4e8" stroke-width="1"/>
+<text x="51" y="188" text-anchor="end">40</text>
+<path d="M61 183 L481 183" stroke="#d9e4e8" stroke-width="1"/>
+<text x="51" y="152" text-anchor="end">44</text>
+<path d="M61 147 L481 147" stroke="#d9e4e8" stroke-width="1"/>
+<text x="51" y="116" text-anchor="end">48</text>
+<path d="M61 111 L481 111" stroke="#d9e4e8" stroke-width="1"/>
+<path d="M61 111 L61 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="61" y="387" text-anchor="middle">0</text>
+<path d="M145 111 L145 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="145" y="387" text-anchor="middle">1</text>
+<path d="M229 111 L229 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="229" y="387" text-anchor="middle">2</text>
+<path d="M313 111 L313 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="313" y="387" text-anchor="middle">3</text>
+<path d="M397 111 L397 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="397" y="387" text-anchor="middle">4</text>
+<path d="M481 111 L481 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="481" y="387" text-anchor="middle">5</text>
+<text x="61" y="99" fill="#526875" font-size="13">PSNR (dB)</text>
+<text x="271" y="411" text-anchor="middle">LOD</text>
+<path d="M61 65 L87 65" stroke="#1b5faa" stroke-width="4"/>
+<text x="97" y="70" >双链 B0 · FR</text>
+<polyline points="61.0,200.02 71.5,194.43 82.0,189.04 92.5,184.07 103.0,179.80 113.5,176.77 124.0,175.41 134.5,176.01 145.0,178.50 155.5,172.54 166.0,167.47 176.5,163.97 187.0,162.52 197.5,163.34 208.0,166.29 218.5,170.94 229.0,178.02 239.5,170.98 250.0,166.62 260.5,164.12 271.0,163.96 281.5,166.08 292.0,170.09 302.5,175.42 313.0,181.52 323.5,174.78 334.0,169.05 344.5,164.83 355.0,162.70 365.5,163.14 376.0,166.17 386.5,171.37 397.0,177.99 407.5,171.57 418.0,166.57 428.5,162.95 439.0,161.26 449.5,161.80 460.0,164.60 470.5,169.47 481.0,175.81" fill="none" stroke="#1b5faa" stroke-linejoin="round" stroke-width="3.4"/>
+<circle cx="61.0" cy="200.02" r="4.3" fill="#1b5faa"/>
+<circle cx="145.0" cy="178.50" r="4.3" fill="#1b5faa"/>
+<circle cx="229.0" cy="178.02" r="4.3" fill="#1b5faa"/>
+<circle cx="313.0" cy="181.52" r="4.3" fill="#1b5faa"/>
+<circle cx="397.0" cy="177.99" r="4.3" fill="#1b5faa"/>
+<circle cx="481.0" cy="175.81" r="4.3" fill="#1b5faa"/>
+<path d="M265 65 L291 65" stroke="#be461b" stroke-width="4"/>
+<text x="301" y="70" >单链 G2 · FR</text>
+<polyline points="61.0,211.41 71.5,209.23 82.0,208.46 92.5,209.22 103.0,211.55 113.5,215.32 124.0,220.31 134.5,226.16 145.0,232.51 155.5,215.00 166.0,214.20 176.5,226.60 187.0,241.41 197.5,255.23 208.0,268.23 218.5,280.98 229.0,293.43 239.5,288.83 250.0,285.58 260.5,284.06 271.0,284.17 281.5,285.63 292.0,288.32 302.5,291.21 313.0,294.40 323.5,284.19 334.0,276.76 344.5,282.97 355.0,289.28 365.5,294.31 376.0,300.50 386.5,307.87 397.0,316.24 407.5,310.30 418.0,306.11 428.5,304.26 439.0,305.18 449.5,308.25 460.0,312.75 470.5,318.21 481.0,323.98" fill="none" stroke="#be461b" stroke-linejoin="round" stroke-width="3.4"/>
+<circle cx="61.0" cy="211.41" r="4.3" fill="#be461b"/>
+<circle cx="145.0" cy="232.51" r="4.3" fill="#be461b"/>
+<circle cx="229.0" cy="293.43" r="4.3" fill="#be461b"/>
+<circle cx="313.0" cy="294.40" r="4.3" fill="#be461b"/>
+<circle cx="397.0" cy="316.24" r="4.3" fill="#be461b"/>
+<circle cx="481.0" cy="323.98" r="4.3" fill="#be461b"/>
+<text x="572" y="36" font-size="20" font-weight="650">256²  ·  同一套单链架构</text>
+<text x="562" y="368" text-anchor="end">20</text>
+<path d="M572 363 L992 363" stroke="#d9e4e8" stroke-width="1"/>
+<text x="562" y="332" text-anchor="end">24</text>
+<path d="M572 327 L992 327" stroke="#d9e4e8" stroke-width="1"/>
+<text x="562" y="296" text-anchor="end">28</text>
+<path d="M572 291 L992 291" stroke="#d9e4e8" stroke-width="1"/>
+<text x="562" y="260" text-anchor="end">32</text>
+<path d="M572 255 L992 255" stroke="#d9e4e8" stroke-width="1"/>
+<text x="562" y="224" text-anchor="end">36</text>
+<path d="M572 219 L992 219" stroke="#d9e4e8" stroke-width="1"/>
+<text x="562" y="188" text-anchor="end">40</text>
+<path d="M572 183 L992 183" stroke="#d9e4e8" stroke-width="1"/>
+<text x="562" y="152" text-anchor="end">44</text>
+<path d="M572 147 L992 147" stroke="#d9e4e8" stroke-width="1"/>
+<text x="562" y="116" text-anchor="end">48</text>
+<path d="M572 111 L992 111" stroke="#d9e4e8" stroke-width="1"/>
+<path d="M572 111 L572 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="572" y="387" text-anchor="middle">0</text>
+<path d="M656 111 L656 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="656" y="387" text-anchor="middle">1</text>
+<path d="M740 111 L740 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="740" y="387" text-anchor="middle">2</text>
+<path d="M824 111 L824 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="824" y="387" text-anchor="middle">3</text>
+<path d="M908 111 L908 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="908" y="387" text-anchor="middle">4</text>
+<path d="M992 111 L992 363" stroke="#e1e9ed" stroke-width="1"/>
+<text x="992" y="387" text-anchor="middle">5</text>
+<text x="572" y="99" fill="#526875" font-size="13">PSNR (dB)</text>
+<text x="782" y="411" text-anchor="middle">LOD</text>
+<path d="M572 65 L598 65" stroke="#087764" stroke-width="4"/>
+<text x="608" y="70" >联合训练 B2</text>
+<polyline points="572.0,199.42 582.5,192.52 593.0,186.71 603.5,182.17 614.0,179.30 624.5,178.63 635.0,180.43 645.5,184.61 656.0,190.68 666.5,183.19 677.0,177.73 687.5,174.73 698.0,174.51 708.5,177.03 719.0,182.09 729.5,189.31 740.0,198.51 750.5,190.90 761.0,183.08 771.5,175.97 782.0,169.98 792.5,166.07 803.0,165.25 813.5,168.13 824.0,174.51 834.5,166.82 845.0,159.97 855.5,155.60 866.0,154.25 876.5,156.02 887.0,160.60 897.5,167.48 908.0,176.11 918.5,167.36 929.0,159.32 939.5,152.31 950.0,147.15 960.5,144.73 971.0,145.53 981.5,149.30 992.0,155.26" fill="none" stroke="#087764" stroke-linejoin="round" stroke-width="3.4"/>
+<circle cx="572.0" cy="199.42" r="4.3" fill="#087764"/>
+<circle cx="656.0" cy="190.68" r="4.3" fill="#087764"/>
+<circle cx="740.0" cy="198.51" r="4.3" fill="#087764"/>
+<circle cx="824.0" cy="174.51" r="4.3" fill="#087764"/>
+<circle cx="908.0" cy="176.11" r="4.3" fill="#087764"/>
+<circle cx="992.0" cy="155.26" r="4.3" fill="#087764"/>
+<path d="M776 65 L802 65" stroke="#be461b" stroke-width="4"/>
+<text x="812" y="70" >重新投影 FR</text>
+<polyline points="572.0,210.56 582.5,206.69 593.0,205.69 603.5,207.62 614.0,212.06 624.5,218.20 635.0,225.38 645.5,233.02 656.0,240.73 666.5,220.56 677.0,220.91 687.5,233.77 698.0,245.41 708.5,255.90 719.0,266.20 729.5,276.95 740.0,288.07 750.5,281.62 761.0,276.97 771.5,274.51 782.0,274.39 792.5,276.72 803.0,281.08 813.5,286.28 824.0,291.66 834.5,277.95 845.0,268.69 855.5,277.55 866.0,290.55 876.5,300.87 887.0,309.94 897.5,318.81 908.0,327.90 918.5,322.23 929.0,318.08 939.5,315.85 950.0,316.02 960.5,318.38 971.0,322.56 981.5,327.31 992.0,333.05" fill="none" stroke="#be461b" stroke-linejoin="round" stroke-width="3.4"/>
+<circle cx="572.0" cy="210.56" r="4.3" fill="#be461b"/>
+<circle cx="656.0" cy="240.73" r="4.3" fill="#be461b"/>
+<circle cx="740.0" cy="288.07" r="4.3" fill="#be461b"/>
+<circle cx="824.0" cy="291.66" r="4.3" fill="#be461b"/>
+<circle cx="908.0" cy="327.90" r="4.3" fill="#be461b"/>
+<circle cx="992.0" cy="333.05" r="4.3" fill="#be461b"/>
+</g></svg>

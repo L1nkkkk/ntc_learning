@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXP-023A · 单链与双链的画质差距</title>
+<style>
+:root{color-scheme:light;--teal:#006c61;--ink:#193342;--blue:#1b5faa;--clay:#b64315;--muted:#516b76;--edge:#d5e2e1}
+*{box-sizing:border-box}body{background:#f1f5f5;color:var(--ink);margin:0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;padding:34px 26px;margin:auto}header{padding:0 0 6px}
+small,footer,.note{font-size:14px;color:var(--muted)}p{margin:9px 0}strong{color:var(--teal)}.tag{font-size:13px;letter-spacing:.12em;color:var(--teal);font-weight:700}
+h1{font-size:clamp(26px,3.7vw,39px);line-height:1.3;letter-spacing:-.03em;margin:10px 0}h2{font-size:21px;margin:0}
+section{margin:18px 0;background:white;padding:22px 26px;border-radius:16px;border:1px solid var(--edge)}
+.row,.chips,.key{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 0}.kpis div{padding:15px 18px;background:#e4efed;border-radius:10px}
+.kpis b{display:block;font-size:clamp(21px,3vw,30px);color:var(--teal);line-height:1.3}
+button,select{background:white;border:1px solid #bdd0d3;border-radius:7px;font:inherit;padding:5px 10px;cursor:pointer;color:var(--ink);font-size:14px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:hover,select:hover{border-color:var(--teal)}
+label{font-size:14px;color:var(--muted)}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th,td{text-align:right;border-bottom:1px solid #e0e8e9;padding:9px 11px}th:first-child,td:first-child{text-align:left;padding-left:1px}th{color:var(--muted);font-weight:500}
+tr:last-child td{border:0}td.gain{color:#00715e;font-weight:650}td.loss{color:#ab401a;font-weight:650}
+.key{margin:12px 0 2px;gap:20px;font-size:14px;font-weight:600}svg{display:block;touch-action:pan-y;width:100%}
+.readout{font-size:14px;background:#f1f6f6;border-radius:7px;padding:8px 14px;margin:8px 0}
+footer{margin-bottom:30px}input{width:100%;accent-color:var(--teal)}.solo{margin:16px 0 10px}
+@media(max-width:660px){main{padding:20px 12px}section{padding:17px 14px}.kpis{grid-template-columns:1fr;gap:5px}
+.kpis div{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}.kpis small{font-size:13px}h2{font-size:19px}
+.key{gap:12px}button,select{padding:6px 8px}.row{gap:10px}td,th{padding:8px 6px}.readout{font-size:13px}body{font-size:15px}}
+</style>
+<main>
+<header><div class="tag">LFNTC　／　PC　·　EXP-023A</div>
+<h1>单链追回了画质，双链提升更多</h1>
+<p>六种 Godot 材质，四个固定镜头。两种架构各自沿用原有着色器与载荷，比较离线编码方法。单链的六材质总载荷少 <strong>19.90%</strong>。</p>
+<small>RTX 5060 Ti　·　Godot 4.7.2　·　Vulkan　·　2560 × 1440　·　AF1　·　每段 120 帧</small>
+</header>
+<section>
+<div class="row"><h2>01　关卡里谁更接近参考画面</h2><div class="chips">
+<label>测试 <select id="test"></select></label><label>对照 <select id="base"></select></label></div></div>
+<div class="chips solo" id="quick"></div>
+<div class="kpis" id="kpis"></div><div class="wrap"><table id="scores"></table></div>
+<p class="note">差值均为测试减对照。目标区 PSNR 先对每个镜头的 120 帧均方误差取平均再转 dB，四个镜头等权。JOD 来自整段全屏视频，两项均越高越好。相邻帧有相关性。</p>
+<div class="row solo"><b>逐帧目标区 PSNR</b><div class="chips" id="tracks"></div></div>
+<div id="frames"></div><div id="coverage" class="note"></div>
+</section>
+<section>
+<div class="row"><h2>02　差距从哪个 LOD 开始</h2><div class="chips" id="curves"></div></div>
+<p class="note">六材质等权，每材质 4,096 个独立 UV。下方切换预设对照，查看九通道材质质量。整数端点以圆点标出。</p>
+<div id="lod"></div>
+<div class="wrap"><table id="prof"></table></div>
+<p class="note">256² 同架构对照使用同一个 B2 解码头作为重新投影的起点。联合训练保留已经学到的特征，FR 从头重建网格并回拟合解码头。</p>
+</section>
+<section>
+<div class="row"><h2>03　压缩前后发生了什么</h2><div class="chips" id="steps"></div></div>
+<p class="note">原尺寸材质。浮点至回拟合为 PyTorch 参考，最后一列为实际 Vulkan 输出。越界率以活跃特征分量计。F 和 FR 在浮点阶段已限制范围。</p>
+<div class="wrap"><table id="stage"></table></div>
+</section>
+<footer><b>读图约定</b>　B0 为双链，G2 为单链。L 为旧投影，R 仅校准范围，F 用有界双线性求解，FR 同时使用两项。B2 为历史 256² 联合训练。<p>内容来自 pc 分支原始记录 92f1112。离线文件包含数值曲线，未包含游戏截图。本轮没有采集 GPU 帧时间。</p></footer>
+</main>
+<script>
+const D=__DATA23__;
+const $=id=>document.getElementById(id), fixed=x=>x.toFixed(3), signed=x=>(x>0?'+':'')+fixed(x);
+const labels={pull:'斜向拉远',pan:'立柱横移',ground:'地面掠射',glint:'金属高光'}, tracks=Object.keys(labels);
+const pretty=m=>(m[0]==='G'?'单链 ':'双链 ')+m.replace('_',' · ');
+const ink=['#b64315','#1b5faa'], sel={test:'G2_FR',base:'B0_FR',track:'pan',curve:0,step:'inner35'};
+const presets=[['新投影','G2_FR','B0_FR'],['旧投影','G2_L','B0_L'],['单链提升','G2_FR','G2_L'],['双链提升','B0_FR','B0_L'],['单链校准','G2_FR','G2_F']];
+function chips(id,list,current,cb){
+ $(id).replaceChildren(...list.map((v,i)=>{const b=document.createElement('button');b.textContent=v;
+ b.setAttribute('aria-pressed',i===current);b.onclick=()=>cb(i);return b}))
+}
+function table(id,keys,rows){
+ $(id).innerHTML='<thead><tr>'+keys.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td class="'+(typeof x==='number'?x<0?'loss':x>0?'gain':'':'')+'">'+(typeof x==='number'?signed(x):x)+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+function chart(id,arr,names,unit){
+ const f=id==='frames', n=arr[0].length, width=Math.max(285,$(id).clientWidth), pad=37, end=width-18, height=width<560?210:248;
+ const low=Math.floor((Math.min(...arr.flat())-0.5)/4)*4, high=Math.ceil((Math.max(...arr.flat())+0.5)/4)*4;
+ const X=i=>pad+(end-pad)*i/(n-1), Y=v=>12+(height-40)*(high-v)/(high-low);
+ let body='', l=(a,b,c,d)=>'<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="#d8e3e4"/>';
+ for(let v=low;v<=high;v+=4)body+=l(pad,Y(v),end,Y(v))+'<text x="'+(pad-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+ for(let i of f?[0,30,60,90,119]:[0,8,16,24,32,40])body+=l(X(i),12,X(i),height-28)+'<text text-anchor="middle" x="'+X(i)+'" y="'+(height-7)+'">'+(f?i:i/8)+'</text>';
+ arr.forEach((a,j)=>{
+ body+='<polyline points="'+a.map((v,i)=>X(i)+','+Y(v)).join(' ')+'" stroke="'+ink[j]+'" stroke-width="2.7" stroke-linejoin="round" fill="none"/>';
+ if(!f)body+=a.map((v,i)=>i%8?'':'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.6" fill="'+ink[j]+'"/>').join('');
+ });
+ $(id).innerHTML='<div class="key">'+names.map((v,j)=>'<span style="color:'+ink[j]+'">━　'+v+'</span>').join('')+'</div><svg aria-label="'+unit+' PSNR 曲线" viewBox="0 0 '+width+' '+height+'" fill="#486371" font-size="12">'+body+'<path id="cursor'+id+'" stroke="#60757e" stroke-dasharray="4 3"/></svg><input id="range'+id+'" type="range" min="0" max="'+(n-1)+'" aria-label="选择'+unit+'"><div class="readout" id="out'+id+'"></div>';
+ const slider=$('range'+id), svg=$(id).querySelector('svg');
+ const show=i=>{slider.value=i;$('cursor'+id).setAttribute('d','M'+X(i)+' 8 V'+(height-25));
+ $('out'+id).textContent=unit+' '+(f?i:i/8)+'　｜　'+arr.map(a=>fixed(a[i])).join(' 对 ')+' dB　｜　差值 '+signed(arr[0][i]-arr[1][i])+' dB'};
+ slider.oninput=()=>show(+slider.value);svg.onpointermove=svg.onpointerdown=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*width/r.width;show(Math.min(n-1,Math.max(0,Math.round((x-pad)/(end-pad)*(n-1)))))};
+ show(f?60:24);
+}
+function scene(){
+ const pair=[sel.test,sel.base];for(const k of ['test','base']){$(k).value=sel[k]}
+ chips('quick',presets.map(p=>p[0]),presets.findIndex(p=>p[1]===pair[0]&&p[2]===pair[1]),i=>{[,sel.test,sel.base]=presets[i];scene()});
+ const [a,b]=pair.map(k=>D.scene.find(r=>r.model===k));
+ let wins=0;
+ const rows=tracks.map(t=>{const [x,y]=pair.map(k=>D.quality.find(r=>r.track===t&&r.model===k));
+ const w=D.frames[t][pair[0]].filter((v,i)=>v>D.frames[t][pair[1]][i]).length;wins+=w;
+ return [labels[t],fixed(x.target_db),fixed(y.target_db),x.target_db-y.target_db,fixed(x.jod),fixed(y.jod),x.jod-y.jod,w+'/120']});
+ table('scores',['镜头','测试 dB','对照 dB','Δ dB','测试 JOD','对照 JOD','Δ JOD','胜帧'],rows);
+ $('kpis').innerHTML=[['四镜头目标区 PSNR 差',signed(a.target_db-b.target_db)+' dB'],['平均全屏 JOD 差',signed(a.jod-b.jod)],['目标区 PSNR 胜帧',wins+' / 480']].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+ chips('tracks',Object.values(labels),tracks.indexOf(sel.track),i=>{sel.track=tracks[i];scene()});
+ chart('frames',pair.map(k=>D.frames[sel.track][k]),pair.map(pretty),'帧');
+ const c=D.coverage.find(r=>r.track===sel.track);
+ $('coverage').textContent='目标材质覆盖 '+c.target_pct.toFixed(2)+'% 的画面，目标像素中 '+c.lod0_pct.toFixed(2)+'% 落在 LOD 0。';
+}
+function curves(){
+ const sets=[['native','G2_FR','B0_FR'],['256','G2_FR','G2_B2'],['256','B0_FR','B0_B2'],['native','G2_FR','G2_F']];
+ chips('curves',['原尺寸 FR','256² 单链','256² 双链','单链校准'],sel.curve,i=>{sel.curve=i;curves()});
+ const [size,...pair]=sets[sel.curve], lookup=(key,tab)=>D[tab].filter(v=>v.size===size&&v.arch+'_'+v.arm===key);
+ chart('lod',pair.map(k=>lookup(k,'lod').map(r=>r.vulkan_db)),pair.map(pretty),'LOD');
+ table('prof',['配置','LOD 0','整数 6 点','组内 21 点','跨组 14 点','非整数 35 点','全部 41 点'],pair.map(k=>{const x=lookup(k,'profiles')[0];return [pretty(k),...[x.lod0,x.int6,x.intra21,x.cross14,x.inner35,x.all41].map(fixed)]}));
+}
+function steps(){
+ chips('steps',['非整数 35 点','LOD 0'],sel.step==='lod0'?1:0,i=>{sel.step=i?'lod0':'inner35';steps()});
+ table('stage',['配置','越界率','浮点','截断','U8','BC7','回拟合','Vulkan'],D.stages.filter(x=>x.size==='native'&&x.section===sel.step).map(x=>[pretty(x.arch+'_'+x.arm),fixed(x.outside_pct)+'%',...[x.float,x.clipped,x.u8,x.bc7,x.refit,x.vulkan_db].map(fixed)]))
+}
+for(const k of ['test','base']){
+ for(const r of D.scene.filter(x=>!x.model.endsWith('_old')))$(k).add(new Option(pretty(r.model),r.model));
+ $(k).onchange=()=>{sel[k]=$(k).value;scene()}
+}
+scene();curves();steps();window.addEventListener('resize',()=>{scene();curves()});
+</script>
+</html>
