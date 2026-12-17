@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXP-025 · Sponza 画质对照</title>
+<style>
+:root{color-scheme:dark;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;color:#e8edf4;background:#12171c}
+*{box-sizing:border-box}body{margin:0}main{width:min(1600px,96vw);margin:20px auto;padding:0 10px}
+h1{font-size:clamp(21px,3vw,31px);margin:2px 0}small,.hint{font-size:13px;color:#acbbc7}
+header,.row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}header{justify-content:space-between;border-bottom:1px solid #39434d;padding-bottom:12px}
+.row{margin:12px 0}button,select,.pick{font:inherit;padding:7px 12px;color:inherit;background:#202932;border:1px solid #3b4956;border-radius:6px;cursor:pointer}
+button:hover,.pick:hover{border-color:#97d4c2}button[aria-pressed=true]{background:#a2e6cf;color:#0d2d27;border-color:#a2e6cf}
+button:disabled{opacity:.4;cursor:default}#stage{background:#080d12;overflow:auto;border-radius:7px;max-height:78vh}
+canvas{display:block;width:100%;cursor:crosshair}#status{color:#a2e6cf;font-weight:600}#size{flex:1;text-align:right}#details{margin:6px 0}#error{color:#ffb673}
+input[type=range]{min-width:160px;flex:1;accent-color:#a2e6cf}footer{border-top:1px solid #39434d;margin-top:15px;padding:12px 0}a{color:#a2e6cf}
+[hidden]{display:none!important}#test{background:#592f1d;color:#ffe1c9;padding:6px 12px}
+@media(max-width:740px){button,select,.pick{padding:5px 8px;font-size:14px}}
+</style></head><body><main>
+<div id="test" hidden>缩小版流程检查 · 不用于判断画质</div>
+<header><div><small>EXP-025　/　GODOT 4.7.2　/　AF1</small><h1>Sponza 中庭 · 同位置画质对照</h1></div>
+<div id="status"></div></header>
+<div class="row" id="shots"></div>
+<div class="row"><select id="pair" aria-label="对照组"></select>
+<button id="shuffle">重新随机分配</button><button id="reveal">揭晓</button><span id="key"></span></div>
+<div class="row"><button id="a">A</button><button id="b">B</button><button id="ref">参考</button>
+<button id="diff">与参考的差异 ×8</button><button id="mask">目标 LOD</button><button id="zoom">适应窗口</button>
+<span id="size" class="hint"></span></div>
+<div id="stage"><canvas id="img"></canvas></div>
+<div class="row" id="motion" hidden><button id="play">播放</button><input type="range" id="frame" min="0" value="0" aria-label="回放帧"><span id="number"></span></div>
+<div id="details" class="hint"></div><div id="error"></div>
+<div class="row"><label class="pick">载入本机漫游<input hidden type="file" webkitdirectory multiple id="local"></label>
+<span class="hint">选同目录下的 captures 文件夹。逐帧校验 walk.rgb，文件只在本机读取。</span></div>
+<footer class="hint">空格切换 A / B。按 R 看参考，D 看差异，L 看 LOD，Z 或单击画面切换缩放。先比较再揭晓。<br>
+只替换石板路、红布、立柱和石雕。天空、植被及其他材质保留原样。渲染画面来自
+<a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Sponza">Sponza © Crytek</a>，PBR 贴图由 Alexandre Pestana 提供。查看器中的放大和差异图仅作辅助。</footer>
+</main><script>
+const data=/*DATA*/null;
+if(!data) {document.querySelector('#error').textContent='请用 run_exp025.py viewer 生成带有归档截图的查看器。';throw Error('Missing archive')}
+const $=id=>document.getElementById(id), canvas=$('img'),ctx=canvas.getContext('2d'),W=data.width,H=data.height;
+canvas.width=W;canvas.height=H;$('test').hidden=!data.smoke;$('size').textContent=W+' × '+H;
+const scenes={floor:'石板路',weave:'红布',atrium:'中庭',fabric:'拱廊',crest:'石雕',walk:'漫游'};
+const label={b0_full:'B0 同网格',g2_full:'G2 单链',b0_matched:'B0 近等字节',bc7:'直接 BC7',reference:'参考'};
+const pairs=[['b0_matched','g2_full'],['b0_full','g2_full'],['bc7','g2_full'],['bc7','b0_full'],['reference','g2_full'],['reference','b0_matched'],['reference','b0_full'],['reference','bc7']];
+const palette=[[78,161,255],[90,224,239],[99,216,135],[255,224,87],[255,118,45],[204,114,244],[246,141,193]];
+const colors=[99,137,165,188,207,225,240];
+let shot='floor',side='a',pair={},effect='',zoom=0,playing=false,epoch=0,files={},stillCache={},frame=0,revealed=false;
+const press=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
+for(const [id,title] of Object.entries(scenes)){
+ const b=document.createElement('button');b.id=id;b.textContent=title;b.disabled=id==='walk';
+ b.onclick=()=>{stop();shot=id;frame=0;$('frame').value='0';stillCache={};draw()};$('shots').append(b)
+}
+pairs.forEach(([a,b],i)=>$('pair').add(new Option(label[a]+'  /  '+label[b],String(i))));
+function key(){ $('key').textContent=revealed?'A = '+label[pair.a]+'　B = '+label[pair.b]:'已隐藏顺序';$('reveal').textContent=revealed?'隐藏':'揭晓' }
+function shuffle(){
+ const [a,b]=pairs[Number($('pair').value)];pair=crypto.getRandomValues(new Uint8Array(1))[0]%2?{a,b}:{a:b,b:a};
+ revealed=false;side='a';effect='';key();draw()
+}
+async function load(mode,s,index){
+ if(s==='walk'){
+  const slice=W*H*3, raw=new Uint8Array(await files[mode].slice(index*slice,(index+1)*slice).arrayBuffer());
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(hash!==data.walk[mode][index])throw Error('漫游文件与归档不匹配');
+  const pic=new ImageData(W,H);
+  for(let i=0,k=0;i<raw.length;i+=3,k+=4){pic.data[k]=raw[i];pic.data[k+1]=raw[i+1];pic.data[k+2]=raw[i+2];pic.data[k+3]=255}
+  return pic
+ }
+ const cache=stillCache;
+ if(!cache[mode]){
+  const im=new Image();im.src='data:image/png;base64,'+data.shots[s][mode];await im.decode();
+  const work=document.createElement('canvas');work.width=W;work.height=H;
+  const g=work.getContext('2d');g.drawImage(im,0,0);cache[mode]=g.getImageData(0,0,W,H)
+ }
+ return cache[mode]
+}
+async function draw(){
+ const session=++epoch,s=shot,j=frame; $('error').textContent='';
+ for(const id in scenes)press(id,id===shot);
+ for(const id of ['a','b','ref'])press(id,id===side);
+ for(const id of ['mask','diff'])press(id,effect===id);
+ $('motion').hidden=s!=='walk';
+ const mode=side==='ref'?'reference':pair[side];
+ try{
+ const pic=await load(effect==='mask'?'mask':mode,s,j);
+ const ref=effect==='diff'?await load('reference',s,j):null;
+ if(session!==epoch)return;
+ let out=pic;
+ if(effect){
+  out=new ImageData(W,H);
+  for(let i=0;i<pic.data.length;i+=4){
+   if(effect==='mask'){
+    const bin=pic.data[i]===0?-1:colors.findIndex(x=>Math.abs(x-pic.data[i+1])<=2);
+    const rgb=palette[bin]||[22,26,34];
+    out.data[i]=rgb[0];out.data[i+1]=rgb[1];out.data[i+2]=rgb[2]
+   }else{
+    const v=8*Math.max(...[0,1,2].map(k=>Math.abs(pic.data[i+k]-ref.data[i+k])));
+    out.data[i]=Math.min(255,v*2);out.data[i+1]=Math.min(255,Math.max(0,v*2-190));out.data[i+2]=Math.min(255,Math.max(0,v*2-400))
+   }
+   out.data[i+3]=255
+  }
+ }
+ ctx.putImageData(out,0,0);
+ $('status').textContent=scenes[s]+'　·　'+(effect==='mask'?'目标 LOD':side==='ref'?'参考':side.toUpperCase())+(effect==='diff'?'　/　差异 ×8':'');
+ $('details').textContent=effect==='mask'?'蓝 0–1　青 1–2　绿 2–3　黄 3–4　橙 4–5　紫 5–6　粉 6+　深灰为未替换区域。':effect==='diff'?'以 8 倍 RGB 最大通道绝对差映射热度。亮处差异较大，超过色阶上限会饱和。':'当前显示原始视口像素。建议在 1∶1 下切换 A / B，放大后可滚动查看。';
+ $('number').textContent=(j+1)+' / '+data.walk.reference.length
+ }catch(e){stop();$('error').textContent=e.message}
+}
+function scale(e){
+ const r=canvas.getBoundingClientRect(),box=$('stage');
+ const fx=e.target===canvas?(e.clientX-r.left)/r.width:.5,fy=e.target===canvas?(e.clientY-r.top)/r.height:.5;
+ zoom=(zoom+1)%3;canvas.style.width=zoom?W*zoom+'px':'100%';canvas.style.imageRendering=zoom===2?'pixelated':'auto';
+ $('zoom').textContent=['适应窗口','1∶1','2 倍放大'][zoom];
+ box.scrollLeft=canvas.clientWidth*fx-box.clientWidth/2;box.scrollTop=canvas.clientHeight*fy-box.clientHeight/2
+}
+$('zoom').onclick=canvas.onclick=scale;
+$('reveal').onclick=()=>{revealed=!revealed;key()};$('shuffle').onclick=$('pair').onchange=shuffle;
+for(const id of ['a','b','ref'])$(id).onclick=()=>{side=id;if(effect==='mask'||side==='ref')effect='';draw()};
+for(const id of ['diff','mask'])$(id).onclick=()=>{if(side==='ref'&&id==='diff')side='a';effect=effect===id?'':id;draw()};
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'||e.ctrlKey||e.altKey||e.metaKey)return;
+ const id={' ':side==='a'?'b':'a',r:'ref',l:'mask',d:'diff',z:'zoom'}[e.key.toLowerCase()];
+ if(id){e.preventDefault();$(id).click()}
+};
+function stop(){playing=false;$('play').textContent='播放'}
+$('local').onchange=e=>{
+ const found={};
+ for(const f of e.target.files){const parts=f.webkitRelativePath.split('/');if(parts.at(-1)==='walk.rgb')found[parts.at(-2)]=f}
+ for(const k of [...Object.keys(label),'mask']){
+  if(!found[k]||found[k].size!==W*H*3*data.walk[k].length){$('error').textContent='请选择本轮完整 captures 目录';return}
+ }
+ files=found;$('walk').disabled=false;$('walk').click()
+};
+$('frame').max=data.walk.reference.length-1;
+$('frame').oninput=()=>{stop();frame=Number($('frame').value);draw()};
+$('play').onclick=async()=>{
+ if(playing){stop();return}
+ playing=true;$('play').textContent='暂停';
+ while(playing&&shot==='walk'){
+  const begin=performance.now();frame=(frame+1)%data.walk.reference.length;$('frame').value=frame;await draw();
+  await new Promise(done=>setTimeout(done,Math.max(0,1000/30-(performance.now()-begin))))
+ }
+};
+shuffle()
+</script></body></html>

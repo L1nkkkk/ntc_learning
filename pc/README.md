@@ -36,6 +36,7 @@
 | [EXP-022A · Godot 单链解码加速](exp022a/README.md) | 保持现有纹理与权重，能否缩小单链与双链在实际镜头中的耗时差？ | [已完成 · 报告](exp022a/REPORT.md) · [复算表](exp022a/analysis/) |
 | [EXP-023A · 原尺寸投影](exp023a/README.md) | 范围校准和双线性求解能否改善单链画质，双链接受相同优化后表现如何？ | [已完成 · 报告](exp023a/REPORT.md) · [复算表](exp023a/analysis/) |
 | [EXP-024 · 原尺寸联合训练模型](exp024/README.md) | 复用 TRAIN-001 模型时，单链能保留多少游戏画质，GPU 与显存成本如何？ | [计划 · 等待训练基准](../training/train001/README.md) |
+| [EXP-025 · Sponza 中庭画质对照](exp025/README.md) | 固定 4 张 1K 材质和 5 个机位，比较同网格和近等字节下的单链、双链、直接 BC7 与参考画面 | [本机执行单](exp025/AGENT_PROMPT.md) · 等待正式数据 |
 
 各目录的 README 记录实验设计。已完成的实验附执行说明、原始数据和复算代码，见 [EXP-015 执行与复算](exp015/EXPERIMENT_PLAN.md)。
 
