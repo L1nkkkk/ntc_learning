@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXP-022A · Godot 单链解码实测</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f5;--panel:#fff;--ink:#162d37;--muted:#516770;--line:#dce4e7;--key:#006d67;--tint:#e4f5ef;--warn:#aa4225;--hot:#fff0e8;--blue:#325a9e;--gray:#91a7b2}
+@media(prefers-color-scheme:dark){:root{--bg:#10191e;--panel:#19262d;--ink:#e7eeef;--muted:#a3b8bf;--line:#324853;--key:#64d7bc;--tint:#153e3d;--warn:#ffad7e;--hot:#452d22;--blue:#90b9ff;--gray:#839ca6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;width:94%;margin:30px auto 60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.35;margin:14px 0 10px}h2{font-size:20px}h3{font-size:16px}p{max-width:75ch}small,.note,footer{color:var(--muted);font-size:13px}a{color:var(--key)}.cap{color:var(--key);font-weight:700;letter-spacing:.12em;font-size:12px}
+header,.top,.line,.controls,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.top,.line{justify-content:space-between}.top{padding-bottom:12px;border-bottom:1px solid var(--line)}.top b{font-size:13px}
+header{display:block;padding:0 6px 5px}section{background:var(--panel);padding:clamp(14px,2.6vw,28px);border-radius:15px;margin-top:18px;border:1px solid var(--line)}
+select,button{font:inherit;color:inherit;cursor:pointer}select{margin-left:5px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}label{font-size:13px;color:var(--muted)}
+.controls{gap:8px 14px}.controls select{color:var(--ink);font-weight:600} .note{margin-top:8px}.chart{margin:20px 0 12px}.bar,.shot{display:grid;grid-template-columns:154px 1fr 94px;gap:10px;align-items:center;text-align:left;width:100%;border:0;background:none;padding:7px 10px;border-radius:7px;font-size:14px}
+.bar[aria-pressed=true],.bar:hover{background:var(--tint)}.bar[aria-pressed=true] b:before{content:"▸ ";color:var(--key)}.bar:last-child{margin-bottom:12px}.bar b,.shot b{font-weight:600}.bar strong,.shot strong{text-align:right}.bar.small{padding-block:3px;font-size:12px;color:var(--muted)}.track{position:relative;height:24px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.track i,.track em,.track span,.track u,.track s{position:absolute;display:block}.track i{height:14px;top:5px;border-radius:3px}.track em{height:100%;width:1px;background:var(--gray)}.track span{border-left:1px dashed var(--warn);top:-4px;height:32px}.small .track{border:none;height:18px}.small .track u{text-decoration:none;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.detail{margin-top:15px;padding-top:17px;border-top:1px solid var(--line)}.legend{font-size:12px;color:var(--muted);margin-top:5px}.dash{color:var(--warn)}.shot{grid-template-columns:154px 1fr 94px}
+.shot .track{border:none;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}.shot s{width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);background:var(--blue);opacity:.8}.shot u{width:4px;height:23px;background:var(--ink);top:1px;transform:translateX(-50%)}.green{color:var(--key)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.sub{padding:15px;background:var(--bg);border-radius:10px} .frame{display:flex;align-items:center;gap:12px;margin-top:9px;font-size:13px}.frame input{flex:1;min-width:32px;accent-color:var(--key)}.frame output{min-width:67px;font-size:15px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:16px 0 10px}th,td{border-bottom:1px solid var(--line);padding:8px 6px}th{font-size:12px;color:var(--muted)}th:first-child,td:first-child{text-align:left}td:nth-child(n+2){font-family:ui-monospace,monospace}tr.hl{background:var(--tint);color:var(--key);font-weight:600}td.alert{background:var(--hot);color:var(--warn)}.tbl{overflow:auto}svg{display:block;width:100%;height:140px;margin:12px 0 5px}footer{padding:16px 6px}.tight{margin-top:10px}
+@media(max-width:720px){main{width:96%;margin-top:18px}.bar,.shot{grid-template-columns:80px 1fr 69px;padding:6px 4px;gap:6px;font-size:13px}.bar b small,td small,.axislabel{display:none}.split{grid-template-columns:1fr}.top{gap:2px}table{font-size:12px}th,td{padding:7px 3px}th:first-child{white-space:nowrap}h2{font-size:18px}.bar small{font-size:11px}.line{gap:8px}.controls{gap:6px}.controls select{padding:8px 4px}.bar{min-height:38px}.small{min-height:22px}.shot b{font-size:12px}.sub{padding:10px}.track span{height:28px;top:-2px}}
+</style>
+<main>
+<header>
+<div class="top"><span class="cap">LFNTC　/　PC　·　EXP-022A</span><small>RTX 5060 Ti　/　Godot 4.7.2　/　Vulkan　/　1440p</small></div>
+<h1>单链载荷减少 19.90%，视口多用 0.043&#160;ms</h1>
+<p>相对双链，V6 在四个镜头都达到了 0.10 ms 目标。更简单的 V2 也只比双链多 0.044 ms，480 帧与原单链完全一致。两者的差距主要出现在独立解码测试中。</p>
+</header>
+<section>
+<div class="line"><h2>01　同轮视口 GPU 耗时差</h2><div class="controls">
+<label>采样<select id="af"><option value="1">AF1</option><option value="4">手动 AF4</option></select></label>
+<label>对照<select id="base"><option value="V0">V0 双链</option><option value="V1">V1 原单链</option></select></label>
+<label>帧分位数<select id="pct"><option>50</option><option>95</option><option>99</option></select></label>
+</div></div>
+<p class="note" id="scope"></p>
+<div class="chart" id="chart"></div>
+<div class="line"><small>选择方案查看各镜头的 12 轮差值</small><small id="stat" class="green" aria-live="polite"></small></div>
+<div class="detail">
+<div class="line"><h3 id="chosen"></h3><div class="controls"><label>逐轮对照<select id="other"></select></label></div></div>
+<div class="legend"><span>● 每轮差值</span><span>┃ 12 轮中位数</span><span>负值表示更快</span><span class="dash" id="key"></span></div>
+<div id="dots"></div>
+<p id="finding" class="note" aria-live="polite"></p>
+</div></section>
+<section>
+<div class="line"><h2>02　V8 四点特征平均的画质代价</h2><div class="controls"><label>对照<select id="qbase"><option value="v1">V1 原单链</option><option value="v0">V0 双链</option></select></label></div></div>
+<p class="note">两种方案分别对照同过滤的 RGBA16F 参考图，再计算目标区 PSNR 差。曲线为逐帧差，标题为整段差。纵轴独立缩放，负值表示误差增大。</p>
+<div class="split" id="clips"></div>
+<div class="frame"><label for="f" id="frame"></label><input aria-labelledby="frame" type="range" id="f" min="0" max="119" value="119"></div>
+<p class="note">画质片段为 120 帧，计时片段为 300 帧。两者独立采集。归档只包含指标和帧哈希，未包含原始截图。</p>
+</section>
+<section>
+<div class="line"><h2>03　独立计算着色器 · 6 材质</h2><div class="controls"><label>耗时<select id="rdmode"><option value="delta">相对双链</option><option value="time">绝对时间</option></select></label></div></div>
+<p class="note">每个单元格为同材质 18 轮中位数的六材质均值，单位 ms。渐变为水平 LOD 0～5，交错为每两列切换 0.5 / 1.5。</p>
+<div class="tbl"><table id="rd"></table></div>
+<p class="note" id="rdnote"></p>
+</section>
+<footer>EXP-022A　·　<a href="https://github.com/L1nkkkk/ntc_learning/tree/417a5392c20c80469ebdd4deb37c098409ecf030/pc/exp022a/data">原始数据 417a539</a>　·　<a href="https://github.com/L1nkkkk/ntc_learning/blob/pc/pc/exp022a/REPORT.md">完整报告与测量边界</a><br>静态 TPS Demo 关卡回放，驱动 616.56。视口时间包含场景渲染，独立解码时间另测。</footer>
+</main>
+<script>
+const d=/*DATA*/null;
+const $=id=>document.getElementById(id);
+const names=['双链 B0','原单链 G2','三路组索引','向量对齐','三路 + 对齐','偶数端点合并','三路 + 对齐 + 合并','六端点展开','四点特征平均','显式 FP16'];
+const label={pull:'斜向拉远',pan:'立柱横移',ground:'地面掠射',glint:'金属高光'};
+const fmt=(x,n=4)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(n);
+const med=a=>{const b=a.slice().sort((x,y)=>x-y),i=b.length/2;return (b[i-1]+b[i])/2};
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+let arm='V6';
+function mode(){return +$('af').value}
+function choices(){return mode()===1?['V0','V1','V2','V3','V4','V5','V6','V7']:['V0','V1','V8']}
+function pairs(test,base){
+ const ix={50:4,95:5,99:6}[$('pct').value];
+ return d.coverage.filter(c=>c.af===mode()).map(c=>{
+   const seq=a=>d.runs.filter(x=>x[0]===mode()&&x[1]===a&&x[2]===c.track).sort((x,y)=>x[3]-y[3]);
+   const v=seq(test),b=seq(base);
+   const values=v.map((x,i)=>x[ix]-b[i][ix]);
+   return {track:c.track,values,mid:med(values)};
+ });
+}
+function measure(test,base){
+ const rows=pairs(test,base), z=rows.flatMap(r=>r.values);
+ return {test,rows,z,v:avg(rows.map(r=>r.mid)),wins:z.filter(x=>x<0).length};
+}
+function scale(values,goal){
+ let lo=Math.min(0,...values),hi=Math.max(goal ? .1 : 0,...values);
+ let gap=Math.max(.002,(hi-lo)*.07);
+ lo-=gap;hi+=gap;
+ const x=v=>100*(v-lo)/(hi-lo);
+ const mark='<em style="left:'+x(0)+'%"></em>'+(goal?'<span style="left:'+x(.1)+'%"></span>':'');
+ const zero=(window.innerWidth>540&&x(0)>28&&x(0)<72)?'<u style="left:'+x(0)+'%">0</u>':'';
+ const axis='<div class="bar small"><div>Δ ms</div><div class="track">'+zero+'<u style="left:0;transform:none">'+fmt(lo,3)+'</u><u style="right:0;transform:none">'+fmt(hi,3)+'</u></div><div style="text-align:right">配对差</div></div>';
+ return {x,mark,axis};
+}
+const goal=b=>b==='V0'&&$('pct').value==='50';
+function draw(reset=true){
+ const base=$('base').value, g=goal(base);
+ const all=choices().filter(a=>a!==base).map(a=>measure(a,base));
+ if(arm===base)arm=mode()===1?'V6':'V8';
+ const {x,mark,axis}=scale(all.map(r=>r.v),g);
+ $('scope').textContent='每轮每镜头先取 300 帧的 P'+$('pct').value+'，再同轮相减。对 12 轮差值取中位数，最后对'+(mode()===1?'四':'两')+'个镜头等权平均。'+(g?'虚线为 +0.10 ms 预算。':'负值表示更快。');
+ $('chart').innerHTML=axis+all.map(r=>{
+   const fill=r.v<0?'var(--key)':g&&r.v>=.1?'var(--warn)':r.test===arm?'var(--key)':'var(--gray)';
+   return '<button class="bar" data-arm="'+r.test+'" aria-pressed="'+(r.test===arm)+'" aria-label="'+r.test+' '+names[r.test[1]]+' '+fmt(r.v)+' ms"><b>'+r.test+' <small>'+names[r.test[1]]+'</small></b><div class="track"><i style="background:'+fill+';left:'+Math.min(x(0),x(r.v))+'%;width:'+Math.abs(x(r.v)-x(0))+'%"></i>'+mark+'</div><strong>'+fmt(r.v)+'</strong></button>';
+ }).join('');
+ $('chart').querySelectorAll('button').forEach(b=>b.onclick=()=>{arm=b.dataset.arm;draw();$('chart').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+ const y=all.find(r=>r.test===arm);
+ $('stat').textContent=arm+' 对 '+base+'　'+(g?'低于预算 '+y.z.filter(z=>z<.1).length:'更快 '+y.wins)+' / '+y.z.length;
+ if(reset){$('other').innerHTML=choices().filter(a=>a!==arm).map(a=>'<option value="'+a+'">'+a+' '+names[a[1]]+'</option>').join('');$('other').value=base}
+ dots();
+}
+function dots(){
+ const base=$('other').value, g=goal(base), r=measure(arm,base);
+ const {x,mark,axis}=scale(r.z,g);
+ $('chosen').textContent=arm+' '+names[arm[1]]+'　−　'+base;
+ $('key').textContent=g?'┊ +0.10 ms 预算':'';
+ $('dots').innerHTML=axis+r.rows.map(s=>'<div class="shot"><b>'+label[s.track]+'</b><div class="track">'+mark+s.values.map((v,i)=>'<s style="left:'+x(v)+'%;top:'+(21+(i%3)*29)+'%;background:'+(g&&v>=.1?'var(--warn)':'var(--blue)')+'" title="第 '+(i+1)+' 轮 '+fmt(v)+' ms"></s>').join('')+'<u style="left:'+x(s.mid)+'%"></u></div><strong>'+fmt(s.mid)+'</strong></div>').join('');
+ $('finding').textContent='镜头等权平均 '+fmt(r.v)+' ms。'+arm+' 在 '+r.z.length+' 个配对中快 '+r.wins+' 个，持平 '+r.z.filter(v=>v===0).length+' 个。'+(g?'其中 '+r.z.filter(v=>v>=.1).length+' 个配对达到或超过 +0.10 ms。':'');
+}
+function quality(){
+ const base=$('qbase').value, j=+$('f').value;
+ $('frame').textContent='帧 '+j+' / 119';
+ $('clips').innerHTML=['ground','glint'].map(k=>{
+   const clip=d.quality.find(r=>r.af===4&&r.arm==='V8'&&r.track===k);
+   const series=d.af4_frames.filter(r=>r.track===k).map(r=>r['delta_'+base+'_db']);
+   const lo=Math.min(0,...series),hi=Math.max(0,...series);
+   const prec=(hi-lo)<.001?5:3;
+   return '<div class="sub"><div class="line"><h3>'+label[k]+'</h3><b>'+fmt(clip['delta_db_'+base],prec)+' dB</b></div><svg role="img" aria-label="'+label[k]+' 120 帧目标区相对 PSNR"></svg><div class="line"><small>帧 '+j+'　'+fmt(series[j],prec)+' dB</small><small>全片 '+fmt(clip['delta_jod_'+base],5)+' JOD</small></div></div>';
+ }).join('');
+ $('clips').querySelectorAll('svg').forEach((el,i)=>{
+   const k=['ground','glint'][i], series=d.af4_frames.filter(r=>r.track===k).map(r=>r['delta_'+base+'_db']);
+   const w=el.clientWidth,lo=Math.min(0,...series),hi=Math.max(0,...series);
+   const prec=(hi-lo)<.001?5:3;
+   const x=t=>65+t/119*(w-75),y=v=>13+(hi-v)/(hi-lo)*110;
+   const grid=v=>'<path d="M65 '+y(v)+'H'+(w-8)+'" stroke="'+(v===0?'var(--gray)':'var(--line)')+'"/><text fill="var(--muted)" x="58" y="'+(y(v)+4)+'" text-anchor="end" font-size="11">'+(v===0?'0':fmt(v,prec))+'</text>';
+   el.innerHTML=[lo,hi,...(lo<0&&hi>0?[0]:[])].map(grid).join('')+'<polyline points="'+series.map((v,t)=>x(t)+','+y(v)).join(' ')+'" fill="none" stroke="var(--blue)" stroke-width="2"/><path stroke="var(--ink)" stroke-dasharray="2 3" d="M'+x(j)+' 8V129"/><circle cx="'+x(j)+'" cy="'+y(series[j])+'" r="4" fill="var(--key)"/>';
+ });
+}
+function micro(){
+ const delta=$('rdmode').value==='delta', pat=['zero','half','cross','ramp','mixed'];
+ $('rd').innerHTML='<thead><tr><th>方案</th><th>0</th><th>0.5</th><th>1.5</th><th>渐变</th><th>交错</th></tr></thead><tbody>'+[0,1,2,3,4,5,6,7,9].map(i=>{
+   const ref=(a,b,p)=>d.rd.find(r=>r.pattern===p&&r.test==='V'+a&&r.base==='V'+b);
+   return '<tr class="'+(i===6?'hl':'')+'"><td>V'+i+' <small>'+names[i]+'</small></td>'+pat.map(p=>{
+     const row=ref(i===0?1:i,i===9?4:0,p);
+     if(delta && i===9)return '<td>—</td>';
+     const v=delta?(i===0?0:row.delta_ms):(i===0?row.base_ms:row.test_ms);
+     return '<td class="'+(delta&&v>=.1?'alert':'')+'">'+(delta?fmt(v,3):v.toFixed(3))+'</td>';
+   }).join('')+'</tr>';
+ }).join('')+'</tbody>';
+ $('rdnote').textContent=(delta?'橙色表示差值达到或超过 +0.10 ms。V9 的预设对照为 V4，单独报告。':'时间戳只围住单次 GPU 调度。')+' V9 在五种模式均慢于 V4，耗时增加 19.0%～30.6%。V8 只参与 AF4 视口回放。';
+}
+$('af').onchange=()=>{arm=mode()===1?'V6':'V8';draw()};
+$('base').onchange=()=>draw();$('pct').onchange=()=>draw(false);
+$('other').onchange=dots;$('qbase').onchange=quality;$('f').oninput=quality;
+$('rdmode').onchange=micro;
+window.addEventListener('resize',quality);
+draw();quality();micro();
+</script>
+</html>

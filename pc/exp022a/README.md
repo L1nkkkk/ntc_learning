@@ -1,6 +1,6 @@
 # EXP-022A · Godot 单链解码加速
 
-[本地执行单](AGENT_PROMPT.md) · [前一轮 TPS Demo 结果](../exp021b/REPORT.md) · [着色器生成器](shader22.py) · [采集协议](plan22.py) · [独立验收](verify22.py)
+[正式报告](REPORT.md) · [复算表](analysis/) · [本地执行单](AGENT_PROMPT.md) · [前一轮 TPS Demo 结果](../exp021b/REPORT.md) · [着色器生成器](shader22.py) · [采集协议](plan22.py) · [独立验收](verify22.py)
 
 **研究问题**　在相同的 BC7 单链、秩 2 权重和原尺寸镜头上，改变参数布局、寻址和计算顺序，能把相对双链的 1440p 视口 GPU 时间差压到 +0.10 ms 以下吗？
 
