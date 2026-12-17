@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRAIN-001 · 单链的近景优势与跨尺度损失</title>
+<style>
+:root{color-scheme:light;--ink:#163345;--text:#293f4b;--muted:#4c6574;--g:#007864;--b:#3459a6;--edge:#d7e3e6}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f5;color:var(--text);font:16px/1.78 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{background:#fff;margin:22px auto 60px;max-width:1100px;padding:32px 60px 50px;border-top:5px solid var(--g);border-radius:6px}
+header{display:flex;align-items:center;justify-content:space-between;letter-spacing:1px;color:var(--g);font-weight:650;font-size:13px}
+h1,h2,h3,strong{color:var(--ink)}
+h1{line-height:1.3;margin:20px 0 24px;font-size:clamp(25px,3vw,36px);letter-spacing:-.4px}
+h1+p{font-size:18px}h2{font-size:23px;border-top:1px solid var(--edge);padding-top:26px;margin-top:32px;line-height:1.4}
+h3{font-size:18px}p{margin:14px 0}a{color:#145b9b;text-decoration-thickness:1px;text-underline-offset:4px}
+li{margin-bottom:12px}code{font-size:.9em;overflow-wrap:anywhere;color:#244f66;background:#f2f6f8;padding:2px 4px;border-radius:3px}
+pre{padding:15px;background:#f2f6f8;border-radius:5px;overflow:auto;font-size:14px}pre code{padding:0}
+.table{overflow:auto;margin:17px 0;border:1px solid var(--edge);border-radius:7px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14.5px;white-space:nowrap}
+th,td{padding:10px 13px}th{background:#eaf1f3;color:#234456}td{border-top:1px solid #e3ebee}tr:nth-child(even){background:#f8fafb}tr:hover{background:#edf7f5}
+figure,.explorer{margin:24px 0;padding:10px;border:1px solid var(--edge);border-radius:10px;break-inside:avoid}
+svg{display:block;width:100%;height:auto}
+.explorer{padding:22px}.explorer h3{margin:0;font-size:20px}.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #bdd1d7;color:var(--ink);background:white;padding:5px 13px;border-radius:6px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+label{font-weight:600}.small{font-size:14px;color:var(--muted)}
+.controls{padding:16px 18px;border-radius:7px;background:#f2f7f7}
+.control{display:grid;grid-template-columns:170px auto 96px;gap:10px;align-items:center}
+input{width:100%;accent-color:var(--g);cursor:pointer}
+output{font-size:19px;font-weight:700;text-align:right}
+#stat{font-size:15px;padding:6px 0}
+@media(max-width:720px){main{padding:18px 14px;margin:0;border-radius:0}body{font-size:15px}h1+p{font-size:16px}h2{font-size:20px}.explorer{padding:11px}.control{grid-template-columns:1fr 65px}.control input{grid-row:2;grid-column:1/3}.controls{padding:11px}.small{font-size:13px}header{font-size:11px}td,th{padding:8px 10px}figure{padding:2px}.explorer h3{font-size:17px}button{padding:4px 12px}.wide{overflow:auto}.wide svg{min-width:550px}}
+@media print{body{background:white;font-size:12px}main{margin:0;max-width:100%;padding:12px}h2,h3{break-after:avoid}table{font-size:11px;white-space:normal}td,th{padding:5px}.table{break-inside:avoid}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body><main><header><span>NTC LAB　/　离线训练研究</span><span>1K　·　BC7　·　RTX 5060 Ti</span></header>
+@@START@@
+<section class="explorer">
+<div class="bar"><h3>留出集 · 41 个 LOD 的画质差</h3><div id="picks" role="group" aria-label="检查点"><button>R1</button> <button>R2</button> <button>S1</button> <button>S2</button></div></div>
+<div class="small">G2 减 B0，单位 dB。绿色为 G2 领先，蓝色为 B0 领先。大点为整数 LOD。</div>
+<div class="wide"><svg id="plot" viewBox="0 0 900 304" role="img" aria-label="所选检查点的逐 LOD 差值"></svg></div>
+<div class="controls">
+<div class="control"><label for="near">前 14 个内点的权重</label><input id="near" type="range" min="0" max="100" value="40" step="1"><output id="weight" for="near">40%</output></div>
+<div id="stat" aria-live="polite"></div><div class="bar small"><span>两段内分别等权，仅演示尺度权重的影响。未使用游戏像素分布。</span><button id="reset">恢复 Q35 等权</button></div>
+</div>
+</section>
+@@END@@
+</main>
+<script>
+const values=@@DATA@@;
+let key='R2';
+const el=id=>document.getElementById(id),green='#007864',blue='#3459a6';
+const signed=x=>(x>0?'+':'')+x.toFixed(3);
+function mix(){
+ const d=values[key].map(p=>p[0]-p[1]),w=Number(el('near').value)/100;
+ const part=(i,j)=>d.slice(i,j).filter((v,k)=>(k+i)%8).reduce((s,b)=>s+b,0)/((j-i)*7/8);
+ const a=part(0,16),b=part(16,40),g=w*a+(1-w)*b;
+ el('weight').textContent=Math.round(w*100)+'%';
+ el('stat').innerHTML='LOD 0–2　'+signed(a)+' dB　　 LOD 2–5　'+signed(b)+' dB　　 <b style="color:'+(g>=0?green:blue)+'">加权差 '+signed(g)+' dB</b>';
+}
+function show(){
+ document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===key));
+ const d=values[key].map(p=>p[0]-p[1]),x=i=>60+i*20,y=v=>129-34*v;
+ let s='<rect x="60" y="27" width="800" height="102" fill="#eff8f4"/><rect x="60" y="129" width="800" height="136" fill="#f3f6fd"/>';
+ const line=(a,b,c,e,k)=>'<path d="M'+a+' '+b+' L'+c+' '+e+'" stroke="'+k+'"/>';
+ const txt=(a,b,c,k)=>'<text x="'+a+'" y="'+b+'" fill="'+k+'" text-anchor="middle" font-size="16">'+c+'</text>';
+ for(let i=-4;i<=3;i++)s+=line(60,y(i),860,y(i),i?'#dbe5e9':'#577183')+txt(36,y(i)+6,i,'#526c78');
+ for(let i=0;i<=40;i+=8)s+=line(x(i),27,x(i),265,'#dbe5e9')+txt(x(i),291,i/8,'#193746');
+ s+='<polyline fill="none" stroke="#163345" stroke-width="2.1" points="'+d.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+ d.forEach((v,i)=>{s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i%8?3.7:5.5)+'" fill="'+(v>=0?green:blue)+'" stroke="white"><title>LOD '+i/8+' · G2 '+values[key][i][0].toFixed(3)+' · B0 '+values[key][i][1].toFixed(3)+' · 差值 '+signed(v)+'</title></circle>'});
+ for(const v of [Math.min(...d),Math.max(...d)])s+=txt(x(d.indexOf(v)),y(v)+(v<0?22:-14),signed(v),v<0?blue:green);
+ el('plot').innerHTML=s;mix();
+}
+document.querySelectorAll('#picks button').forEach(b=>b.onclick=()=>{key=b.textContent;show()});
+el('near').oninput=mix;el('reset').onclick=()=>{el('near').value=40;mix()};show();
+</script></body></html>

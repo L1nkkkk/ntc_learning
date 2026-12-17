@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 407" width="960" height="407" role="img" aria-label="同一批 R2 网格，首次反转出现在 QAT 候选">
+<title>同一批 R2 网格，首次反转出现在 QAT 候选</title><rect width="960" height="407" fill="#fff"/>
+<g font-family="Inter,Arial,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<text x="28.0" y="37.0" text-anchor="start" fill="#183445" font-size="23" font-weight="700">同一批 R2 网格，首次反转出现在 QAT 候选</text>
+<text x="28.0" y="64.0" text-anchor="start" fill="#4a6577" font-size="15" font-weight="400">验证集 Q35 差值（dB）  ·  正值为 G2 领先，负值为 B0 领先</text>
+<path d="M66.0 290.0 L932.0 290.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="48.0" y="295.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">-1</text>
+<path d="M66.0 238.0 L932.0 238.0" stroke="#4a6577" stroke-width="1.3"/>
+<text x="48.0" y="243.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">0</text>
+<path d="M66.0 186.0 L932.0 186.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="48.0" y="191.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">1</text>
+<path d="M66.0 134.0 L932.0 134.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="48.0" y="139.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">2</text>
+<rect x="91.0" y="119.3" width="60.0" height="118.7" fill="#007864" rx="2"/>
+<text x="121.0" y="110.3" text-anchor="middle" fill="#007864" font-size="16" font-weight="700">+2.282</text>
+<text x="121.0" y="351.0" text-anchor="middle" fill="#183445" font-size="15" font-weight="400">浮点</text>
+<rect x="198.0" y="119.6" width="60.0" height="118.4" fill="#007864" rx="2"/>
+<text x="228.0" y="110.6" text-anchor="middle" fill="#007864" font-size="16" font-weight="700">+2.277</text>
+<text x="228.0" y="351.0" text-anchor="middle" fill="#183445" font-size="15" font-weight="400">FP16 头</text>
+<rect x="305.0" y="120.5" width="60.0" height="117.5" fill="#007864" rx="2"/>
+<text x="335.0" y="111.5" text-anchor="middle" fill="#007864" font-size="16" font-weight="700">+2.260</text>
+<text x="335.0" y="351.0" text-anchor="middle" fill="#183445" font-size="15" font-weight="400">U8 网格</text>
+<rect x="412.0" y="162.7" width="60.0" height="75.3" fill="#007864" rx="2"/>
+<text x="442.0" y="153.7" text-anchor="middle" fill="#007864" font-size="16" font-weight="700">+1.449</text>
+<text x="442.0" y="351.0" text-anchor="middle" fill="#183445" font-size="15" font-weight="400">BC7 fast</text>
+<rect x="519.0" y="238.0" width="60.0" height="46.1" fill="#3459a6" rx="2"/>
+<text x="549.0" y="304.1" text-anchor="middle" fill="#3459a6" font-size="16" font-weight="700">-0.887</text>
+<text x="549.0" y="351.0" text-anchor="middle" fill="#183445" font-size="15" font-weight="400">全用 QAT</text>
+<rect x="626.0" y="238.0" width="60.0" height="61.2" fill="#3459a6" rx="2"/>
+<text x="656.0" y="319.2" text-anchor="middle" fill="#3459a6" font-size="16" font-weight="700">-1.177</text>
+<text x="656.0" y="351.0" text-anchor="middle" fill="#183445" font-size="15" font-weight="400">逐块选择</text>
+<rect x="733.0" y="238.0" width="60.0" height="51.9" fill="#3459a6" rx="2"/>
+<text x="763.0" y="309.9" text-anchor="middle" fill="#3459a6" font-size="16" font-weight="700">-0.999</text>
+<text x="763.0" y="351.0" text-anchor="middle" fill="#183445" font-size="15" font-weight="400">回拟合</text>
+<rect x="840.0" y="238.0" width="60.0" height="51.9" fill="#3459a6" rx="2"/>
+<text x="870.0" y="309.9" text-anchor="middle" fill="#3459a6" font-size="16" font-weight="700">-0.998</text>
+<text x="870.0" y="351.0" text-anchor="middle" fill="#183445" font-size="15" font-weight="400">Vulkan</text>
+<text x="28.0" y="388.0" text-anchor="start" fill="#4a6577" font-size="14" font-weight="400">逐块选择使用 128² 个 UV，从 fast 出发比较全部候选。全用 QAT 是独立对照。</text>
+</g></svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-label="B0  ·  质量与记录用时">
+<title>B0  ·  质量与记录用时</title><rect width="960" height="430" fill="#fff"/>
+<g font-family="Inter,Arial,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<text x="28.0" y="37.0" text-anchor="start" fill="#183445" font-size="23" font-weight="700">B0  ·  质量与记录用时</text>
+<text x="28.0" y="64.0" text-anchor="start" fill="#4a6577" font-size="15" font-weight="400">验证 Q35（dB）  ·  两幅图使用独立纵轴。右图为各部署点实际记录的阶段耗时之和。</text>
+<circle cx="728.0" cy="28.0" r="6" fill="#135b9a" stroke="white" stroke-width="1.4"/>
+<text x="741.0" y="34.0" text-anchor="start" fill="#135b9a" font-size="15" font-weight="700">R 随机</text>
+<circle cx="840.0" cy="28.0" r="6" fill="#b74b1c" stroke="white" stroke-width="1.4"/>
+<text x="853.0" y="34.0" text-anchor="start" fill="#b74b1c" font-size="15" font-weight="700">S 排列</text>
+<text x="80.0" y="105.0" text-anchor="start" fill="#183445" font-size="18" font-weight="700">浮点训练</text>
+<path d="M80.0 330.0 L454.0 330.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="70.0" y="335.0" text-anchor="end" fill="#4a6577" font-size="14" font-weight="400">38</text>
+<path d="M80.0 265.7 L454.0 265.7" stroke="#dbe5e9" stroke-width="1"/>
+<text x="70.0" y="270.7" text-anchor="end" fill="#4a6577" font-size="14" font-weight="400">39</text>
+<path d="M80.0 201.3 L454.0 201.3" stroke="#dbe5e9" stroke-width="1"/>
+<text x="70.0" y="206.3" text-anchor="end" fill="#4a6577" font-size="14" font-weight="400">40</text>
+<path d="M80.0 137.0 L454.0 137.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="70.0" y="142.0" text-anchor="end" fill="#4a6577" font-size="14" font-weight="400">41</text>
+<text x="80.0" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">0</text>
+<text x="171.2" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">50</text>
+<text x="262.4" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">100</text>
+<text x="353.7" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">150</text>
+<text x="444.9" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">200</text>
+<circle cx="119.8" cy="312.6" r="7.8" fill="#135b9a" stroke="white" stroke-width="1.4"/>
+<text x="119.8" y="290.3" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">375</text>
+<circle cx="158.4" cy="181.5" r="7.8" fill="#135b9a" stroke="white" stroke-width="1.4"/>
+<text x="158.4" y="149.6" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">750</text>
+<circle cx="238.3" cy="195.2" r="7.8" fill="#135b9a" stroke="white" stroke-width="1.4"/>
+<text x="238.3" y="171.9" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">1500</text>
+<circle cx="394.9" cy="178.5" r="7.8" fill="#135b9a" stroke="white" stroke-width="1.4"/>
+<text x="394.9" y="158.7" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">3000</text>
+<circle cx="119.5" cy="303.3" r="4.5" fill="#b74b1c" stroke="white" stroke-width="1.4"/>
+<circle cx="158.3" cy="162.6" r="4.5" fill="#b74b1c" stroke="white" stroke-width="1.4"/>
+<circle cx="237.8" cy="184.9" r="4.5" fill="#b74b1c" stroke="white" stroke-width="1.4"/>
+<circle cx="395.6" cy="171.7" r="4.5" fill="#b74b1c" stroke="white" stroke-width="1.4"/>
+<text x="267.0" y="380.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">秒</text>
+<text x="542.0" y="105.0" text-anchor="start" fill="#183445" font-size="18" font-weight="700">浮点训练 + 编码与验收</text>
+<path d="M542.0 330.0 L916.0 330.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="532.0" y="335.0" text-anchor="end" fill="#4a6577" font-size="14" font-weight="400">43.40</text>
+<path d="M542.0 281.7 L916.0 281.7" stroke="#dbe5e9" stroke-width="1"/>
+<text x="532.0" y="286.7" text-anchor="end" fill="#4a6577" font-size="14" font-weight="400">43.45</text>
+<path d="M542.0 233.5 L916.0 233.5" stroke="#dbe5e9" stroke-width="1"/>
+<text x="532.0" y="238.5" text-anchor="end" fill="#4a6577" font-size="14" font-weight="400">43.50</text>
+<path d="M542.0 185.3 L916.0 185.3" stroke="#dbe5e9" stroke-width="1"/>
+<text x="532.0" y="190.3" text-anchor="end" fill="#4a6577" font-size="14" font-weight="400">43.55</text>
+<path d="M542.0 137.0 L916.0 137.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="532.0" y="142.0" text-anchor="end" fill="#4a6577" font-size="14" font-weight="400">43.60</text>
+<text x="542.0" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">100</text>
+<text x="616.8" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">125</text>
+<text x="691.6" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">150</text>
+<text x="766.4" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">175</text>
+<text x="841.2" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">200</text>
+<text x="916.0" y="356.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">225</text>
+<circle cx="592.2" cy="228.2" r="6" fill="#135b9a" stroke="white" stroke-width="1.4"/>
+<text x="606.2" y="233.2" text-anchor="start" fill="#135b9a" font-size="14" font-weight="700">R1  43.505</text>
+<circle cx="849.2" cy="190.9" r="6" fill="#135b9a" stroke="white" stroke-width="1.4"/>
+<text x="835.2" y="195.9" text-anchor="end" fill="#135b9a" font-size="14" font-weight="700">R2  43.544</text>
+<circle cx="591.4" cy="257.1" r="6" fill="#b74b1c" stroke="white" stroke-width="1.4"/>
+<text x="605.4" y="262.1" text-anchor="start" fill="#b74b1c" font-size="14" font-weight="700">S1  43.476</text>
+<circle cx="850.4" cy="262.5" r="6" fill="#b74b1c" stroke="white" stroke-width="1.4"/>
+<text x="836.4" y="267.5" text-anchor="end" fill="#b74b1c" font-size="14" font-weight="700">S2  43.470</text>
+<text x="729.0" y="380.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">秒</text>
+<text x="28.0" y="410.0" text-anchor="start" fill="#4a6577" font-size="14" font-weight="400">左图标注训练步数。记录含诊断，未计入全部读写和初始化开销，不用于认定同质量加速。</text>
+</g></svg>
