@@ -3,7 +3,14 @@
 Learning workspace for neural texture compression, focused on **FNTC** (Fast NTC),
 with NVIDIA RTXNTC as background reference.
 
-PC 端研究从 [pc/](pc/README.md) 进入，涵盖 EXP-015 至 EXP-020 的 BC7 基线、轻量解码器和桌面 GPU 验证。
+## 研究入口
+
+| 研究线 | 维护分支 | 当前工作 |
+|---|---|---|
+| [PC 架构与运行时](pc/README.md) | [pc](https://github.com/L1nkkkk/ntc_learning/tree/pc/pc) | [EXP-024](pc/exp024/README.md) 比较原尺寸 Godot 画质、GPU 时间与显存 |
+| [离线训练与编码](training/README.md) | [training](https://github.com/L1nkkkk/ntc_learning/tree/training/training) | [TRAIN-001](training/train001/README.md) 建立 1K～4K 联合训练基准 |
+
+两线共用一次训练结果。先在训练线记录编码成本并验收模型，再由 PC 线核对模型哈希并回放。两项均处于计划阶段。最近的实测见 [EXP-023A](pc/exp023a/REPORT.md)。
 
 ## Layout
 
@@ -11,7 +18,10 @@ PC 端研究从 [pc/](pc/README.md) 进入，涵盖 EXP-015 至 EXP-020 的 BC7 
 ntc_learning/
 ├── references/        Sponza screenshots per scene: GT / Baseline (likely ASTC 6x6) / FNTC_Recompressed  [Git LFS]
 ├── tools/compare.py   PSNR / SSIM of Baseline and FNTC against GT  -> results/
-├── experiments/       My own training runs, configs, scripts (one subfolder per experiment)
+├── pc/                Desktop BC7, shaders, gameplay captures and GPU benchmarks
+├── training/          Offline encoding, training costs and quality comparisons
+├── ntc_lab/           Shared environment, material loaders and earlier experiments
+├── experiments/       Earlier training runs, configs and scripts
 ├── docs/              Learning notes
 ├── third_party/       Upstream code as git submodules (do not edit; fork first if changes are needed)
 │   ├── NeuralTextureTraining/   JackFishxxx/NeuralTextureTraining @ branch FNTC  (main focus)
@@ -26,6 +36,9 @@ Large texture datasets go in `datasets/` (git-ignored); sync them via cloud driv
 ```powershell
 git lfs install
 git clone --recurse-submodules https://github.com/L1nkkkk/ntc_learning.git
+cd ntc_learning
+# Choose the PC branch here, or use git switch training for offline encoding.
+git switch pc
 # RTXNTC has its own nested submodules, only needed if building it:
 git -C third_party/RTXNTC submodule update --init --recursive
 ```

@@ -6,6 +6,8 @@
 
 ## 从哪里开始
 
+**下一轮**　[EXP-024 · 原尺寸联合训练模型的 Godot 评测](exp024/README.md) 复用 [TRAIN-001](../training/train001/README.md) 验收的模型，分开比较同网格与相近字节预算，并归档固定镜头的游戏截图。两项均处于计划阶段。离线训练与快速投影由 [training 分支](https://github.com/L1nkkkk/ntc_learning/tree/training/training) 维护，原 EXP-023B 草案归入 [TRAIN-002](../training/train002/README.md)。
+
 **最新结果**　[EXP-023A · 原尺寸 BC7 投影](exp023a/REPORT.md) 只改离线编码，四镜头目标区 PSNR 平均提升 4.017 dB（单链）和 9.883 dB（双链）。旧双链的特征截断损失很大。相同新方法下，单链的六材质载荷少 19.90%，目标区平均低 4.334 dB，整段视频平均低 0.292 JOD。256² 单链重新投影的非整数 LOD 比自身联合训练低 11.162 dB。本轮未重测 GPU 时间。[实验设计](exp023a/README.md) · [复算表和交互图代码](exp023a/analysis/)
 
 **上一轮**　[EXP-022A · Godot 单链解码加速](exp022a/REPORT.md) 复用 021B 原尺寸模型，六材质载荷比双链少 19.90%。同轮 AF1 的 1440p 视口 GPU 额外耗时由原单链的 0.211 ms 降到 V6 的 0.043 ms。V2 只改组索引，额外耗时 0.044 ms，480 帧与原单链完全一致。V6 的独立交错 LOD 测试仍多用 0.120 ms。手动四点过滤的 V8 接近双链速度，金属高光有画质损失。
@@ -33,6 +35,7 @@
 | [EXP-021 · 可玩场景与开源游戏](exp021/README.md) | 单链能否保住实际游戏镜头的画质，能释放多少纹理空间，整帧多花多少时间？ | [Godot B1～B4 已完成 · 报告](exp021b/REPORT.md) · [复算表](exp021b/analysis/) |
 | [EXP-022A · Godot 单链解码加速](exp022a/README.md) | 保持现有纹理与权重，能否缩小单链与双链在实际镜头中的耗时差？ | [已完成 · 报告](exp022a/REPORT.md) · [复算表](exp022a/analysis/) |
 | [EXP-023A · 原尺寸投影](exp023a/README.md) | 范围校准和双线性求解能否改善单链画质，双链接受相同优化后表现如何？ | [已完成 · 报告](exp023a/REPORT.md) · [复算表](exp023a/analysis/) |
+| [EXP-024 · 原尺寸联合训练模型](exp024/README.md) | 复用 TRAIN-001 模型时，单链能保留多少游戏画质，GPU 与显存成本如何？ | [计划 · 等待训练基准](../training/train001/README.md) |
 
 各目录的 README 记录实验设计。已完成的实验附执行说明、原始数据和复算代码，见 [EXP-015 执行与复算](exp015/EXPERIMENT_PLAN.md)。
 
@@ -55,7 +58,7 @@
 
 - 提出新方向前，先查相关论文、公开实现和历史实验，记录可比条件、反例和下一轮能验证的假设。
 - 每轮的脚本、配置、着色器和测试放在 `pc/expNNN/`。PC 专用的共享实现可放在 `pc/common/`。既有实验和资料保留在原路径。
-- 本地 Agent 按该轮执行单跑实验、校验并上传 `pc/expNNN/data/` 的原始记录。数据集继续放在本地 `datasets/`，检查点、日志、缓存放在已被 Git 忽略的 `pc/runs/expNNN/`。
+- 本地 Agent 按该轮执行单跑实验、校验并上传 `pc/expNNN/data/` 的原始记录。从 EXP-024 起，按该轮清单一并上传指定游戏截图及署名。数据集继续放在本地 `datasets/`，检查点、日志、缓存放在已被 Git 忽略的 `pc/runs/expNNN/`。
 - 数据回传后，在同一目录提交复算脚本、`analysis/` 下的派生表图与 `REPORT.md`，并在上表更新状态及报告链接。
 
 已有克隆可从仓库根目录切到 PC 分支。首次获取时使用下列命令。
