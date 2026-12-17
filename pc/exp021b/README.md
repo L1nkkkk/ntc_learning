@@ -2,9 +2,9 @@
 
 [四段合并的本地 Agent 提示词](AGENT_PROMPT.md) · [021A 原版环境和研究依据](../exp021/README.md) · [020A 对照实验](../exp020a/REPORT.md)
 
-本目录提供可执行的实验。正式结果等 Windows 端提交并通过校验后再分析。先确认引擎在读正确的特征，再分别检验真实材料的重建、分辨率扩展和场景渲染。只使用已部署的 [Godot 4.7.2](https://github.com/godotengine/godot/tree/ed1daf0bf001b61586d9930840f2f1394092c079) 与 [TPS Demo 固定版](https://github.com/godotengine/tps-demo/tree/a82f15448e9b015440d3bbdf5e10801b260c4e9f)。保留[上游许可](https://github.com/godotengine/tps-demo/blob/a82f15448e9b015440d3bbdf5e10801b260c4e9f/LICENSE.md)，资源和截图仅留在本机。
+**[B1～B3 已在 Windows 实测](B1-B3.md)。B4 请使用[固定相机恢复入口](replay/README.md)和[新版执行单](replay/AGENT_PROMPT.md)。** 原入口仅用于复核已归档的前缀和保留旧实验条件。先确认引擎在读正确的特征，再分别检验真实材料的重建、分辨率扩展和场景渲染。只使用已部署的 [Godot 4.7.2](https://github.com/godotengine/godot/tree/ed1daf0bf001b61586d9930840f2f1394092c079) 与 [TPS Demo 固定版](https://github.com/godotengine/tps-demo/tree/a82f15448e9b015440d3bbdf5e10801b260c4e9f)。保留[上游许可](https://github.com/godotengine/tps-demo/blob/a82f15448e9b015440d3bbdf5e10801b260c4e9f/LICENSE.md)，资源和截图仅留在本机。
 
-## 运行
+## 原版运行方式（仅供追溯）
 
 在仓库根目录用 `ntc_lab` 的 Python。默认 021A 根目录为 `%LOCALAPPDATA%\LFNTC\exp021a`，支持指定 `--base` 或 `--project` 和 `--godot`。环境、依赖、例外处理和上传范围见[执行单](AGENT_PROMPT.md)。
 
