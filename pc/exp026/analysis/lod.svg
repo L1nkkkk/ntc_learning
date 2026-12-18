@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 602" width="1060" height="602">
+<title>EXP-026　相对完整 B0 的画质差和两条路线的目标像素分布</title>
+<rect width="1060" height="602" fill="#f9fbfc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#19354a">
+<text x="32" y="40" font-size="24" fill="#19354a" font-weight="700" text-anchor="start">Shift XR2 在 LOD 4 附近超过 B0，在像素集中的 LOD 1 到 3 仍落后</text>
+<text x="34" y="73" font-size="16" fill="#19354a" font-weight="400" text-anchor="start">相对 B0 1024 的九通道 PSNR 差值  ·  dB</text>
+<rect x="274" y="85" width="368" height="244" fill="#e9eff4"/>
+<path d="M90,85 L90,329" stroke="#d8e0e5" stroke-width="1"/>
+<text x="90" y="354" font-size="16" fill="#19354a" font-weight="400" text-anchor="middle">0</text>
+<path d="M274,85 L274,329" stroke="#d8e0e5" stroke-width="1"/>
+<text x="274" y="354" font-size="16" fill="#19354a" font-weight="400" text-anchor="middle">1</text>
+<path d="M458,85 L458,329" stroke="#d8e0e5" stroke-width="1"/>
+<text x="458" y="354" font-size="16" fill="#19354a" font-weight="400" text-anchor="middle">2</text>
+<path d="M642,85 L642,329" stroke="#d8e0e5" stroke-width="1"/>
+<text x="642" y="354" font-size="16" fill="#19354a" font-weight="400" text-anchor="middle">3</text>
+<path d="M826,85 L826,329" stroke="#d8e0e5" stroke-width="1"/>
+<text x="826" y="354" font-size="16" fill="#19354a" font-weight="400" text-anchor="middle">4</text>
+<path d="M1010,85 L1010,329" stroke="#d8e0e5" stroke-width="1"/>
+<text x="1010" y="354" font-size="16" fill="#19354a" font-weight="400" text-anchor="middle">5</text>
+<text x="34" y="354" font-size="15" fill="#19354a" font-weight="400" text-anchor="start">LOD</text>
+<path d="M90,319 L1010,319" stroke="#d8e0e5" stroke-width="1"/>
+<text x="73" y="325" font-size="16" fill="#19354a" font-weight="400" text-anchor="end">-3</text>
+<path d="M90,262 L1010,262" stroke="#d8e0e5" stroke-width="1"/>
+<text x="73" y="268" font-size="16" fill="#19354a" font-weight="400" text-anchor="end">-2</text>
+<path d="M90,205 L1010,205" stroke="#d8e0e5" stroke-width="1"/>
+<text x="73" y="211" font-size="16" fill="#19354a" font-weight="400" text-anchor="end">-1</text>
+<path d="M90,148 L1010,148" stroke="#52687a" stroke-width="1.4"/>
+<text x="73" y="154" font-size="16" fill="#19354a" font-weight="400" text-anchor="end">0</text>
+<path d="M90,91 L1010,91" stroke="#d8e0e5" stroke-width="1"/>
+<text x="73" y="97" font-size="16" fill="#19354a" font-weight="400" text-anchor="end">+1</text>
+<path d="M493,67 L522,67" stroke="#627c9b" stroke-width="4"/>
+<text x="531" y="73" font-size="16" fill="#627c9b" font-weight="600" text-anchor="start">G2</text>
+<polyline fill="none" points="90.0,153.55 113.0,165.71 136.0,162.35 159.0,158.09 182.0,155.76 205.0,157.34 228.0,163.67 251.0,174.19 274.0,187.65 297.0,187.31 320.0,194.00 343.0,208.37 366.0,227.93 389.0,248.23 412.0,264.47 435.0,274.62 458.0,279.49 481.0,285.75 504.0,291.56 527.0,293.35 550.0,287.94 573.0,275.17 596.0,256.99 619.0,238.14 642.0,221.77 665.0,219.92 688.0,220.83 711.0,226.92 734.0,237.56 757.0,250.57 780.0,262.90 803.0,274.73 826.0,288.47 849.0,305.49 872.0,306.05 895.0,298.89 918.0,282.31 941.0,258.57 964.0,232.97 987.0,210.62 1010.0,193.28" stroke="#627c9b" stroke-width="3.2"/>
+<circle cx="90" cy="153.55" r="4" fill="#627c9b"/>
+<circle cx="274" cy="187.65" r="4" fill="#627c9b"/>
+<circle cx="458" cy="279.49" r="4" fill="#627c9b"/>
+<circle cx="642" cy="221.77" r="4" fill="#627c9b"/>
+<circle cx="826" cy="288.47" r="4" fill="#627c9b"/>
+<circle cx="1010" cy="193.28" r="4" fill="#627c9b"/>
+<path d="M610,67 L639,67" stroke="#bf580c" stroke-width="4"/>
+<text x="648" y="73" font-size="16" fill="#bf580c" font-weight="600" text-anchor="start">Shift XR2 952</text>
+<polyline fill="none" points="90.0,176.20 113.0,176.02 136.0,177.26 159.0,180.69 182.0,186.93 205.0,196.10 228.0,207.47 251.0,219.91 274.0,231.86 297.0,242.86 320.0,254.15 343.0,265.99 366.0,275.89 389.0,281.63 412.0,281.33 435.0,275.14 458.0,264.93 481.0,266.57 504.0,265.52 527.0,260.31 550.0,249.28 573.0,233.94 596.0,217.98 619.0,206.59 642.0,201.48 665.0,208.29 688.0,210.02 711.0,202.85 734.0,186.22 757.0,164.43 780.0,142.98 803.0,126.86 826.0,117.11 849.0,120.88 872.0,124.00 895.0,123.55 918.0,119.09 941.0,111.59 964.0,103.34 987.0,97.50 1010.0,94.57" stroke="#bf580c" stroke-width="3.2" stroke-dasharray="7 4"/>
+<circle cx="90" cy="176.20" r="4" fill="#bf580c"/>
+<circle cx="274" cy="231.86" r="4" fill="#bf580c"/>
+<circle cx="458" cy="264.93" r="4" fill="#bf580c"/>
+<circle cx="642" cy="201.48" r="4" fill="#bf580c"/>
+<circle cx="826" cy="117.11" r="4" fill="#bf580c"/>
+<circle cx="1010" cy="94.57" r="4" fill="#bf580c"/>
+<path d="M815,67 L844,67" stroke="#008078" stroke-width="4"/>
+<text x="853" y="73" font-size="16" fill="#008078" font-weight="600" text-anchor="start">Shift XR2 1024</text>
+<polyline fill="none" points="90.0,132.91 113.0,132.40 136.0,132.91 159.0,135.04 182.0,139.22 205.0,145.77 228.0,154.22 251.0,163.49 274.0,172.22 297.0,185.66 320.0,199.19 343.0,216.11 366.0,234.65 389.0,252.52 412.0,266.28 435.0,273.40 458.0,273.62 481.0,272.39 504.0,267.93 527.0,259.04 550.0,244.61 573.0,227.12 596.0,210.63 619.0,200.11 642.0,196.39 665.0,197.92 688.0,194.34 711.0,182.40 734.0,162.63 757.0,139.84 780.0,120.11 803.0,107.76 826.0,102.60 849.0,104.26 872.0,106.44 895.0,106.80 918.0,105.15 941.0,101.50 964.0,97.45 987.0,94.62 1010.0,93.12" stroke="#008078" stroke-width="3.2"/>
+<circle cx="90" cy="132.91" r="4" fill="#008078"/>
+<circle cx="274" cy="172.22" r="4" fill="#008078"/>
+<circle cx="458" cy="273.62" r="4" fill="#008078"/>
+<circle cx="642" cy="196.39" r="4" fill="#008078"/>
+<circle cx="826" cy="102.60" r="4" fill="#008078"/>
+<circle cx="1010" cy="93.12" r="4" fill="#008078"/>
+<text x="34" y="398" font-size="17" fill="#19354a" font-weight="600" text-anchor="start">各 LOD 区间占全部目标像素的比例</text>
+<path d="M800,392 L823,392" stroke="#386a9a" stroke-width="8"/>
+<text x="832" y="398" font-size="16" fill="#386a9a" font-weight="600" text-anchor="start">漫游</text>
+<rect x="124.0" y="515.30" width="52" height="23.70" fill="#386a9a"/>
+<text x="150.0" y="508" font-size="15" fill="#386a9a" font-weight="600" text-anchor="middle">10.7%</text>
+<rect x="308.0" y="441.36" width="52" height="97.64" fill="#386a9a"/>
+<text x="334.0" y="434" font-size="15" fill="#386a9a" font-weight="600" text-anchor="middle">44.0%</text>
+<rect x="492.0" y="484.72" width="52" height="54.28" fill="#386a9a"/>
+<text x="518.0" y="478" font-size="15" fill="#386a9a" font-weight="600" text-anchor="middle">24.5%</text>
+<rect x="676.0" y="511.24" width="52" height="27.76" fill="#386a9a"/>
+<text x="702.0" y="504" font-size="15" fill="#386a9a" font-weight="600" text-anchor="middle">12.5%</text>
+<rect x="860.0" y="528.14" width="52" height="10.86" fill="#386a9a"/>
+<text x="886.0" y="521" font-size="15" fill="#386a9a" font-weight="600" text-anchor="middle">4.9%</text>
+<path d="M908,392 L931,392" stroke="#008078" stroke-width="8"/>
+<text x="940" y="398" font-size="16" fill="#008078" font-weight="600" text-anchor="start">留出</text>
+<rect x="188.0" y="517.02" width="52" height="21.98" fill="#008078"/>
+<text x="214.0" y="510" font-size="15" fill="#008078" font-weight="600" text-anchor="middle">9.9%</text>
+<rect x="372.0" y="437.00" width="52" height="102.00" fill="#008078"/>
+<text x="398.0" y="430" font-size="15" fill="#008078" font-weight="600" text-anchor="middle">45.9%</text>
+<rect x="556.0" y="485.11" width="52" height="53.89" fill="#008078"/>
+<text x="582.0" y="478" font-size="15" fill="#008078" font-weight="600" text-anchor="middle">24.3%</text>
+<rect x="740.0" y="512.97" width="52" height="26.03" fill="#008078"/>
+<text x="766.0" y="506" font-size="15" fill="#008078" font-weight="600" text-anchor="middle">11.7%</text>
+<rect x="924.0" y="528.30" width="52" height="10.70" fill="#008078"/>
+<text x="950.0" y="521" font-size="15" fill="#008078" font-weight="600" text-anchor="middle">4.8%</text>
+<path d="M90,539 L1010,539" stroke="#a0b0bc" stroke-width="1"/>
+<text x="182.0" y="561" font-size="15" fill="#19354a" font-weight="400" text-anchor="middle">0 → 1</text>
+<text x="366.0" y="561" font-size="15" fill="#19354a" font-weight="400" text-anchor="middle">1 → 2</text>
+<text x="550.0" y="561" font-size="15" fill="#19354a" font-weight="400" text-anchor="middle">2 → 3</text>
+<text x="734.0" y="561" font-size="15" fill="#19354a" font-weight="400" text-anchor="middle">3 → 4</text>
+<text x="918.0" y="561" font-size="15" fill="#19354a" font-weight="400" text-anchor="middle">4 → 5</text>
+<text x="33" y="589" font-size="14" fill="#52687a" font-weight="400" text-anchor="start">上图等权平均四种材质、两个种子。下图按目标像素计数，含左端点，未展示 LOD ≥ 5 的区间。</text>
+</g></svg>

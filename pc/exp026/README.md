@@ -1,6 +1,6 @@
 # EXP-026 · 单链神经纹理的 LOD 优化
 
-**LOD-Aware Feature Sharing**　[本机执行单](AGENT_PROMPT.md) · [实验配置](plan26.py) · [上轮 Sponza 报告](../exp025/REPORT.md) · [截图署名](CREDITS.md)
+**LOD-Aware Feature Sharing**　[正式报告](REPORT.md) · [复算表](analysis/) · [本机执行单](AGENT_PROMPT.md) · [实验配置](plan26.py) · [上轮 Sponza 报告](../exp025/REPORT.md) · [截图署名](CREDITS.md)
 
 本轮把三个因素分开测量。读取的物理 Mip 决定特征来源，低秩解码头的配对决定哪些区间可合并计算，BC7 编码决定这些特征压缩后还保留多少信息。所有候选沿用原来的逻辑 LOD、周期寻址、AF1、九通道输出和 Mip 6 起的三张 RGBA16F 尾图。仅改实验代码与着色器，Godot 使用原版 4.7.2。
 

@@ -6,11 +6,11 @@
 
 ## 从哪里开始
 
-**待运行**　[EXP-026 · 单链 LOD 优化](exp026/README.md) 在 Sponza 上分开验证物理读层、Rank2 配对和 BC7 编码，比较原生 Vulkan 解码、两条相机路线与 952² 缩网格。[本机执行单](exp026/AGENT_PROMPT.md)
+**最新结果**　[EXP-026 · 单链 LOD 与解码耗时](exp026/REPORT.md) 在 Sponza 上，Shift XR2 1024 相对 G2 的 Q35 提高 1.065 dB，漫游和留出路线的目标区分别提高 0.180、0.234 dB，视口 GPU 中位时间约少 0.5%。相对完整 B0，载荷少 19.87%，Q35 低 0.478 dB。952 档载荷少 30.59%，Q35 低 0.894 dB。[数据与曲线](exp026/analysis/) · [截图](exp026/data/screenshots/)
 
 **TPS 计划**　[EXP-024 · 原尺寸联合训练模型的 Godot 评测](exp024/README.md) 复用 [TRAIN-001](../training/train001/README.md) 验收的模型，分开比较同网格与相近字节预算，并归档固定镜头的游戏截图。EXP-024 仍在等待全套模型。离线训练与快速投影由 [training 分支](https://github.com/L1nkkkk/ntc_learning/tree/training/training) 维护，原 EXP-023B 草案归入 [TRAIN-002](../training/train002/README.md)。
 
-**最新结果**　[EXP-025 · Sponza 画质实测](exp025/REPORT.md) 在 Godot 中对四张 1K 材质做 R2 联合训练。G2 比 B0 913 多用 0.244% 字节，五机位目标区平均高 1.640 dB，漫游高 2.521 dB。相对完整 B0 1024，G2 少用 19.87% 字节，静态平均低 0.812 dB，漫游低 1.116 dB。未测 GPU 时间。[原始截图](exp025/data/screenshots/) · [复算表](exp025/analysis/)
+**Sponza 基线**　[EXP-025 · Sponza 画质实测](exp025/REPORT.md) 在 Godot 中对四张 1K 材质做 R2 联合训练。G2 比 B0 913 多用 0.244% 字节，五机位目标区平均高 1.640 dB，漫游高 2.521 dB。相对完整 B0 1024，G2 少用 19.87% 字节，静态平均低 0.812 dB，漫游低 1.116 dB。未测 GPU 时间。[原始截图](exp025/data/screenshots/) · [复算表](exp025/analysis/)
 
 **投影对照**　[EXP-023A · 原尺寸 BC7 投影](exp023a/REPORT.md) 只改离线编码，四镜头目标区 PSNR 平均提升 4.017 dB（单链）和 9.883 dB（双链）。旧双链的特征截断损失很大。相同新方法下，单链的六材质载荷少 19.90%，目标区平均低 4.334 dB，整段视频平均低 0.292 JOD。256² 单链重新投影的非整数 LOD 比自身联合训练低 11.162 dB。本轮未重测 GPU 时间。[实验设计](exp023a/README.md) · [复算表和交互图代码](exp023a/analysis/)
 
@@ -41,7 +41,7 @@
 | [EXP-023A · 原尺寸投影](exp023a/README.md) | 范围校准和双线性求解能否改善单链画质，双链接受相同优化后表现如何？ | [已完成 · 报告](exp023a/REPORT.md) · [复算表](exp023a/analysis/) |
 | [EXP-024 · 原尺寸联合训练模型](exp024/README.md) | 复用 TRAIN-001 模型时，单链能保留多少游戏画质，GPU 与显存成本如何？ | [计划 · 等待训练基准](../training/train001/README.md) |
 | [EXP-025 · Sponza 中庭画质对照](exp025/README.md) | 固定 4 张 1K 材质和 5 个机位，比较同网格和近等字节下的单链、双链、直接 BC7 与参考画面 | [已完成 · 报告](exp025/REPORT.md) · [截图](exp025/data/screenshots/) · [复算表](exp025/analysis/) |
-| [EXP-026 · 单链 LOD 与推理](exp026/README.md) | 换物理层、移动低秩配对或改进 BC7 编码，能否降低跨组误差与 GPU 耗时？ | [待执行 · A 到 E](exp026/AGENT_PROMPT.md) |
+| [EXP-026 · 单链 LOD 与推理](exp026/README.md) | 换物理层、移动低秩配对或改进 BC7 编码，能否降低跨组误差与 GPU 耗时？ | [已完成 · 报告](exp026/REPORT.md) · [截图](exp026/data/screenshots/) · [复算表](exp026/analysis/) |
 
 各目录的 README 记录实验设计。已完成的实验附执行说明、原始数据和复算代码，见 [EXP-015 执行与复算](exp015/EXPERIMENT_PLAN.md)。
 
