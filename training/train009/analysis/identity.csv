@@ -1,0 +1,17 @@
+now,previous,id,layers,source,tail_hash,weights,gpu_values
+long/0/floor,impl/0/floor,True,True,True,True,True,True
+long/0/weave,impl/0/weave,True,True,True,True,True,True
+long/0/column,impl/0/column,True,True,True,True,True,True
+long/0/crest,impl/0/crest,True,True,True,True,True,True
+long/1/floor,impl/1/floor,True,True,True,True,True,True
+long/1/weave,impl/1/weave,True,True,True,True,True,True
+long/1/column,impl/1/column,True,True,True,True,True,True
+long/1/crest,impl/1/crest,True,True,True,True,True,True
+random-base/0/floor,short/0/floor,True,True,True,True,True,True
+random-base/0/weave,short/0/weave,True,True,True,True,True,True
+random-base/0/column,short/0/column,True,True,True,True,True,True
+random-base/0/crest,short/0/crest,True,True,True,True,True,True
+random-base/1/floor,short/1/floor,True,True,True,True,True,True
+random-base/1/weave,short/1/weave,True,True,True,True,True,True
+random-base/1/column,short/1/column,True,True,True,True,True,True
+random-base/1/crest,short/1/crest,True,True,True,True,True,True

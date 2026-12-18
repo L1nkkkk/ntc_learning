@@ -1,0 +1,4 @@
+family,examined,validation,both_seeds,native_mean,native_bounds,best_val_lod0
+random,256,0,0,0,0,-0.1954295353
+all,4096,23,11,9,0,-0.06931735793
+lite,16,2,0,0,0,-0.08462798234

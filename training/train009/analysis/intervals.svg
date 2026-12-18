@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 345" width="960" height="345" role="img" aria-label="同为 1,500 步，ALC 补回了 Q35，近景仍有差距">
+<title>同为 1,500 步，ALC 补回了 Q35，近景仍有差距</title><rect width="960" height="345" fill="#fff"/>
+<g font-family="Inter,Arial,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<text x="28.0" y="37.0" text-anchor="start" fill="#183445" font-size="23" font-weight="700">同为 1,500 步，ALC 补回了 Q35，近景仍有差距</text>
+<text x="28.0" y="64.0" text-anchor="start" fill="#4a6577" font-size="15" font-weight="400">Godot Vulkan  /  相对 3,000 步的 PSNR 变化（dB）  /  四材质 × 两种子  /  右侧较好</text>
+<text x="38.0" y="106.0" text-anchor="start" fill="#183445" font-size="17" font-weight="700">Q35  ·  35 个非整数 LOD</text>
+<text x="447.0" y="106.0" text-anchor="end" fill="#ba4a1c" font-size="14" font-weight="600">容差下限 −0.044</text>
+<rect x="292.0" y="121.0" width="155.0" height="140.0" fill="#edf8f3" rx="2"/>
+<path d="M160.6 121.0 L160.6 261.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="160.6" y="282.0" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">−0.2</text>
+<path d="M244.8 121.0 L244.8 261.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="244.8" y="282.0" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">−0.1</text>
+<path d="M329.1 121.0 L329.1 261.0" stroke="#4a6577" stroke-width="1"/>
+<text x="329.1" y="282.0" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">0</text>
+<path d="M413.3 121.0 L413.3 261.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="413.3" y="282.0" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">0.1</text>
+<path d="M292.0 121.0 L292.0 261.0" stroke="#ba4a1c" stroke-width="1.5"/>
+<text x="38.0" y="156.0" text-anchor="start" fill="#657989" font-size="16" font-weight="700">Base</text>
+<path d="M142.3 151.0 L215.6 151.0" stroke="#657989" stroke-width="2.6"/>
+<path d="M142.3 146.0 L142.3 156.0" stroke="#657989" stroke-width="1.6"/>
+<path d="M215.6 146.0 L215.6 156.0" stroke="#657989" stroke-width="1.6"/>
+<circle cx="177.5" cy="151.0" r="5.2" fill="#657989" stroke="white" stroke-width="1.4"/>
+<text stroke="white" stroke-width="2.5" paint-order="stroke" x="177.5" y="141.0" text-anchor="middle" fill="#657989" font-size="14" font-weight="700">−0.1799</text>
+<text x="38.0" y="203.0" text-anchor="start" fill="#3459a6" font-size="16" font-weight="700">Lite</text>
+<path d="M239.5 198.0 L346.2 198.0" stroke="#3459a6" stroke-width="2.6"/>
+<path d="M239.5 193.0 L239.5 203.0" stroke="#3459a6" stroke-width="1.6"/>
+<path d="M346.2 193.0 L346.2 203.0" stroke="#3459a6" stroke-width="1.6"/>
+<circle cx="291.7" cy="198.0" r="5.2" fill="#3459a6" stroke="white" stroke-width="1.4"/>
+<text stroke="white" stroke-width="2.5" paint-order="stroke" x="291.7" y="188.0" text-anchor="middle" fill="#3459a6" font-size="14" font-weight="700">−0.0443</text>
+<text x="38.0" y="250.0" text-anchor="start" fill="#007864" font-size="16" font-weight="700">ALC</text>
+<path d="M294.2 245.0 L395.3 245.0" stroke="#007864" stroke-width="2.6"/>
+<path d="M294.2 240.0 L294.2 250.0" stroke="#007864" stroke-width="1.6"/>
+<path d="M395.3 240.0 L395.3 250.0" stroke="#007864" stroke-width="1.6"/>
+<circle cx="343.2" cy="245.0" r="5.2" fill="#007864" stroke="white" stroke-width="1.4"/>
+<text stroke="white" stroke-width="2.5" paint-order="stroke" x="343.2" y="235.0" text-anchor="middle" fill="#007864" font-size="14" font-weight="700">+0.0168</text>
+<text x="496.0" y="106.0" text-anchor="start" fill="#183445" font-size="17" font-weight="700">LOD 0  ·  近景</text>
+<text x="905.0" y="106.0" text-anchor="end" fill="#ba4a1c" font-size="14" font-weight="600">容差下限 −0.100</text>
+<rect x="826.4" y="121.0" width="78.6" height="140.0" fill="#edf8f3" rx="2"/>
+<path d="M601.7 121.0 L601.7 261.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="601.7" y="282.0" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">−0.5</text>
+<path d="M657.9 121.0 L657.9 261.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="657.9" y="282.0" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">−0.4</text>
+<path d="M714.0 121.0 L714.0 261.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="714.0" y="282.0" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">−0.3</text>
+<path d="M770.2 121.0 L770.2 261.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="770.2" y="282.0" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">−0.2</text>
+<path d="M826.4 121.0 L826.4 261.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="826.4" y="282.0" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">−0.1</text>
+<path d="M882.5 121.0 L882.5 261.0" stroke="#4a6577" stroke-width="1"/>
+<text x="882.5" y="282.0" text-anchor="middle" fill="#4a6577" font-size="13" font-weight="400">0</text>
+<path d="M826.4 121.0 L826.4 261.0" stroke="#ba4a1c" stroke-width="1.5"/>
+<text x="496.0" y="156.0" text-anchor="start" fill="#657989" font-size="16" font-weight="700">Base</text>
+<path d="M591.5 151.0 L666.2 151.0" stroke="#657989" stroke-width="2.6"/>
+<path d="M591.5 146.0 L591.5 156.0" stroke="#657989" stroke-width="1.6"/>
+<path d="M666.2 146.0 L666.2 156.0" stroke="#657989" stroke-width="1.6"/>
+<circle cx="629.3" cy="151.0" r="5.2" fill="#657989" stroke="white" stroke-width="1.4"/>
+<text stroke="white" stroke-width="2.5" paint-order="stroke" x="629.3" y="141.0" text-anchor="middle" fill="#657989" font-size="14" font-weight="700">−0.4509</text>
+<text x="496.0" y="203.0" text-anchor="start" fill="#3459a6" font-size="16" font-weight="700">Lite</text>
+<path d="M726.5 198.0 L812.0 198.0" stroke="#3459a6" stroke-width="2.6"/>
+<path d="M726.5 193.0 L726.5 203.0" stroke="#3459a6" stroke-width="1.6"/>
+<path d="M812.0 193.0 L812.0 203.0" stroke="#3459a6" stroke-width="1.6"/>
+<circle cx="769.9" cy="198.0" r="5.2" fill="#3459a6" stroke="white" stroke-width="1.4"/>
+<text stroke="white" stroke-width="2.5" paint-order="stroke" x="769.9" y="188.0" text-anchor="middle" fill="#3459a6" font-size="14" font-weight="700">−0.2006</text>
+<text x="496.0" y="250.0" text-anchor="start" fill="#007864" font-size="16" font-weight="700">ALC</text>
+<path d="M728.2 245.0 L813.2 245.0" stroke="#007864" stroke-width="2.6"/>
+<path d="M728.2 240.0 L728.2 250.0" stroke="#007864" stroke-width="1.6"/>
+<path d="M813.2 240.0 L813.2 250.0" stroke="#007864" stroke-width="1.6"/>
+<circle cx="771.1" cy="245.0" r="5.2" fill="#007864" stroke="white" stroke-width="1.4"/>
+<text stroke="white" stroke-width="2.5" paint-order="stroke" x="771.1" y="235.0" text-anchor="middle" fill="#007864" font-size="14" font-weight="700">−0.1985</text>
+<text x="28.0" y="323.0" text-anchor="start" fill="#4a6577" font-size="14" font-weight="400">横线为配对空间重采样的 95% 区间。橙线为容差下限。图中为事后诊断，正式筛选在独立验证集进行。</text>
+</g></svg>

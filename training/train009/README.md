@@ -1,6 +1,6 @@
 # TRAIN-009 · Shift XR2 分层 BC7 编码
 
-[本机执行单](AGENT_PROMPT.md) · [上一轮实测](../train008/REPORT.md) · [训练与回放](study009.py) · [编码](codec009.py) · [按层选择](alc009.py) · [筛选](gates009.py) · [验收](verify009.py)
+[正式报告](REPORT.md) · [本机执行单](AGENT_PROMPT.md) · [上一轮实测](../train008/REPORT.md) · [训练与回放](study009.py) · [编码](codec009.py) · [按层选择](alc009.py) · [筛选](gates009.py) · [验收](verify009.py)
 
 **这轮要检验两件事。** 从同一个 1,500 步浮点终点出发，能否靠改进 BC7 编码补回近景和连续 LOD 的质量差距？如果精简候选和量化感知训练（QAT），能否在达到 3,000 步部署质量的同时缩短从原图到 Godot 验收的时间？
 
