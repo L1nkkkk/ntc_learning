@@ -6,6 +6,8 @@
 
 ## 从哪里开始
 
+**待运行**　[EXP-026 · 单链 LOD 优化](exp026/README.md) 在 Sponza 上分开验证物理读层、Rank2 配对和 BC7 编码，比较原生 Vulkan 解码、两条相机路线与 952² 缩网格。[本机执行单](exp026/AGENT_PROMPT.md)
+
 **TPS 计划**　[EXP-024 · 原尺寸联合训练模型的 Godot 评测](exp024/README.md) 复用 [TRAIN-001](../training/train001/README.md) 验收的模型，分开比较同网格与相近字节预算，并归档固定镜头的游戏截图。EXP-024 仍在等待全套模型。离线训练与快速投影由 [training 分支](https://github.com/L1nkkkk/ntc_learning/tree/training/training) 维护，原 EXP-023B 草案归入 [TRAIN-002](../training/train002/README.md)。
 
 **最新结果**　[EXP-025 · Sponza 画质实测](exp025/REPORT.md) 在 Godot 中对四张 1K 材质做 R2 联合训练。G2 比 B0 913 多用 0.244% 字节，五机位目标区平均高 1.640 dB，漫游高 2.521 dB。相对完整 B0 1024，G2 少用 19.87% 字节，静态平均低 0.812 dB，漫游低 1.116 dB。未测 GPU 时间。[原始截图](exp025/data/screenshots/) · [复算表](exp025/analysis/)
@@ -39,6 +41,7 @@
 | [EXP-023A · 原尺寸投影](exp023a/README.md) | 范围校准和双线性求解能否改善单链画质，双链接受相同优化后表现如何？ | [已完成 · 报告](exp023a/REPORT.md) · [复算表](exp023a/analysis/) |
 | [EXP-024 · 原尺寸联合训练模型](exp024/README.md) | 复用 TRAIN-001 模型时，单链能保留多少游戏画质，GPU 与显存成本如何？ | [计划 · 等待训练基准](../training/train001/README.md) |
 | [EXP-025 · Sponza 中庭画质对照](exp025/README.md) | 固定 4 张 1K 材质和 5 个机位，比较同网格和近等字节下的单链、双链、直接 BC7 与参考画面 | [已完成 · 报告](exp025/REPORT.md) · [截图](exp025/data/screenshots/) · [复算表](exp025/analysis/) |
+| [EXP-026 · 单链 LOD 与推理](exp026/README.md) | 换物理层、移动低秩配对或改进 BC7 编码，能否降低跨组误差与 GPU 耗时？ | [待执行 · A 到 E](exp026/AGENT_PROMPT.md) |
 
 各目录的 README 记录实验设计。已完成的实验附执行说明、原始数据和复算代码，见 [EXP-015 执行与复算](exp015/EXPERIMENT_PLAN.md)。
 
