@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" width="960" height="476" role="img" aria-label="平均值接近，石板路的变化值得单独看">
+<title>平均值接近，石板路的变化值得单独看</title><rect width="960" height="476" fill="#fff"/>
+<g font-family="Inter,Arial,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<text x="28.0" y="37.0" text-anchor="start" fill="#183445" font-size="23" font-weight="700">平均值接近，石板路的变化值得单独看</text>
+<text x="28.0" y="64.0" text-anchor="start" fill="#4a6577" font-size="15" font-weight="400">合批 3,000 步相对原版的 Q35 差值（dB）   /   横线为 2,000 次空间配对重采样的 95% 区间</text>
+<rect x="170.0" y="108.0" width="266.8" height="295.0" fill="#fff3ed" rx="2"/>
+<text x="428.8" y="97.0" text-anchor="end" fill="#b74b1c" font-size="14" font-weight="600">容差下限 −0.044</text>
+<text x="880.0" y="97.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">差值</text>
+<path d="M170.0 108.0 L170.0 403.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="170.0" y="425.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">-0.20</text>
+<path d="M255.5 108.0 L255.5 403.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="255.5" y="425.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">-0.15</text>
+<path d="M341.0 108.0 L341.0 403.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="341.0" y="425.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">-0.10</text>
+<path d="M426.5 108.0 L426.5 403.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="426.5" y="425.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">-0.05</text>
+<path d="M512.0 108.0 L512.0 403.0" stroke="#4a6577" stroke-width="1"/>
+<text x="512.0" y="425.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">0.00</text>
+<path d="M597.5 108.0 L597.5 403.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="597.5" y="425.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">0.05</text>
+<path d="M683.0 108.0 L683.0 403.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="683.0" y="425.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">0.10</text>
+<path d="M768.5 108.0 L768.5 403.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="768.5" y="425.0" text-anchor="middle" fill="#4a6577" font-size="14" font-weight="400">0.15</text>
+<path d="M436.8 108.0 L436.8 403.0" stroke="#b74b1c" stroke-width="1.5"/>
+<path d="M24.0 364.0 L932.0 364.0" stroke="#dbe5e9" stroke-width="1"/>
+<text x="27.0" y="131.0" text-anchor="start" fill="#183445" font-size="15" font-weight="400">石板路  ·  种子 0</text>
+<path d="M436.4 126.0 L602.6 126.0" stroke="#007864" stroke-width="2"/>
+<path d="M436.4 122.0 L436.4 130.0" stroke="#007864" stroke-width="1.5"/>
+<path d="M602.6 122.0 L602.6 130.0" stroke="#007864" stroke-width="1.5"/>
+<circle cx="523.0" cy="126.0" r="5.3" fill="#007864" stroke="white" stroke-width="1.4"/>
+<text x="880.0" y="131.0" text-anchor="middle" fill="#007864" font-size="16" font-weight="600">+0.0065</text>
+<text x="27.0" y="162.0" text-anchor="start" fill="#183445" font-size="15" font-weight="400">石板路  ·  种子 1</text>
+<path d="M195.7 157.0 L477.8 157.0" stroke="#b74b1c" stroke-width="2"/>
+<path d="M195.7 153.0 L195.7 161.0" stroke="#b74b1c" stroke-width="1.5"/>
+<path d="M477.8 153.0 L477.8 161.0" stroke="#b74b1c" stroke-width="1.5"/>
+<circle cx="342.3" cy="157.0" r="5.3" fill="#b74b1c" stroke="white" stroke-width="1.4"/>
+<text x="880.0" y="162.0" text-anchor="middle" fill="#b74b1c" font-size="16" font-weight="600">-0.0992</text>
+<text x="27.0" y="193.0" text-anchor="start" fill="#183445" font-size="15" font-weight="400">红布  ·  种子 0</text>
+<path d="M526.8 188.0 L736.5 188.0" stroke="#007864" stroke-width="2"/>
+<path d="M526.8 184.0 L526.8 192.0" stroke="#007864" stroke-width="1.5"/>
+<path d="M736.5 184.0 L736.5 192.0" stroke="#007864" stroke-width="1.5"/>
+<circle cx="632.9" cy="188.0" r="5.3" fill="#007864" stroke="white" stroke-width="1.4"/>
+<text x="880.0" y="193.0" text-anchor="middle" fill="#007864" font-size="16" font-weight="600">+0.0707</text>
+<text x="27.0" y="224.0" text-anchor="start" fill="#183445" font-size="15" font-weight="400">红布  ·  种子 1</text>
+<path d="M457.7 219.0 L687.2 219.0" stroke="#007864" stroke-width="2"/>
+<path d="M457.7 215.0 L457.7 223.0" stroke="#007864" stroke-width="1.5"/>
+<path d="M687.2 215.0 L687.2 223.0" stroke="#007864" stroke-width="1.5"/>
+<circle cx="570.6" cy="219.0" r="5.3" fill="#007864" stroke="white" stroke-width="1.4"/>
+<text x="880.0" y="224.0" text-anchor="middle" fill="#007864" font-size="16" font-weight="600">+0.0343</text>
+<text x="27.0" y="255.0" text-anchor="start" fill="#183445" font-size="15" font-weight="400">立柱  ·  种子 0</text>
+<path d="M477.0 250.0 L682.6 250.0" stroke="#007864" stroke-width="2"/>
+<path d="M477.0 246.0 L477.0 254.0" stroke="#007864" stroke-width="1.5"/>
+<path d="M682.6 246.0 L682.6 254.0" stroke="#007864" stroke-width="1.5"/>
+<circle cx="580.1" cy="250.0" r="5.3" fill="#007864" stroke="white" stroke-width="1.4"/>
+<text x="880.0" y="255.0" text-anchor="middle" fill="#007864" font-size="16" font-weight="600">+0.0398</text>
+<text x="27.0" y="286.0" text-anchor="start" fill="#183445" font-size="15" font-weight="400">立柱  ·  种子 1</text>
+<path d="M379.0 281.0 L555.5 281.0" stroke="#007864" stroke-width="2"/>
+<path d="M379.0 277.0 L379.0 285.0" stroke="#007864" stroke-width="1.5"/>
+<path d="M555.5 277.0 L555.5 285.0" stroke="#007864" stroke-width="1.5"/>
+<circle cx="469.7" cy="281.0" r="5.3" fill="#007864" stroke="white" stroke-width="1.4"/>
+<text x="880.0" y="286.0" text-anchor="middle" fill="#007864" font-size="16" font-weight="600">-0.0247</text>
+<text x="27.0" y="317.0" text-anchor="start" fill="#183445" font-size="15" font-weight="400">石雕  ·  种子 0</text>
+<path d="M455.8 312.0 L694.2 312.0" stroke="#007864" stroke-width="2"/>
+<path d="M455.8 308.0 L455.8 316.0" stroke="#007864" stroke-width="1.5"/>
+<path d="M694.2 308.0 L694.2 316.0" stroke="#007864" stroke-width="1.5"/>
+<circle cx="575.0" cy="312.0" r="5.3" fill="#007864" stroke="white" stroke-width="1.4"/>
+<text x="880.0" y="317.0" text-anchor="middle" fill="#007864" font-size="16" font-weight="600">+0.0369</text>
+<text x="27.0" y="348.0" text-anchor="start" fill="#183445" font-size="15" font-weight="400">石雕  ·  种子 1</text>
+<path d="M327.5 343.0 L562.5 343.0" stroke="#007864" stroke-width="2"/>
+<path d="M327.5 339.0 L327.5 347.0" stroke="#007864" stroke-width="1.5"/>
+<path d="M562.5 339.0 L562.5 347.0" stroke="#007864" stroke-width="1.5"/>
+<circle cx="448.6" cy="343.0" r="5.3" fill="#007864" stroke="white" stroke-width="1.4"/>
+<text x="880.0" y="348.0" text-anchor="middle" fill="#007864" font-size="16" font-weight="600">-0.0371</text>
+<text x="27.0" y="388.0" text-anchor="start" fill="#183445" font-size="15" font-weight="700">八组均值</text>
+<path d="M482.4 383.0 L553.9 383.0" stroke="#183445" stroke-width="2"/>
+<path d="M482.4 379.0 L482.4 387.0" stroke="#183445" stroke-width="1.5"/>
+<path d="M553.9 379.0 L553.9 387.0" stroke="#183445" stroke-width="1.5"/>
+<circle cx="517.8" cy="383.0" r="5.3" fill="#183445" stroke="white" stroke-width="1.4"/>
+<text x="880.0" y="388.0" text-anchor="middle" fill="#183445" font-size="16" font-weight="600">+0.0034</text>
+<text x="28.0" y="458.0" text-anchor="start" fill="#4a6577" font-size="14" font-weight="400">区间只描述这批纹理内部的空间采样波动。浅橙色为超过预设容差的区域。</text>
+</g></svg>

@@ -1,6 +1,6 @@
 # TRAIN-008 · Shift XR2 训练加速
 
-[本机执行单](AGENT_PROMPT.md) · [训练线](../README.md) · [EXP-026 技术报告](https://github.com/L1nkkkk/ntc_learning/blob/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/REPORT.md) · [历史成本分项](https://github.com/L1nkkkk/ntc_learning/blob/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/analysis/costs.csv)
+[实验报告](REPORT.md) · [本机执行单](AGENT_PROMPT.md) · [训练线](../README.md) · [EXP-026 技术报告](https://github.com/L1nkkkk/ntc_learning/blob/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/REPORT.md) · [历史成本分项](https://github.com/L1nkkkk/ntc_learning/blob/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/analysis/costs.csv)
 
 **目标是在保持单链部署画质的条件下，缩短从读取原图到生成可用材质的时间。** 固定 Sponza 的原生 1024² 石板路、红布、立柱和石雕，沿用 Godot 4.7.2 Vulkan Forward+、AF1、九通道、周期寻址、相同的端点插值与法线处理。整个实验只在 `training` 分支执行，保留现有游戏着色器。
 
