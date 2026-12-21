@@ -7,10 +7,11 @@ with NVIDIA RTXNTC as background reference.
 
 | 研究线 | 维护分支 | 当前工作 |
 |---|---|---|
-| [PC 架构与运行时](pc/README.md) | [pc](https://github.com/L1nkkkk/ntc_learning/tree/pc/pc) | [EXP-024](pc/exp024/README.md) 比较原尺寸 Godot 画质、GPU 时间与显存 |
-| [离线训练与编码](training/README.md) | [training](https://github.com/L1nkkkk/ntc_learning/tree/training/training) | [TRAIN-001](training/train001/README.md) 建立 1K～4K 联合训练基准 |
+| [Mac 与 Metal](mac/README.md) | [mac](https://github.com/L1nkkkk/ntc_learning/tree/mac/mac) | [MAC-001](mac/mac001/README.md) 在 Apple M4 上核验 ASTC 和 BC7 的上传、采样和过滤 |
+| [PC 架构与运行时](https://github.com/L1nkkkk/ntc_learning/tree/pc/pc) | [pc](https://github.com/L1nkkkk/ntc_learning/tree/pc) | [EXP-026](pc/exp026/REPORT.md) 单链 Shift XR2 与 BC7 推理基准 |
+| [离线训练与编码](https://github.com/L1nkkkk/ntc_learning/tree/training/training) | [training](https://github.com/L1nkkkk/ntc_learning/tree/training) | [TRAIN-009](https://github.com/L1nkkkk/ntc_learning/blob/6fa0452220ec0e614a9c6162bde236601b31f5be/training/train009/REPORT.md) 比较训练预算和 BC7 编码策略 |
 
-两线共用一次训练结果。先在训练线记录编码成本并验收模型，再由 PC 线核对模型哈希并回放。两项均处于计划阶段。最近的实测见 [EXP-023A](pc/exp023a/REPORT.md)。
+当前为 `mac` 分支。M4 首次运行请直接看 [Mac 快速开始](mac/README.md) 或 [本机执行单](mac/mac001/AGENT_PROMPT.md)，无需下载场景和训练依赖。其他两线按各自分支维护。
 
 ## Layout
 
@@ -19,6 +20,7 @@ ntc_learning/
 ├── references/        Sponza screenshots per scene: GT / Baseline (likely ASTC 6x6) / FNTC_Recompressed  [Git LFS]
 ├── tools/compare.py   PSNR / SSIM of Baseline and FNTC against GT  -> results/
 ├── pc/                Desktop BC7, shaders, gameplay captures and GPU benchmarks
+├── mac/               Apple Silicon, Metal sampling, ASTC and BC7 inference
 ├── training/          Offline encoding, training costs and quality comparisons
 ├── ntc_lab/           Shared environment, material loaders and earlier experiments
 ├── experiments/       Earlier training runs, configs and scripts
@@ -31,7 +33,7 @@ ntc_learning/
 
 Large texture datasets go in `datasets/` (git-ignored); sync them via cloud drive.
 
-## New machine setup
+## Windows / PC setup
 
 ```powershell
 git lfs install

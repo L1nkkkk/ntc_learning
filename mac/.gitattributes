@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.gd text eol=lf
+*.godot text eol=lf
+*.json text eol=lf

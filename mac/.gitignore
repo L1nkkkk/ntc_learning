@@ -1,0 +1,5 @@
+/runs/
+/local/
+.godot/
+*.uid
+/mac001/result*.json
