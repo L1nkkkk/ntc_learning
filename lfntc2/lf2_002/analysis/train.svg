@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 513" width="960" height="513">
+<title>追加训练约 47 秒时，T-Base 的验证分数更高</title><desc>验证集  ·  四材质等权  ·  共用预训练平均 51.01 秒，横轴只计之后的训练时间</desc>
+<rect width="960" height="513" fill="#fff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="36.00" y="44.00" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">追加训练约 47 秒时，T-Base 的验证分数更高</text>
+<text x="36.00" y="76.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="start">验证集  ·  四材质等权  ·  共用预训练平均 51.01 秒，横轴只计之后的训练时间</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,430.00 906.00,430.00"/>
+<text x="71.00" y="435.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">40</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,374.80 906.00,374.80"/>
+<text x="71.00" y="379.80" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">45</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,319.60 906.00,319.60"/>
+<text x="71.00" y="324.60" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">50</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,264.40 906.00,264.40"/>
+<text x="71.00" y="269.40" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">55</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,209.20 906.00,209.20"/>
+<text x="71.00" y="214.20" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">60</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,154.00 906.00,154.00"/>
+<text x="71.00" y="159.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">65</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="86.00,154.00 86.00,430.00"/>
+<text x="86.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">0</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="168.00,154.00 168.00,430.00"/>
+<text x="168.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">10</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="250.00,154.00 250.00,430.00"/>
+<text x="250.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">20</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="332.00,154.00 332.00,430.00"/>
+<text x="332.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">30</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="414.00,154.00 414.00,430.00"/>
+<text x="414.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">40</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="496.00,154.00 496.00,430.00"/>
+<text x="496.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">50</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="578.00,154.00 578.00,430.00"/>
+<text x="578.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">60</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="660.00,154.00 660.00,430.00"/>
+<text x="660.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">70</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="742.00,154.00 742.00,430.00"/>
+<text x="742.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">80</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="824.00,154.00 824.00,430.00"/>
+<text x="824.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">90</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="906.00,154.00 906.00,430.00"/>
+<text x="906.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">100</text>
+<polyline fill="none" stroke="#2757a1" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" points="414.00,115.00 449.00,115.00"/>
+<text x="459.00" y="121.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">XR2 续训</text>
+<polyline fill="none" stroke="#00796c" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" points="610.00,115.00 645.00,115.00"/>
+<text x="655.00" y="121.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">T-Base</text>
+<polyline fill="none" stroke="#ab4b18" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" points="787.00,115.00 822.00,115.00"/>
+<text x="832.00" y="121.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">T-Large</text>
+<text x="38.00" y="121.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">验证 Q35（dB）</text>
+<text x="496.00" y="491.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="middle">每套 1K 材质的平均追加训练时间（秒）</text>
+<polyline fill="none" stroke="#2757a1" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="86.00,390.17 170.97,327.89 255.09,309.68 423.09,297.30"/>
+<circle cx="170.97" cy="327.89" r="5" fill="#2757a1"/>
+<circle cx="255.09" cy="309.68" r="5" fill="#2757a1"/>
+<circle cx="423.09" cy="297.30" r="5" fill="#2757a1"/>
+<text x="423.09" y="284.30" font-size="17" fill="#2757a1" font-weight="700" text-anchor="middle">52.02</text>
+<polyline fill="none" stroke="#00796c" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="86.00,390.17 180.51,259.81 275.32,218.62 465.16,183.55"/>
+<circle cx="180.51" cy="259.81" r="5" fill="#00796c"/>
+<circle cx="275.32" cy="218.62" r="5" fill="#00796c"/>
+<circle cx="465.16" cy="183.55" r="5" fill="#00796c"/>
+<text x="465.16" y="170.55" font-size="17" fill="#00796c" font-weight="700" text-anchor="middle">62.32</text>
+<polyline fill="none" stroke="#ab4b18" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="86.00,390.17 282.88,261.60 479.91,214.94 873.32,177.91"/>
+<circle cx="282.88" cy="261.60" r="5" fill="#ab4b18"/>
+<circle cx="479.91" cy="214.94" r="5" fill="#ab4b18"/>
+<circle cx="873.32" cy="177.91" r="5" fill="#ab4b18"/>
+<text x="873.32" y="164.91" font-size="17" fill="#ab4b18" font-weight="700" text-anchor="middle">62.83</text>
+<circle cx="86.00" cy="390.17" r="5" fill="#122b42"/>
+<text x="97.00" y="411.17" font-size="16" fill="#122b42" font-weight="400" text-anchor="start">起点 43.61</text>
+<text x="488.60" y="236.94" font-size="15" fill="#ab4b18" font-weight="600" text-anchor="start">3,000 步</text>
+<text x="594.40" y="341.68" font-size="16" fill="#4e6474" font-weight="400" text-anchor="start">圆点依次为追加 1,500、3,000、6,000 步</text>
+</g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 513" width="960" height="513">
+<title>两套教师在中段 LOD 都拉开了差距</title><desc>独立留出 UV  ·  每个 LOD 先算各材质 PSNR，再取四材质平均  ·  着色区覆盖 1 到 3</desc>
+<rect width="960" height="513" fill="#fff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="36.00" y="44.00" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">两套教师在中段 LOD 都拉开了差距</text>
+<text x="36.00" y="76.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="start">独立留出 UV  ·  每个 LOD 先算各材质 PSNR，再取四材质平均  ·  着色区覆盖 1 到 3</text>
+<rect x="250.00" y="154.00" width="328.00" height="276.00" fill="#eff6fa"/>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,430.00 906.00,430.00"/>
+<text x="71.00" y="435.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">40</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,390.57 906.00,390.57"/>
+<text x="71.00" y="395.57" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">45</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,351.14 906.00,351.14"/>
+<text x="71.00" y="356.14" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">50</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,311.71 906.00,311.71"/>
+<text x="71.00" y="316.71" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">55</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,272.29 906.00,272.29"/>
+<text x="71.00" y="277.29" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">60</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,232.86 906.00,232.86"/>
+<text x="71.00" y="237.86" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">65</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,193.43 906.00,193.43"/>
+<text x="71.00" y="198.43" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">70</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="86.00,154.00 906.00,154.00"/>
+<text x="71.00" y="159.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">75</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="86.00,154.00 86.00,430.00"/>
+<text x="86.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">0</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="250.00,154.00 250.00,430.00"/>
+<text x="250.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">1</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="414.00,154.00 414.00,430.00"/>
+<text x="414.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">2</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="578.00,154.00 578.00,430.00"/>
+<text x="578.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">3</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="742.00,154.00 742.00,430.00"/>
+<text x="742.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">4</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round" points="906.00,154.00 906.00,430.00"/>
+<text x="906.00" y="455.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">5</text>
+<polyline fill="none" stroke="#2757a1" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" points="414.00,115.00 449.00,115.00"/>
+<text x="459.00" y="121.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">XR2 续训</text>
+<polyline fill="none" stroke="#00796c" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" points="610.00,115.00 645.00,115.00"/>
+<text x="655.00" y="121.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">T-Base</text>
+<polyline fill="none" stroke="#ab4b18" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" points="787.00,115.00 822.00,115.00"/>
+<text x="832.00" y="121.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">T-Large</text>
+<text x="38.00" y="121.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">留出集 PSNR（dB）</text>
+<text x="496.00" y="491.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="middle">源纹理 LOD，步长为 1/8</text>
+<polyline fill="none" stroke="#2757a1" stroke-width="2.7" stroke-dasharray="none" stroke-linejoin="round" points="86.00,374.20 106.50,365.00 127.00,358.71 147.50,356.80 168.00,359.52 188.50,365.48 209.00,373.07 229.50,381.19 250.00,389.17 270.50,380.97 291.00,371.42 311.50,362.59 332.00,355.66 352.50,352.39 373.00,354.09 393.50,360.35 414.00,369.27 434.50,359.20 455.00,349.53 475.50,340.48 496.00,332.87 516.50,328.15 537.00,327.82 557.50,332.43 578.00,340.96 598.50,329.66 619.00,319.26 639.50,309.73 660.00,302.48 680.50,300.04 701.00,303.86 721.50,312.49 742.00,323.16 762.50,313.32 783.00,306.08 803.50,299.92 824.00,294.43 844.50,290.17 865.00,288.42 885.50,290.37 906.00,296.16"/>
+<circle cx="86.00" cy="374.20" r="4" fill="#2757a1"/>
+<circle cx="250.00" cy="389.17" r="4" fill="#2757a1"/>
+<circle cx="414.00" cy="369.27" r="4" fill="#2757a1"/>
+<circle cx="578.00" cy="340.96" r="4" fill="#2757a1"/>
+<circle cx="742.00" cy="323.16" r="4" fill="#2757a1"/>
+<circle cx="906.00" cy="296.16" r="4" fill="#2757a1"/>
+<polyline fill="none" stroke="#00796c" stroke-width="2.7" stroke-dasharray="none" stroke-linejoin="round" points="86.00,320.15 106.50,314.47 127.00,310.30 147.50,306.10 168.00,301.54 188.50,296.90 209.00,293.26 229.50,293.00 250.00,298.63 270.50,293.33 291.00,288.10 311.50,283.16 332.00,277.75 352.50,271.50 373.00,264.52 393.50,259.11 414.00,263.22 434.50,258.27 455.00,258.07 475.50,257.43 496.00,255.29 516.50,251.79 537.00,248.09 557.50,247.36 578.00,227.81 598.50,219.67 619.00,225.57 639.50,227.57 660.00,225.32 680.50,219.49 701.00,212.46 721.50,212.35 742.00,224.62 762.50,214.18 783.00,227.94 803.50,233.01 824.00,231.12 844.50,221.99 865.00,203.14 885.50,183.18 906.00,214.09"/>
+<circle cx="86.00" cy="320.15" r="4" fill="#00796c"/>
+<circle cx="250.00" cy="298.63" r="4" fill="#00796c"/>
+<circle cx="414.00" cy="263.22" r="4" fill="#00796c"/>
+<circle cx="578.00" cy="227.81" r="4" fill="#00796c"/>
+<circle cx="742.00" cy="224.62" r="4" fill="#00796c"/>
+<circle cx="906.00" cy="214.09" r="4" fill="#00796c"/>
+<polyline fill="none" stroke="#ab4b18" stroke-width="2.7" stroke-dasharray="none" stroke-linejoin="round" points="86.00,315.72 106.50,310.54 127.00,307.02 147.50,303.24 168.00,298.75 188.50,293.70 209.00,288.97 229.50,287.42 250.00,293.07 270.50,288.23 291.00,283.31 311.50,278.85 332.00,273.91 352.50,267.99 373.00,261.05 393.50,255.53 414.00,260.63 434.50,256.24 455.00,256.63 475.50,256.24 496.00,254.03 516.50,250.05 537.00,245.27 557.50,243.42 578.00,220.96 598.50,213.16 619.00,221.54 639.50,224.51 660.00,222.39 680.50,215.84 701.00,206.95 721.50,205.59 742.00,217.90 762.50,207.41 783.00,224.21 803.50,230.61 824.00,229.07 844.50,219.43 865.00,197.97 885.50,167.71 906.00,208.54"/>
+<circle cx="86.00" cy="315.72" r="4" fill="#ab4b18"/>
+<circle cx="250.00" cy="293.07" r="4" fill="#ab4b18"/>
+<circle cx="414.00" cy="260.63" r="4" fill="#ab4b18"/>
+<circle cx="578.00" cy="220.96" r="4" fill="#ab4b18"/>
+<circle cx="742.00" cy="217.90" r="4" fill="#ab4b18"/>
+<circle cx="906.00" cy="208.54" r="4" fill="#ab4b18"/>
+<text x="414.00" y="201.31" font-size="16" fill="#122b42" font-weight="600" text-anchor="middle">LOD 2</text>
+<text x="414.00" y="224.97" font-size="16" fill="#122b42" font-weight="600" text-anchor="middle">T-Large 领先 XR2 13.78 dB</text>
+</g>
+</svg>

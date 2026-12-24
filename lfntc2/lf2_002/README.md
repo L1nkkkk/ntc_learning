@@ -1,6 +1,6 @@
 # LF2-002　LFNTC-T 每材质教师训练
 
-[Windows 执行单](AGENT_PROMPT.md) · [训练计划](plan002.py) · [模型与读取器](teacher002.py) · [训练](fit002.py) · [验收](verify002.py) · [上一轮结果](../lf2_001/REPORT.md)
+[结果与分析](REPORT.md) · [复算脚本](analysis/report002.py) · [Windows 执行单](AGENT_PROMPT.md) · [训练计划](plan002.py) · [模型与读取器](teacher002.py) · [训练](fit002.py) · [验收](verify002.py) · [上一轮结果](../lf2_001/REPORT.md)
 
 **本轮先得到可复用的浮点教师。** 比较扩大特征维度与扩大解码头分别能提高多少连续 LOD 质量，尤其关注 LOD 2 和相邻两个区间。在原生 1K 上，保留每种材质的两套教师、一个相同追加步数的 XR2 对照和多个训练阶段的参数。每套权重只适用于它自己的材质。
 
