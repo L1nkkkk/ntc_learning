@@ -53,14 +53,18 @@ git ls-tree -r --name-only origin/lfntc2 -- $dest
 
 ## 2　测试与预检
 
+**从旧版 `11b0637` 的 906 失败处恢复**　先在原来的 `lfntc2` 工作树中按第 1 节快进远端，确认有 `lfntc2/lf2_001/graph_probe.py`。沿用已找到的 Python、Godot 和素材位置。从下面整套测试重新开始。旧版只执行过失败测试时，无需清理缓存或安装驱动。
+
 ```powershell
-& $py -m pytest -q lfntc2/lf2_001/test_lf2.py training/train009/test_train009.py training/train008/test_train008.py
+& $py -m pytest -q -rs lfntc2/lf2_001/test_lf2.py training/train009/test_train009.py training/train008/test_train008.py
 if ($LASTEXITCODE) { throw "tests failed" }
 & $py -u $run check @opt
 if ($LASTEXITCODE) { throw "preflight failed" }
 & $py -u $run smoke @opt
 if ($LASTEXITCODE) { throw "smoke failed" }
 ```
+
+记录 `test_cuda_graph_live_inputs` 的状态。它会在独立进程内实际尝试 CUDA Graph，核对 A→B→A 三次回放和一次 Adam 更新后的梯度。只有脚本自行识别的 `CUDA Graph unavailable (906), eager passed` 可作为硬件能力缺失继续，此时 pytest 会显示跳过原因。若提示 `CUDA Graph requires hardware`，请排查 Python 环境和显卡识别。遇到真正的测试失败立即停下，不能使用 `-k` 排除测试或改退出码。
 
 确认 `CHECK PASSED` 和 `VERIFIED LF2-001 smoke`。本机必须识别到同一张 RTX 5060 Ti 和 Godot Vulkan Forward+。缩小版的模型数由批量试探决定，结果留在本地。
 
@@ -74,6 +78,7 @@ if ($LASTEXITCODE) { throw "inspect LF2-001 log and last checkpoint" }
 - 使用能长时间存活、允许轮询的前台终端。可先预留 2～3 小时窗口，实际用时依赖图捕获、批量、B0 复用和计时资格，不要按该窗口中止。避免 PowerShell 后台 Job 或父任务退出时会回收的 detached 子进程。
 - 日志保存在 `lfntc2/runs/lf2_001/`。可从另一个终端执行 `& $py -u $run status` 查看工作锁、最近阶段和日志名。`WAIT` 只表示距上一条进度的时间。不要因为一段时间无输出而启动第二份任务。
 - 主训练最长每 256 步原子保存 Adam、随机流、步号和权重。确需暂停时在一次保存完成后用 Ctrl+C，确认进程结束后原命令续跑。已验收单元按会话和输入摘要复用。中断的编码、单次独立计时或补跑 B0 从该单元起点重来。中断后保留 `lfntc2/runs/lf2_001`。
+- 缩小版和正式队列各自重新探测 Graph。探测使用同步子进程，主进程等待子进程退出时可能连续显示 `WAIT`。若再现 CUDA 906，脚本会保存本地 `graph_rejected.log`，丢弃这次试跑结果并从头重测所有非图路径。以正式 `raw.json` 的 `pilot.checks.graph` 和 `pilot.engine` 确认实际状态。不要手动指定训练器。
 - 批量探测遇显存保护停止升档、图路径被自动排除、历史 B0 不匹配触发重训、`validation_failed` 或 `holdout_failed` 均可产生有效结果。以脚本退出码和正式校验为准。不改代码、不减步数、不手动挑选快路径、不用 CPU 代跑正式任务。
 - 遇到真实报错先检查路径、依赖、已有进程和磁盘。能在原协议内解决就继续。确实无法恢复时保留现场，回报精确阶段、会话号、日志尾部和退出码，禁止提交部分数据。
 
@@ -120,4 +125,4 @@ git log -1 --format=%H origin/lfntc2 -- $dest
 git status --short --branch
 ```
 
-只需回复远端数据提交号、正式校验行、两份文件路径、是否复用已有任务以及异常情况。不要另写研究报告。
+只需回复远端数据提交号、正式校验行、两份文件路径、正式 Graph 探测是否通过、入选训练器、是否复用已有任务以及异常情况。不要另写研究报告。

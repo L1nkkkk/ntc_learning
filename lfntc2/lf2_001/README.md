@@ -28,8 +28,16 @@
 1. 每步沿用原随机流生成整数抽样、抖动、连续 LOD 和相邻尺度配对。更新固定缓冲区内的 UV、目标值、层号和小数权重。每次图回放都能切换物理层。原始层对按 LOD 顺序是 `01 / 01 / 21 / 23 / 43 / 45`。
 2. 把各材质的六层特征放在连续存储中，按材质、层号、偏移量和边长统一获取双线性邻点。将两组 Rank2 差分展开成六个可微仿射变换。推理端保持原格式。
 3. [CUDA Graph](https://docs.pytorch.org/docs/stable/notes/cuda.html#cuda-graphs) 仅捕获前向与反向。采样、Adam、学习率和每 16 步的接缝约束留在图外。每个物理层保留独立参数和 Adam 计数。当前步没有读到的层保持 [grad=None](https://docs.pytorch.org/docs/stable/generated/torch.optim.Optimizer.zero_grad.html)。
-4. 先用 A→B→A 三批输入核对输出损失、梯度及空梯度掩码。图捕获或校验被拒绝时，记录原因类型与日志摘要，排除该路径。E、F 遇 OOM 或测后可用显存低于 2 GiB 与总量 15% 二者中较大值时停止扩档。无法继续执行的设备错误保留现场。
+4. 先用 A→B→A 三批输入核对输出损失、梯度及空梯度掩码。仅当试跑期间捕获遇到 CUDA 906 时排除图路径，记录原因与日志摘要。损失、梯度和空梯度掩码的校验必须通过。E、F 遇 OOM 或测后可用显存低于 2 GiB 与总量 15% 二者中较大值时停止扩档。无法继续执行的设备错误保留现场。
 5. 主矩阵只按 8K 短测中位吞吐在 `pack / fused / flat / graph` 中选训练器。`legacy` 走原 TRAIN-008 的逐步计时。大批量与多材质吞吐均单列。`samples_s` 只计主样本，额外配对 UV、双读端点和重叠邻点不计入分子。
+
+### CUDA Graph 兼容性与验收
+
+旧版 `11b0637` 在 RTX 5060 Ti、PyTorch 2.9.1+cu128 的合成测试中报告 `cudaErrorStreamCaptureImplicit`。旧测试保留了默认流上的参考损失计算图，在另一条流上捕获时仍与其共享五个头参数的梯度累积节点。PyTorch 的[反向传播流语义](https://docs.pytorch.org/docs/stable/notes/cuda.html#stream-semantics-of-backward-passes)要求在流之间建立相应的同步关系。CPU 可验证节点是否共享，最终的 CUDA 兼容性由本机试跑决定。
+
+- 参考损失在反传后立即脱离计算图。捕获流使用与 Adam 参数共享数据的独立叶张量，预热和捕获采用相同的 `backward()`，每次构图都从空梯度开始。测试额外核对一次真实 Adam 更新后的回放。
+- [独立探测进程](graph_probe.py) 包含 CUDA 合成测试或完整 GPU 短测。若捕获阶段明确返回 906，父进程保存本地日志，重新测量其余候选，归档 `pilot.checks.graph.status=rejected` 和错误码。验证器将拒绝包含被排除路径的计时记录。捕获后无法识别的错误、数值不一致或子进程异常退出都会终止流程。
+- 合成测试、缩小版与正式试跑分别判断。正式试跑的 `pilot.checks.graph` 有三条误差记录表示通过，`pilot.engine` 表示实际入选训练器。探测进程启动开销在短测计时区间之外。正式训练和独立计时锁定训练器，期间遇到故障保留现场。
 
 ### 训练与部署矩阵
 

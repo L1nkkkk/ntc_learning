@@ -20,7 +20,8 @@ def probes(bench,meta):
     engines = {pilot.LEGACY}
     for mode,r in checks.items():
         if mode=='graph' and isinstance(r,dict):
-            require(r['status']=='rejected' and valid(r['log']),'Undocumented graph rejection')
+            require(r['status']=='rejected' and r['reason']=='cudaErrorStreamCaptureImplicit'
+                    and r['code']==906 and valid(r['log']),'Undocumented graph rejection')
             continue
         require(len(r)==3 and all(0<=x['loss_error']<1e-4 and 0<=x['gradient_error']<1e-3 for x in r),
                 'Replay parity')

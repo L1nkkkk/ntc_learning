@@ -1,10 +1,29 @@
 """GPU-indexed dynamic LOD, with a separate Adam clock for every physical grid."""
 import math
+from types import SimpleNamespace
 import torch
 from protocol import k, pc, ARM, require
 
 MODES = ('pack','fused','flat','graph')
 PAIRS = tuple(tuple(x[1] for x in pc.pair(ARM,i)) for i in range(6))
+
+
+class ImplicitCaptureError(RuntimeError):
+    """CUDA 906 during stream capture. The caller must discard the CUDA process."""
+
+
+def implicit_capture_error(exc):
+    # capture_end can mask the original error with cudaErrorStreamCaptureInvalidated.
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if isinstance(exc,RuntimeError):
+            msg = str(exc).lower()
+            if (getattr(exc,'error_code',None)==906 or 'cudaerrorstreamcaptureimplicit' in msg
+                    or 'would make the legacy stream depend on a capturing blocking stream' in msg):
+                return True
+        exc = exc.__cause__ or exc.__context__
+    return False
 
 
 def active(levels):
@@ -48,7 +67,8 @@ class Packed:
         require(not graph or self.device=='cuda','Graph requires CUDA')
         require(all(j.settings['samples_per_step']==self.n for j in jobs),'Unequal lane shapes')
         self.lanes = len(jobs)
-        self.params = [p for j in jobs for p in j.model.head.parameters()]
+        self.heads = [j.model.head for j in jobs]
+        self.params = [p for h in self.heads for p in h.parameters()]
         grids = [p for j in jobs for p in list(j.model.grids)[:6]]
         self.bank = torch.cat([p.detach().view(-1,4) for p in grids]).requires_grad_()
         self.slices,table = [],[]
@@ -94,7 +114,7 @@ class Packed:
         ids = (meta[:,:6].long()+self.offset).flatten()
         table = self.table.index_select(0,ids).view(self.lanes,6,2,2).index_select(1,self.segment)
         x = gather(self.bank,uv,table)
-        mats,bias = zip(*(affine(j.model.head) for j in self.jobs))
+        mats,bias = zip(*(affine(h) for h in self.heads))
         w,b = (torch.cat(v).index_select(0,ids).unflatten(0,(self.lanes,6)) for v in (mats,bias))
         return [torch.bmm(u,w[:,i].transpose(1,2))+b[:,i,None]
                 for i,u in enumerate(x.split(self.lengths,1))]
@@ -114,19 +134,48 @@ class Packed:
 
     def differentiate(self):
         losses = self.objective()
-        # autograd.grad returns fresh gradients, so the replay has no accumulation buffers.
         return losses.detach(),torch.autograd.grad(losses.sum(),[self.bank,*self.params])
+
+    def bind_capture_leaves(self):
+        # The eager reference may still own default-stream AccumulateGrad nodes.
+        # Fresh leaves share weights with Adam, but never the old autograd edges.
+        self.bank = self.bank.detach().requires_grad_()
+        self.heads = [SimpleNamespace(**{name:p.detach().requires_grad_()
+                      for name,p in j.model.head.named_parameters()}) for j in self.jobs]
+        aliases = [v for h in self.heads for v in vars(h).values()]
+        require(all(a.data_ptr()==p.data_ptr() for a,p in zip(aliases,self.params,strict=True)),
+                'Capture parameter order changed')
+        self.capture_leaves = (self.bank,*aliases)
+
+    def capture_backward(self):
+        # Capture first-write gradients. The captured kernels overwrite the same
+        # buffers on every replay, with no accumulation into the optimizer leaves.
+        for p in self.capture_leaves:
+            p.grad = None
+        losses = self.objective()
+        losses.sum().backward()
+        return losses.detach(),tuple(p.grad for p in self.capture_leaves)
 
     def record(self):
         stream = torch.cuda.Stream()
         stream.wait_stream(torch.cuda.current_stream())
         with torch.cuda.stream(stream):
+            self.bind_capture_leaves()
             for _ in range(4):
-                self.differentiate()
+                self.capture_backward()
+            # Release warm-up allocations before entering the graph's private pool.
+            for p in self.capture_leaves:
+                p.grad = None
         torch.cuda.current_stream().wait_stream(stream)
-        self.capture = torch.cuda.CUDAGraph()
-        with torch.cuda.graph(self.capture,stream=stream):
-            self.result = self.differentiate()
+        capture = torch.cuda.CUDAGraph()
+        try:
+            with torch.cuda.graph(capture,stream=stream):
+                self.result = self.capture_backward()
+        except RuntimeError as exc:
+            if implicit_capture_error(exc):
+                raise ImplicitCaptureError('cudaErrorStreamCaptureImplicit (906)') from exc
+            raise
+        self.capture = capture
 
     def backward(self,batches):
         self.feed(batches)

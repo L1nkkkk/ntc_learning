@@ -25,7 +25,7 @@ import torch
 PARENT = '6fa0452220ec0e614a9c6162bde236601b31f5be'
 PIN = '92e4e7ea856c4da827cf950e43c0e1bd1428de64f58460ffeaf3357035c8a6af'
 NAMES = ('floor','column','weave','crest')
-FILES = ('protocol.py','engine.py','pilot.py','quality.py','study.py','run_lf2.py','verify.py')
+FILES = ('protocol.py','engine.py','pilot.py','graph_probe.py','quality.py','study.py','run_lf2.py','verify.py')
 CHECK = 'LF2-001'
 
 

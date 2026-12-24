@@ -2,10 +2,9 @@
 import gc
 import math
 import statistics
-import traceback
 
 import torch
-from protocol import k, require, new, source, NAMES, progress, sha
+from protocol import k, require, new, source, NAMES, progress
 from engine import Engine, MODES
 
 LEGACY = 'legacy'
@@ -18,7 +17,7 @@ def clean():
         torch.cuda.empty_cache()
 
 
-def audit(s,mat,mode):
+def audit(s,mat,mode,*,check_update=False):
     # Two different routes and replay of the first. Check every parameter incl. grad=None.
     j = new(s,mat,0,'parity')
     e = Engine([j],mode)
@@ -31,14 +30,19 @@ def audit(s,mat,mode):
         return x,pair+.25,uv,pair,u
     x,y = forced(a,4),forced(b,0)
     rows = []
-    for batch in (x,y,x):
+    batches = (x,y,x,x) if check_update else (x,y,x)
+    for i,batch in enumerate(batches):
+        if i==3:
+            # Synthetic probe only. Reuse the captured graph after a real Adam update.
+            j.opt.step()
         j.opt.zero_grad(set_to_none=True)
         loss = k.loss(j,batch,'pack')
         loss.backward()
+        loss = loss.detach()
         ref = [None if p.grad is None else p.grad.clone() for p in j.model.parameters()]
         measured = e.backward([batch])[0]
-        diff = float((measured-loss.detach()).abs())
-        require(torch.allclose(measured,loss.detach(),atol=1e-6,rtol=2e-5),'Loss parity')
+        diff = float((measured-loss).abs())
+        require(torch.allclose(measured,loss,atol=1e-6,rtol=2e-5),'Loss parity')
         errors = []
         for p,r in zip(j.model.parameters(),ref,strict=True):
             require((p.grad is None)==(r is None),'Missing gradient mask')
@@ -112,18 +116,23 @@ def winners(results):
 
 
 def run(s):
+    if s.device!='cuda':
+        return run_modes(s)
+    # Keep all experimental captures in one short-lived process. Even a failed
+    # capture_end must not leave the real training process on an invalid stream.
+    from graph_probe import isolated
+    result = isolated(s)
+    if 'rejection' not in result:
+        return result['pilot']
+    progress('CUDA Graph excluded after CUDA 906. Restarting all eager probes. See graph_rejected.log')
+    return run_modes(s,result['rejection'])
+
+
+def run_modes(s,rejection=None):
     mats = [source(s,m)[0] for m in NAMES[:max(1,min(4,max(s.cfg['lanes'])))]]
     checks = {mode:audit(s,mats[0],mode) for mode in ('pack','fused','flat')}
     if s.device=='cuda':
-        # A rejected graph is an experimental result. Restartability of the CUDA context
-        # is checked by running ordinary eager probes immediately afterwards.
-        try:
-            checks['graph'] = audit(s,mats[0],'graph')
-        except (RuntimeError,ValueError) as err:
-            log = traceback.format_exc()
-            (s.path/'graph_rejected.log').write_text(log,encoding='utf8')
-            checks['graph'] = dict(status='rejected',reason=type(err).__name__,log=sha(log.encode()))
-            progress('CUDA Graph rejected. See local graph_rejected.log')
+        checks['graph'] = rejection if rejection is not None else audit(s,mats[0],'graph')
         clean()
     modes = [LEGACY]+[m for m,v in checks.items() if isinstance(v,list)]
     cfg = s.cfg
