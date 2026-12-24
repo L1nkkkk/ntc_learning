@@ -2,7 +2,7 @@
 
 **当 B0 与 Shift XR2 都完成 3,000 步预训练、6,000 步续训和联合量化，谁的 BC7 成品更好？** 分开回答同主网格与相近部署字节两个问题。先固定步数和选型规则，再看留出数据。
 
-[技术博客与滑动对比](BLOG.md) · [正式报告](REPORT.md) · [本机执行单](AGENT_PROMPT.md) · [实验入口](run_lf2_004.py) · [续训](train004.py) · [量化与导出](codec004.py) · [双链分层选择](layers004.py) · [原生读回](study004.py) · [验收](verify004.py)
+[大众版博客](BLOG.md) · [技术详版](BLOG-TECHNICAL.md) · [正式报告](REPORT.md) · [本机执行单](AGENT_PROMPT.md) · [实验入口](run_lf2_004.py) · [续训](train004.py) · [量化与导出](codec004.py) · [双链分层选择](layers004.py) · [原生读回](study004.py) · [验收](verify004.py)
 
 [交互版博客](article/index.html) 可切换续训前后五个机位，也可逐材质查看 LOD 曲线和两条路线的预测误差。联网版按需加载 Git LFS 图片。[回放验收与离线打包说明](../lf2_004r/README.md) 包括复算脚本、单文件导出和静态站点部署。
 

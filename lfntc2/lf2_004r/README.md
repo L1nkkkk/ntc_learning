@@ -1,6 +1,6 @@
 # LF2-004R　续训后的 Sponza 回放
 
-[技术博客](../lf2_004/BLOG.md) · [五个机位的原图与成品](data/screenshots/) · [逐帧结果](analysis/frames.csv) · [打包工具](../lf2_004/article/pack.py)
+[大众版博客](../lf2_004/BLOG.md) · [技术详版](../lf2_004/BLOG-TECHNICAL.md) · [五个机位的原图与成品](data/screenshots/) · [逐帧结果](analysis/frames.csv) · [打包工具](../lf2_004/article/pack.py)
 
 本轮用 16 份已有成品回放，未训练新模型。[归档 ae095b7](https://github.com/L1nkkkk/ntc_learning/commit/ae095b72564755ec97f38b19fb85310047e8ce33) 含 30 张 PNG 及逐帧误差。交互版另取 [EXP-026](https://github.com/L1nkkkk/ntc_learning/tree/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026) 的 15 张历史图。两轮相机姿态、参考和遮罩的像素哈希逐帧相同。历史方案的训练步数、采样和编码流程都有变化。
 
