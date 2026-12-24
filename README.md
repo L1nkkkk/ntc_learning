@@ -7,10 +7,11 @@ with NVIDIA RTXNTC as background reference.
 
 | 研究线 | 维护分支 | 当前工作 |
 |---|---|---|
-| [PC 架构与运行时](pc/README.md) | [pc](https://github.com/L1nkkkk/ntc_learning/tree/pc/pc) | [EXP-024](pc/exp024/README.md) 比较原尺寸 Godot 画质、GPU 时间与显存 |
-| [离线训练与编码](training/README.md) | [training](https://github.com/L1nkkkk/ntc_learning/tree/training/training) | [TRAIN-001](training/train001/README.md) 建立 1K～4K 联合训练基准 |
+| [LFNTC 2.0](lfntc2/README.md) | [lfntc2](https://github.com/L1nkkkk/ntc_learning/tree/lfntc2/lfntc2) | [LF2-001 执行单](lfntc2/lf2_001/AGENT_PROMPT.md) 测量训练吞吐、长训练与 BC7 量化质量 |
+| [PC 架构与运行时](https://github.com/L1nkkkk/ntc_learning/tree/pc/pc) | `pc` | [EXP-026](https://github.com/L1nkkkk/ntc_learning/blob/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/REPORT.md) 保留 Shift XR2 运行时 |
+| [离线训练与编码](training/README.md) | [training](https://github.com/L1nkkkk/ntc_learning/tree/training/training) | [TRAIN-009](training/train009/REPORT.md) 分层 BC7 与短训练对照 |
 
-两线共用一次训练结果。先在训练线记录编码成本并验收模型，再由 PC 线核对模型哈希并回放。两项均处于计划阶段。最近的实测见 [EXP-023A](pc/exp023a/REPORT.md)。
+本分支基于 TRAIN-009。LF2-001 在独立目录内更换离线训练与编码方法，沿用 PC 线的解码格式和着色器。
 
 ## Layout
 
