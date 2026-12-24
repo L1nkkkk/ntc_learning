@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="960" height="552">
+<title>单链在追加 1,500 步时已超过本轮 B0 的平均 Q35</title><desc>Godot Vulkan  ·  四套 1K 材质等权  ·  同一列都减去 B0，单位 dB  ·  正值表示单链更高</desc>
+<rect width="960" height="552" fill="#fff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="36.00" y="44.00" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">单链在追加 1,500 步时已超过本轮 B0 的平均 Q35</text>
+<text x="36.00" y="76.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="start">Godot Vulkan  ·  四套 1K 材质等权  ·  同一列都减去 B0，单位 dB  ·  正值表示单链更高</text>
+<text x="36.00" y="119.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">单链方案，均用 ALC</text>
+<text x="656.00" y="119.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="end">Δ Q35</text>
+<text x="781.00" y="119.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="end">Δ LOD 0</text>
+<text x="916.00" y="119.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="end">Δ LOD 2</text>
+<rect x="22.00" y="302.00" width="916.00" height="40.00" fill="#e5f5ef"/>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="28.00,131.00 932.00,131.00"/>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="28.00,298.00 932.00,298.00"/>
+<polyline fill="none" stroke="#8399aa" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="322.00,132.00 322.00,507.00"/>
+<text x="322.00" y="119.00" font-size="15" fill="#4e6474" font-weight="600" text-anchor="middle">B0</text>
+<text x="36.00" y="160.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">预训练结束</text>
+<rect x="260.85" y="147.00" width="61.15" height="16.00" fill="#ab4b18"/>
+<text x="656.00" y="161.00" font-size="17" fill="#ab4b18" font-weight="400" text-anchor="end">-0.287</text>
+<text x="781.00" y="161.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+0.374</text>
+<text x="916.00" y="161.00" font-size="17" fill="#ab4b18" font-weight="400" text-anchor="end">-2.221</text>
+<text x="36.00" y="201.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">再训 1,500 步</text>
+<rect x="322.00" y="188.00" width="181.43" height="16.00" fill="#2757a1"/>
+<text x="656.00" y="202.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+0.852</text>
+<text x="781.00" y="202.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+1.343</text>
+<text x="916.00" y="202.00" font-size="17" fill="#ab4b18" font-weight="400" text-anchor="end">-0.646</text>
+<text x="36.00" y="242.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">再训 3,000 步</text>
+<rect x="322.00" y="229.00" width="219.71" height="16.00" fill="#2757a1"/>
+<text x="656.00" y="243.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+1.032</text>
+<text x="781.00" y="243.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+2.022</text>
+<text x="916.00" y="243.00" font-size="17" fill="#ab4b18" font-weight="400" text-anchor="end">-0.531</text>
+<text x="36.00" y="283.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">再训 6,000 步</text>
+<rect x="322.00" y="270.00" width="224.25" height="16.00" fill="#2757a1"/>
+<text x="656.00" y="284.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+1.053</text>
+<text x="781.00" y="284.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+2.412</text>
+<text x="916.00" y="284.00" font-size="17" fill="#ab4b18" font-weight="400" text-anchor="end">-0.492</text>
+<text x="36.00" y="324.00" font-size="17" fill="#122b42" font-weight="700" text-anchor="start">联合训练 Joint</text>
+<rect x="322.00" y="311.00" width="255.00" height="16.00" fill="#00796c"/>
+<text x="656.00" y="325.00" font-size="17" fill="#122b42" font-weight="700" text-anchor="end">+1.197</text>
+<text x="781.00" y="325.00" font-size="17" fill="#122b42" font-weight="700" text-anchor="end">+2.411</text>
+<text x="916.00" y="325.00" font-size="17" fill="#ab4b18" font-weight="700" text-anchor="end">-0.113</text>
+<text x="36.00" y="365.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">原图差分 Delta</text>
+<rect x="322.00" y="352.00" width="217.76" height="16.00" fill="#7691a7"/>
+<text x="656.00" y="366.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+1.022</text>
+<text x="781.00" y="366.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+2.441</text>
+<text x="916.00" y="366.00" font-size="17" fill="#ab4b18" font-weight="400" text-anchor="end">-0.206</text>
+<text x="36.00" y="406.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">同结构教师</text>
+<rect x="322.00" y="393.00" width="221.29" height="16.00" fill="#7691a7"/>
+<text x="656.00" y="407.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+1.039</text>
+<text x="781.00" y="407.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+2.434</text>
+<text x="916.00" y="407.00" font-size="17" fill="#ab4b18" font-weight="400" text-anchor="end">-0.116</text>
+<text x="36.00" y="447.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">T-Base 教师</text>
+<rect x="322.00" y="434.00" width="216.92" height="16.00" fill="#7691a7"/>
+<text x="656.00" y="448.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+1.018</text>
+<text x="781.00" y="448.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+2.437</text>
+<text x="916.00" y="448.00" font-size="17" fill="#ab4b18" font-weight="400" text-anchor="end">-0.240</text>
+<text x="36.00" y="488.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">T-Large 教师</text>
+<rect x="322.00" y="475.00" width="218.42" height="16.00" fill="#7691a7"/>
+<text x="656.00" y="489.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+1.025</text>
+<text x="781.00" y="489.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+2.438</text>
+<text x="916.00" y="489.00" font-size="17" fill="#ab4b18" font-weight="400" text-anchor="end">-0.125</text>
+<text x="36.00" y="533.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="start">后五行都从追加 6,000 步的同一快照开始。各分支重新量化，训练步数不累加。</text>
+</g>
+</svg>

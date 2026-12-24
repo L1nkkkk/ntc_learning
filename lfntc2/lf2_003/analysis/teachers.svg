@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 425" width="960" height="425">
+<title>加入大教师后，Q35 与原图差分组接近</title><desc>配对 Q35 差值，单位 dB  ·  点为四材质均值，线段为 95% 空间重采样区间</desc>
+<rect width="960" height="425" fill="#fff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="36.00" y="44.00" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">加入大教师后，Q35 与原图差分组接近</text>
+<text x="36.00" y="76.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="start">配对 Q35 差值，单位 dB  ·  点为四材质均值，线段为 95% 空间重采样区间</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="334.00,119.00 334.00,359.00"/>
+<text x="334.00" y="111.00" font-size="15" fill="#4e6474" font-weight="400" text-anchor="middle">-0.20</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="495.00,119.00 495.00,359.00"/>
+<text x="495.00" y="111.00" font-size="15" fill="#4e6474" font-weight="400" text-anchor="middle">-0.10</text>
+<polyline fill="none" stroke="#4e6474" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="656.00,119.00 656.00,359.00"/>
+<text x="656.00" y="111.00" font-size="15" fill="#4e6474" font-weight="400" text-anchor="middle">0</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="736.50,119.00 736.50,359.00"/>
+<text x="736.50" y="111.00" font-size="15" fill="#4e6474" font-weight="400" text-anchor="middle">+0.05</text>
+<text x="36.00" y="111.00" font-size="16" fill="#122b42" font-weight="600" text-anchor="start">对照，两边均用 ALC</text>
+<text x="918.00" y="111.00" font-size="16" fill="#122b42" font-weight="600" text-anchor="end">平均差值</text>
+<text x="36.00" y="149.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">原图差分 − Joint</text>
+<polyline fill="none" stroke="#ab4b18" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="310.98,143.00 441.02,143.00"/>
+<polyline fill="none" stroke="#ab4b18" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="310.98,138.00 310.98,148.00"/>
+<polyline fill="none" stroke="#ab4b18" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="441.02,138.00 441.02,148.00"/>
+<circle cx="374.48" cy="143.00" r="5.8" fill="#ab4b18"/>
+<text x="918.00" y="149.00" font-size="17" fill="#ab4b18" font-weight="600" text-anchor="end">-0.1749</text>
+<text x="36.00" y="188.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">同结构教师 − 原图差分</text>
+<polyline fill="none" stroke="#2757a1" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="627.37,182.00 738.13,182.00"/>
+<polyline fill="none" stroke="#2757a1" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="627.37,177.00 627.37,187.00"/>
+<polyline fill="none" stroke="#2757a1" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="738.13,177.00 738.13,187.00"/>
+<circle cx="682.72" cy="182.00" r="5.8" fill="#2757a1"/>
+<text x="918.00" y="188.00" font-size="17" fill="#2757a1" font-weight="600" text-anchor="end">+0.0166</text>
+<text x="36.00" y="227.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">T-Base − 原图差分</text>
+<polyline fill="none" stroke="#2757a1" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="595.44,221.00 706.53,221.00"/>
+<polyline fill="none" stroke="#2757a1" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="595.44,216.00 595.44,226.00"/>
+<polyline fill="none" stroke="#2757a1" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="706.53,216.00 706.53,226.00"/>
+<circle cx="649.71" cy="221.00" r="5.8" fill="#2757a1"/>
+<text x="918.00" y="227.00" font-size="17" fill="#2757a1" font-weight="600" text-anchor="end">-0.0039</text>
+<text x="36.00" y="266.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">T-Large − 原图差分</text>
+<polyline fill="none" stroke="#2757a1" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="605.70,260.00 714.89,260.00"/>
+<polyline fill="none" stroke="#2757a1" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="605.70,255.00 605.70,265.00"/>
+<polyline fill="none" stroke="#2757a1" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="714.89,255.00 714.89,265.00"/>
+<circle cx="660.98" cy="260.00" r="5.8" fill="#2757a1"/>
+<text x="918.00" y="266.00" font-size="17" fill="#2757a1" font-weight="600" text-anchor="end">+0.0031</text>
+<text x="36.00" y="305.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">T-Base − Joint</text>
+<polyline fill="none" stroke="#ab4b18" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="301.20,299.00 438.90,299.00"/>
+<polyline fill="none" stroke="#ab4b18" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="301.20,294.00 301.20,304.00"/>
+<polyline fill="none" stroke="#ab4b18" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="438.90,294.00 438.90,304.00"/>
+<circle cx="368.19" cy="299.00" r="5.8" fill="#ab4b18"/>
+<text x="918.00" y="305.00" font-size="17" fill="#ab4b18" font-weight="600" text-anchor="end">-0.1788</text>
+<text x="36.00" y="344.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">T-Large − Joint</text>
+<polyline fill="none" stroke="#ab4b18" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="314.22,338.00 451.35,338.00"/>
+<polyline fill="none" stroke="#ab4b18" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="314.22,333.00 314.22,343.00"/>
+<polyline fill="none" stroke="#ab4b18" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round" points="451.35,333.00 451.35,343.00"/>
+<circle cx="379.47" cy="338.00" r="5.8" fill="#ab4b18"/>
+<text x="918.00" y="344.00" font-size="17" fill="#ab4b18" font-weight="600" text-anchor="end">-0.1718</text>
+<text x="36.00" y="400.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="start">每种材质训练一个种子。区间只描述本批材质内的空间采样波动。</text>
+</g>
+</svg>

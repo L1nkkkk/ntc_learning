@@ -1,6 +1,6 @@
 # LF2-003　续训和教师蒸馏能给 BC7 单链带来多少收益
 
-[Windows 本机执行单](AGENT_PROMPT.md) · [实验入口](run_lf2_003.py) · [数据与选型](plan003.py) · [联合量化](codec003.py) · [Godot 读回](study003.py) · [验收](verify003.py)
+[技术报告](REPORT.md) · [复算脚本](analysis/report003.py) · [Windows 本机执行单](AGENT_PROMPT.md) · [实验入口](run_lf2_003.py) · [数据与选型](plan003.py) · [联合量化](codec003.py) · [Godot 读回](study003.py) · [验收](verify003.py)
 
 **主要问题是大型教师能否让同一份 Shift XR2 学生在真实 BC7 编码后超过纯原图训练。** 同时复查 [LF2-002](../lf2_002/REPORT.md) 中 XR2 续训的浮点增益能留住多少，以及相对双链 B0 的差距。全部教师只参与离线编码。保留 EXP-026 的单链寻址、秩 2 差分头、BC7、FP16、尾图和 Shader。
 
