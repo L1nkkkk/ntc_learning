@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="把同一份 PBR 材质分别压进两条和一条特征链。拖动五组 Godot 渲染图，比较单链节省的字节和各个 LOD 的画质。">
+<title>神经纹理少存 20%，画质差在哪？ · LFNTC 2.0</title>
+<style>:root{color-scheme:light;--paper:#f8f7f3;--ink:#142f32;--quiet:#516364;--line:#d7ded9;--green:#006555;--rust:#9b4421;--sage:#e0efe8;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17.5px/1.92 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.012em;overflow-wrap:anywhere}
+::selection{background:#c9e3d9}a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--rust)}
+main,.mast,footer{width:min(1080px,calc(100% - 78px));margin:auto}
+.mast,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--quiet);padding:21px 0;border-bottom:1px solid #bdc9c3}
+.mast a,footer a{text-decoration:none}.identity{display:flex;align-items:center;gap:10px;font:bold 16px var(--mono);letter-spacing:.07em}
+nav{display:flex;gap:24px;font-size:14px}nav a{color:var(--ink)}
+header{max-width:950px;margin:48px auto 34px}h1,h2,h3{font-family:var(--serif);letter-spacing:-.022em;text-wrap:balance}h1{font-size:clamp(34px,4.7vw,57px);line-height:1.36;margin:10px 0 20px}h1 span{color:var(--green);white-space:nowrap}h2{font-size:clamp(25px,3vw,34px);line-height:1.45;margin:0 0 23px}
+h3{font-size:24px;margin:9px 0 20px}.tag,.num{font:600 13px/1.55 var(--mono);letter-spacing:.095em;color:var(--green);display:flex;gap:11px;align-items:center}
+.tag:before{content:"";background:var(--green);height:2px;width:28px}
+p{margin:0 0 1.1em}strong{font-weight:700;color:#003d34}header p{font-size:19px;line-height:1.8;max-width:850px;margin:.45em 0}
+section{width:min(748px,100%);margin:62px auto;scroll-margin-top:24px}.num{margin:0 0 12px}.num:after{content:"";height:1px;width:60px;background:#a3bbb0}
+.wide{width:min(926px,calc(100vw - 78px));margin:28px 50% 28px;transform:translateX(-50%)}
+figure{margin:0}figure svg,figure img{display:block;max-width:100%;height:auto}figure>svg{border:1px solid var(--line);width:100%}
+figure.graph{background:white;padding:3px;border:1px solid var(--line)}figure.graph>svg{border:0}.graph .tabs{margin:8px 14px 3px}
+.table{margin:24px 0 28px;overflow:auto;border-top:2px solid #1f5e54;border-bottom:1px solid #9eafa9}
+table{border-collapse:collapse;width:100%;font-size:15px;letter-spacing:0;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}thead{background:#eaf1ed}th{font-size:.93em}td:not(:first-child){white-space:nowrap}
+tr:last-child td{border-bottom:none}tbody tr:hover{background:#edf3ef}
+button,select,input{font:inherit;color:inherit;letter-spacing:0;line-height:1.42}button,select{border:1px solid #cbd5cf;background:#fff;border-radius:6px;padding:7px 11px;font-size:14px;cursor:pointer;min-height:35px;touch-action:manipulation}button:hover,select:hover{background:#edf4f0}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #d69242;outline-offset:3px}
+#gallery{width:100%;margin:25px auto 50px}
+.viewer{padding:16px 18px 14px;background:#fff;border:1px solid #c9d3cc;border-radius:12px;box-shadow:0 7px 23px #1d443508;font-size:14px;line-height:1.6}
+.line,.tools,.tabs,.specs,.modes,.hint,.options,.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.line,.tools,.hint,.specs{justify-content:space-between}.line{gap:12px;margin-bottom:12px}
+.tabs,.modes{gap:5px}.tabs button,.modes button{border-color:transparent;background:#edf1ef;font-weight:500}.tabs button[aria-pressed=true],.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.viewer select{font-weight:600;max-width:160px}.switch{font:19px/1 var(--mono);padding:4px 10px}
+.label{color:var(--quiet);font-size:13px}
+#stage{position:relative;aspect-ratio:16/9;isolation:isolate;overflow:hidden;background:#1b2a2c;touch-action:none;cursor:ew-resize;user-select:none;border-radius:5px}
+#stage canvas{display:block;width:100%;height:100%}
+#bar{position:absolute;top:0;bottom:0;left:50%;background:white;width:2px;margin-left:-1px;box-shadow:0 0 5px #0007;pointer-events:none}
+#bar:after{position:absolute;content:"‹  ›";white-space:pre;top:50%;left:50%;transform:translate(-50%,-50%);height:40px;width:40px;background:#fff;border-radius:50%;box-shadow:0 1px 8px #0004;text-align:center;font:700 23px/37px Arial;color:var(--ink)}
+#stage b{position:absolute;top:13px;font-size:13px;line-height:1.5;background:#0f2325de;color:white;border:1px solid #ffffff6b;border-radius:5px;padding:6px 11px;pointer-events:none;letter-spacing:.02em;max-width:47%}
+#leftTag{left:13px}#rightTag{right:13px}
+#msg{position:absolute;inset:0;background:#132e30db;display:grid;place-content:center;color:white;text-align:center;padding:15px}
+[hidden]{display:none!important}
+.tools{margin:12px 0 5px;gap:10px}.tools .modes,.tools .tabs{display:flex}
+.hint{font-size:13px;color:var(--quiet);margin:11px 1px 0}.hint span:nth-child(2){font:12px var(--mono)}
+.source{margin:14px auto;max-width:896px;line-height:1.72;font-size:14px;color:var(--quiet)}
+.source strong,.source a{font-weight:650}
+.specs{border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 13px;gap:8px}
+.specs strong{font-size:16px}.specs small{font-size:13px;color:#675d4b}
+.viewer.open{position:fixed;margin:0;z-index:12;inset:0;overflow:auto;background:#f8f7f3;display:flex;flex-direction:column;align-items:center;border:0;border-radius:0;padding:12px}
+.viewer.open .specs,.viewer.open .tools,.viewer.open .line,.viewer.open #stage,.viewer.open .hint{width:min(100%,max(550px,calc((100dvh - 225px)*16/9)));flex-shrink:0}
+body.frozen{overflow:hidden}
+.interact{background:#eaf2ed;border:1px solid #c9dcd0;border-radius:10px;padding:24px;margin:28px auto}
+.interact h3{font-size:22px;margin:0 0 5px}.interact p{color:var(--quiet);font-size:14px;margin:0 0 18px}
+#mix{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}#mix label{user-select:none;cursor:pointer;padding:12px 10px;background:#ffffffd6;border:1px solid #c2d4c9;border-radius:7px;font-size:15px;font-weight:600}
+#mix label:has(:checked){background:#fff;border:1px solid var(--green);color:var(--green)}
+input{accent-color:var(--green);cursor:pointer;width:16px;height:16px;vertical-align:middle;margin:0 5px 2px 0}
+#mix small{display:block;white-space:nowrap;font:13px var(--mono);color:#4e6964;margin-top:5px}
+#result{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 0;gap:9px}
+#result small{display:block;color:var(--quiet);font-size:13px}#result b{font:600 clamp(18px,3.4vw,27px)/1.6 var(--mono);color:#14534a;letter-spacing:-.04em}
+#track{height:8px;background:#c2d5cb;position:relative;margin-top:20px;border-radius:4px;overflow:hidden}#fill{height:100%;background:var(--green)}
+#sources{font-size:14px;line-height:1.86;color:var(--quiet);border-top:1px solid #acbdb5;padding-top:22px;margin-bottom:46px}
+ul{padding-left:1.2em}li{margin:0 0 14px}footer{border-top:1px solid var(--line);border-bottom:0;padding-bottom:45px}
+@media(max-width:950px){
+main,.mast,footer,.wide{width:calc(100% - 44px)}.wide{width:100%}
+.viewer{padding:11px}.viewer .line .options{margin-left:auto}.hint{font-size:12px}.tabs,.options,.modes{gap:4px}.viewer.open .hint{display:none}
+}
+@media(max-width:630px){
+body{font-size:16px;line-height:1.88}main,.mast,footer{width:calc(100% - 34px)}.mast{padding:16px 0}.identity{font-size:14px}nav{gap:14px;font-size:13px}nav a:last-child{display:none}
+header{margin-top:30px;margin-bottom:20px}header p{font-size:16px}h1{font-size:clamp(27px,7.1vw,35px);line-height:1.5;margin:9px 0 14px;text-wrap:balance}.tag,.num{font-size:11.5px}
+section{margin:45px auto}h2{margin-bottom:16px}.num{margin-bottom:7px}.viewer{margin:0 -9px;padding:8px;border-radius:8px}
+.specs{gap:0;padding:3px 0 8px;margin-bottom:8px}.specs strong{font-size:14px}.specs small{font-size:11px}.line{gap:8px;margin-bottom:8px}
+.viewer .tabs:not(#zoom){width:100%;justify-content:space-between;flex-wrap:nowrap}.viewer .tabs:not(#zoom) button{flex:1;padding:6px 1px;white-space:nowrap}
+.viewer .options{margin-left:0;display:grid;grid-template-columns:1fr auto 1fr;width:100%}select{min-width:0;width:100%;max-width:100%!important}
+button,select{font-size:13px;min-height:34px;padding:6px 7px}.modes button{font-size:12px}.tools{gap:6px}.source{font-size:13px}
+#stage b{top:6px;font-size:11px;padding:4px 7px;max-width:43%}#leftTag{left:6px}#rightTag{right:6px}#bar:after{height:32px;width:32px;font:600 19px/30px Arial}
+.hint{margin-top:8px}.hint span:nth-child(2){display:none}
+.table{margin:20px 0}table{font-size:13px;letter-spacing:-.25px}th,td{padding:9px 5px;line-height:1.5}th{font-size:12px}
+.interact{padding:16px 12px}#mix{grid-template-columns:1fr 1fr}#result{gap:2px}#result small{font-size:11px}#result b{font-size:16px}.interact h3{font-size:19px}
+.wide{width:calc(100vw - 18px)}figure.wide:not(.graph){overflow:auto}figure.wide:not(.graph) svg{min-width:625px}.graph .tabs{margin:3px 1px;flex-wrap:nowrap}.graph .tabs button{flex:1;white-space:nowrap;padding:4px 1px;font-size:12px}
+.graph>svg{width:100%}.graph{padding:2px}
+}
+@media(max-width:355px){.mast nav a:nth-child(2){display:none}#result b{font-size:14px}.tools{gap:5px}}
+@media (max-width:520px){h1 em{display:block}}h1 em{font-style:normal}
+#snapshot{display:flex;gap:3px 18px;justify-content:space-between;flex-wrap:wrap;font-variant-numeric:tabular-nums;font-size:13px;padding-top:6px;border-top:1px solid var(--line);margin-top:8px}#snapshot strong{font-weight:600}.viewer.open #snapshot{display:none}
+@media print{body{background:#fff;font-size:11pt}header{margin:10pt 0}h1{font-size:26pt}h2{font-size:17pt;break-after:avoid}p{orphans:3;widows:3}main,.mast,footer,.wide{width:100%}section{margin:20pt auto}nav,.tabs,.options,.tools,.hint,.interact{display:none}figure,.viewer,table{break-inside:avoid}.viewer{box-shadow:none}a{color:inherit;text-decoration:none}}
+.graph{padding:13px 12px}.graph p{font-size:14px;line-height:1.6;margin:3px 14px 6px}.graph .metric{color:var(--green);font-weight:600}.graph>.lead{font-size:16px;color:var(--ink);font-weight:600;margin-top:14px}
+@media(max-width:630px){.graph{padding:8px 4px}.graph p{font-size:12px;margin:8px 5px}.graph>.lead{font-size:13px}.graph button{font-size:12px}}
+</style>
+</head>
+<body id="top">
+<div class="mast"><a class="identity" href="#top"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 10L16 3L30 10L16 17Z" fill="#006555"/><path d="M2 16L16 23L30 16M2 22L16 29L30 22" stroke="#006555" stroke-width="2.6"/></svg> LFNTC 2.0</a>
+<nav><a href="#gallery">渲染对比</a><a href="#picks">材质选择</a><a href="#sources">数据来源</a></nav></div>
+<main>
+<header><div class="tag">GRAPHICS　/　LF2-004　·　神经纹理压缩</div>
+<h1>神经纹理少存 <span>20%</span>，<em>画质差在哪？</em></h1>
+
+<p>把 Sponza 中庭里的石雕换成单链神经纹理，可以省下 348,894 字节。把脚下的石板路换成单链，也能省下同样多的字节。两次替换的画质代价相差很大。石雕的跨尺度平均分只降了 <strong>0.009 dB</strong>，石板路却降了 <strong>1.330 dB</strong>。</p>
+<p>如果只能先换一套，我会选石雕。但要看清这个取舍，我们先得补上一个漏掉的对照。给双链和单链同样多的训练步数，谁会赢？</p>
+</header>
+<noscript>请将完整 HTML 文件保存到本地，使用启用 JavaScript 的浏览器打开，查看拖动对比、逐尺度曲线和材质组合。</noscript>
+<section id="gallery" aria-label="渲染图对比">
+<div class="viewer" id="viewer">
+<div class="specs"><strong>同机位渲染对比</strong><small>EXP-026  ·  3,000 步 · 续训前  ·  Godot Vulkan  ·  1440 × 810</small></div>
+<div class="line">
+<div class="tabs" id="cameras" aria-label="机位">
+<button data-v="weave" aria-pressed="true">红布</button><button data-v="floor">石板路</button><button data-v="crest">石雕</button><button data-v="atrium">中庭</button><button data-v="fabric">拱廊</button>
+</div>
+<div class="options">
+<select id="left" aria-label="左侧渲染方案"></select><button id="swap" class="switch" title="左右交换" aria-label="左右交换">⇄</button><select id="right" aria-label="右侧渲染方案"></select>
+</div></div>
+<div id="stage" role="slider" tabindex="0" aria-label="拖动左右比较渲染结果" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-describedby="how">
+<canvas id="render" width="1440" height="810">请用支持 Canvas 的浏览器打开。</canvas>
+<b id="leftTag">B0 1024</b><b id="rightTag">Shift XR2</b>
+<div id="bar"></div>
+<div id="msg" role="status">正在读取同机位渲染图…</div>
+</div>
+<div class="tools">
+<div class="tabs" id="zoom" aria-label="放大倍数"><button data-v="1" aria-pressed="true">1×</button><button data-v="2">2×</button><button data-v="4">4×</button><button data-v="8">8×</button></div>
+<div class="modes">
+<button id="mask" aria-pressed="false" title="压暗画面中未替换材质的部分">只看目标区</button><button id="diff" aria-pressed="false" title="两个画面的逐像素绝对差乘 8">差异 ×8</button>
+</div>
+<div class="modes"><button id="reset">复位</button><button id="expand" aria-pressed="false">大图</button></div>
+</div>
+<div id="snapshot"><span>本机位目标区 · 对原图的 PSNR</span><strong id="readout" aria-live="polite"></strong></div>
+<div class="hint"><span id="how">拖动分界线，或用键盘左右键。放大后可拖移画面。</span><span id="info"></span></div>
+<div class="hint"><span id="focus"></span><span id="coverage"></span></div>
+</div>
+<div class="source"><strong>画面版本</strong>　截图出自 <a href="https://github.com/L1nkkkk/ntc_learning/tree/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots">EXP-026</a>。下文 LF2-004 续训 6,000 步后的模型只有材质通道读回数据，尚无对应截图。目标区只含画面里换过的材质。此处 PSNR 比较渲染后的 RGB 像素，下文的 Q35 比较材质通道。差异图显示两侧 RGB 绝对差的 8 倍，亮处表示差异较大，无法说明哪边更准确。</div>
+</section>
+<section id="layers"><div class="num">01　MIP CHAINS</div><h2>少一条 Mip 链，八个特征从哪来？</h2>
+
+<p>游戏里，一块地砖通常有多张贴图。底色决定它的花纹，法线控制光照细节，粗糙度影响高光。我们把这些属性连同金属度和环境光遮蔽，一共九个通道，压进几张存放特征的纹理。渲染时，着色器采到特征，再用一小组权重还原材质。</p>
+<p>相机后退，一块地砖逐渐缩到屏幕上几个像素。为了让细纹在远处保持稳定，渲染器会用到逐级缩小的纹理。每一级叫一个 Mip，整套叫 Mip 链。LOD 描述当前需要的细节尺度。比如 LOD 1.5 对应第 1 级和第 2 级之间的过渡。</p>
+<p>我们的双链基线 <strong>B0</strong> 有一条从 1024² 开始的主链，还有一条从 512² 开始的辅链。每条链提供四个特征，合起来八个。<strong>Shift XR2</strong> 保留 1024² 主链，从同一条链的两个层级凑齐八个特征。两者都用显卡可直接采样的 BC7 格式。</p>
+<figure class="wide" aria-label="整数 LOD 特征布局"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 414" width="960" height="414">
+<title>同一个 LOD 2，八个输入特征来自哪里？</title><desc>每个色块是一层四通道特征。数字为网格边长，方格大小不代表存储量。</desc>
+<rect width="960" height="414" fill="#fff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="36.00" y="44.00" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">同一个 LOD 2，八个输入特征来自哪里？</text>
+<text x="36.00" y="76.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="start">每个色块是一层四通道特征。数字为网格边长，方格大小不代表存储量。</text>
+<rect x="431.00" y="96.00" width="114.00" height="267.00" fill="#f8f2de"/>
+<text x="248.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 0</text>
+<text x="368.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 1</text>
+<text x="488.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 2</text>
+<text x="608.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 3</text>
+<text x="728.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 4</text>
+<text x="848.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 5</text>
+<text x="38.00" y="169.00" font-size="20" fill="#2757a1" font-weight="700" text-anchor="start">双链 B0</text>
+<text x="38.00" y="194.00" font-size="15" fill="#4e6474" font-weight="400" text-anchor="start">主链 A · 辅链 B</text>
+<text x="38.00" y="305.00" font-size="20" fill="#00796c" font-weight="700" text-anchor="start">单链 XR2</text>
+<text x="38.00" y="330.00" font-size="15" fill="#4e6474" font-weight="400" text-anchor="start">特征链 F</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="38.00,241.00 923.00,241.00"/>
+<rect x="197.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="248.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A0  1024</text>
+<rect x="197.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="248.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B0  512</text>
+<rect x="197.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="248.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F0  1024</text>
+<rect x="197.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="248.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F1  512</text>
+<rect x="317.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="368.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A1  512</text>
+<rect x="317.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="368.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B0  512</text>
+<rect x="317.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="368.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F0  1024</text>
+<rect x="317.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="368.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F1  512</text>
+<rect x="437.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="488.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A2  256</text>
+<rect x="437.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="488.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B1  256</text>
+<rect x="437.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="488.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F2  256</text>
+<rect x="437.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="488.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F1  512</text>
+<rect x="557.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="608.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A3  128</text>
+<rect x="557.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="608.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B2  128</text>
+<rect x="557.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="608.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F2  256</text>
+<rect x="557.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="608.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F3  128</text>
+<rect x="677.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="728.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A4  64</text>
+<rect x="677.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="728.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B3  64</text>
+<rect x="677.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="728.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F4  64</text>
+<rect x="677.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="728.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F3  128</text>
+<rect x="797.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="848.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A5  32</text>
+<rect x="797.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="848.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B4  32</text>
+<rect x="797.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="848.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F4  64</text>
+<rect x="797.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="848.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F5  32</text>
+<text x="38.00" y="389.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">B0 在 LOD 2 读两张独立的 256² 网格。XR2 取 F2 和 F1，并在相邻 LOD 复用它们。</text>
+</g>
+</svg>
+</figure>
+<p>看图中 LOD 2 这一列。B0 能为它单独存两张 256² 的特征图。XR2 读取一张 256² 和一张 512² 的特征图，前者还服务 LOD 3，后者还服务 LOD 1。一份特征要兼顾几个尺度，解码器就需要知道当前在读哪一级。</p>
+<p>XR2 让 LOD 1 和 2 共用一套基础权重，再用一个秩为 2 的修正项区分它们。这个修正先把八维输入投影到两个数，再映回九个输出通道。LOD 3 和 4 也这样配对。代价是解码参数从 162 字节增至 820 字节。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>每套 1K 材质</th>
+<th style="text-align: right;">完整双链 B0</th>
+<th style="text-align: right;">单链 XR2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BC7 主链</td>
+<td style="text-align: right;">1,398,128 B</td>
+<td style="text-align: right;">1,398,128 B</td>
+</tr>
+<tr class="even">
+<td>BC7 辅链</td>
+<td style="text-align: right;">349,552 B</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr class="odd">
+<td>FP16 解码参数</td>
+<td style="text-align: right;">162 B</td>
+<td style="text-align: right;">820 B</td>
+</tr>
+<tr class="even">
+<td>Mip 6 起的尾图</td>
+<td style="text-align: right;">8,184 B</td>
+<td style="text-align: right;">8,184 B</td>
+</tr>
+<tr class="odd">
+<td><strong>总计</strong></td>
+<td style="text-align: right;"><strong>1,756,026 B</strong></td>
+<td style="text-align: right;"><strong>1,407,132 B</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>去掉辅链省下 349,552 字节，增加解码参数花掉 658 字节，净省 <strong>19.87%</strong>。一千套相同规格的材质约省 333 MiB。这里算的是部署文件中的材质数据。实际显存还取决于资源对齐、驻留和流送，单链也仍然需要多次采样。</p>
+</section>
+<section id="training"><div class="num">02　TRAINING</div><h2>我们差点高估了单链</h2>
+
+<p>第一轮看到的数字很漂亮。单链省了近两成空间，平均画质还比双链高 <strong>1.197 dB</strong>。</p>
+<p>有个问题改变了结论。单链已经多看了 6,000 步原图，双链只完成了最初 3,000 步训练。<strong>如果也让双链接着学呢？</strong></p>
+<p>这里先说明我们怎么打分。每份模型在 4,096 个纹理坐标上取样，比较还原的九个通道与原图的误差，再转成 PSNR，分数越高越好。从 LOD 0 到 5，每隔 1/8 测一次。去掉六个整数端点，剩下 35 个过渡位置的 dB 均值叫 <strong>Q35</strong>。这样可以单独观察相机移动时需要的中间尺度。它不包含 LOD 0，也不能直接衡量人眼能否分辨两幅画面。</p>
+<p>我们先复现旧双链，四套材质的模型和读回结果都逐字节相同。接下来固定常规 BC7 选块流程，在同一批原图上给双方相同的续训预算。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>追加原图训练</th>
+<th style="text-align: right;">B0 的 Q35</th>
+<th style="text-align: right;">XR2 的 Q35</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 步</td>
+<td style="text-align: right;">43.076</td>
+<td style="text-align: right;">42.606</td>
+</tr>
+<tr class="even">
+<td>1,500 步</td>
+<td style="text-align: right;">44.344</td>
+<td style="text-align: right;">43.781</td>
+</tr>
+<tr class="odd">
+<td>3,000 步</td>
+<td style="text-align: right;">44.720</td>
+<td style="text-align: right;">43.981</td>
+</tr>
+<tr class="even">
+<td>6,000 步</td>
+<td style="text-align: right;"><strong>44.871</strong></td>
+<td style="text-align: right;"><strong>43.991</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>双链提高了 <strong>1.795 dB</strong>，单链提高了 <strong>1.385 dB</strong>。尤其是最后 3,000 步，双链仍有 0.151 dB 的收益，单链只提高了 0.010 dB。续训时我们也改变了采样、训练目标和学习率，因此这些增益对应整套续训方法。</p>
+<p>把两边的训练进度拉齐后，还要决定怎么把浮点特征压进 BC7。我们试了固定解码头的 Base，以及同时更新码值和解码头、刷新采样位置的 Joint。两者都可以通过 ALC 逐层挑选编码结果，最后固定码块再拟合解码头。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>对照方式</th>
+<th style="text-align: right;">B0</th>
+<th style="text-align: right;">XR2</th>
+<th style="text-align: right;">单链相对双链</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>预先约定，双方 Joint + ALC</td>
+<td style="text-align: right;">44.930</td>
+<td style="text-align: right;">44.273</td>
+<td style="text-align: right;">−0.657 dB</td>
+</tr>
+<tr class="even">
+<td>各自选较优配方，B0 用 Base + ALC，XR2 用 Joint + ALC</td>
+<td style="text-align: right;">45.024</td>
+<td style="text-align: right;">44.273</td>
+<td style="text-align: right;"><strong>−0.751 dB</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>联合量化让单链多拿了 0.144 dB，完整双链却少了 0.094 dB。四套材质上的变化方向都一致。下文讨论部署选择时，我们让每种架构使用各自表现更好的配方。</p>
+</section>
+<section id="distance"><div class="num">03　LEVEL OF DETAIL</div><h2>相机退后几步，差距在哪里最大？</h2>
+
+<figure class="wide graph" aria-label="各材质逐尺度差值">
+<div class="tabs" id="chartTabs"><button data-v="mean">均值</button><button data-v="crest">石雕</button><button data-v="weave">红布</button><button data-v="column">立柱</button><button data-v="floor">石板路</button></div>
+<p class="lead">单链 XR2 减完整双链 B0 · PSNR 差值 (dB)</p>
+<p>各自使用较优配方。正值表示单链领先，阴影标出 LOD 1 至 3。</p>
+<svg id="curve" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="逐尺度 PSNR 差值折线图"></svg>
+<p class="metric" id="curveInfo" aria-live="polite"></p>
+</figure>
+<p>回到四套材质的均值。只看最近的 LOD 0，单链高出 <strong>0.162 dB</strong>，法线角误差的第 95 百分位也很接近。把尺度移到 LOD 1.75，单链却低了 <strong>1.521 dB</strong>。只截一张贴近地面的图，很容易漏掉这个变化。</p>
+<p>LOD 1 到 3 之间的 14 个非整数位置，单链平均低 1.200 dB。它们占评分点的 40%，贡献了 <strong>63.9%</strong> 的总分差。若按双方都用 Joint 的预定对照计算，这个比例是 71.4%。这两个比例描述的是测试点，游戏画面里各个 LOD 出现的频率需要另测。</p>
+<p>我们还查了量化前的浮点模型。在验证集的 LOD 2，完整双链已经高出 9.443 dB，经过第一轮快速 BC7 编码后，差距缩至 2.050 dB。中段问题在压缩成 BC7 之前就存在。前面那张图说明了两种架构如何共享特征，要确定共享方式贡献了多少误差，还需要单独控制解码头和训练过程。</p>
+</section>
+<section id="budgeting"><div class="num">04　STORAGE</div><h2>如果只有 1.4 MB，怎么分？</h2>
+
+<p>这个问题又改变了一次选择。保留完整的双链要用 1.756 MB。若预算只能容纳约 1.4 MB，可以把双链的主网格缩到 913²、辅网格缩到 456²，也可以用 XR2 保留完整的 1024² 主网格。两种方案都从同一份 1024² 原图训练。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>相近字节预算，双方 Joint + ALC</th>
+<th style="text-align: right;">部署字节</th>
+<th style="text-align: right;">Q35</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B0 913</td>
+<td style="text-align: right;">1,403,626</td>
+<td style="text-align: right;">41.382</td>
+</tr>
+<tr class="even">
+<td>XR2 1024</td>
+<td style="text-align: right;">1,407,132</td>
+<td style="text-align: right;"><strong>44.273</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>多花 <strong>3,506 字节</strong>，单链高出 <strong>2.891 dB</strong>。四套材质各测 41 个尺度，单链在 164 个点上全部领先。按 35 个内点的线性均方误差计算，单链低了 46.68%。</p>
+<p>对这批素材，我会优先保住主网格的分辨率。缩小两条链还改变了特征网格与原图的采样位置关系，这组实验只能评价当前这套 913² 方案。</p>
+</section>
+<section id="picks"><div class="num">05　MATERIALS</div><h2>我会先把哪套材质改成单链？</h2>
+
+<p>每换一套，省下的字节相同。我们用验证集的 Q35 损失从小到大排列四套材质，再读出对应的留出成绩。下表用各自较优配方，负值表示单链的分数更低。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>材质</th>
+<th style="text-align: right;">完整 B0</th>
+<th style="text-align: right;">XR2</th>
+<th style="text-align: right;">Q35 变化</th>
+<th style="text-align: right;">只看 LOD 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>石雕</td>
+<td style="text-align: right;">42.527</td>
+<td style="text-align: right;">42.518</td>
+<td style="text-align: right;">−0.009</td>
+<td style="text-align: right;">+0.198</td>
+</tr>
+<tr class="even">
+<td>红布</td>
+<td style="text-align: right;">42.857</td>
+<td style="text-align: right;">42.127</td>
+<td style="text-align: right;">−0.730</td>
+<td style="text-align: right;">−2.623</td>
+</tr>
+<tr class="odd">
+<td>立柱</td>
+<td style="text-align: right;">45.416</td>
+<td style="text-align: right;">44.480</td>
+<td style="text-align: right;">−0.935</td>
+<td style="text-align: right;">−1.110</td>
+</tr>
+<tr class="even">
+<td>石板路</td>
+<td style="text-align: right;">49.297</td>
+<td style="text-align: right;">47.967</td>
+<td style="text-align: right;">−1.330</td>
+<td style="text-align: right;">−2.308</td>
+</tr>
+</tbody>
+</table></div>
+<p>石雕的 Q35 差值区间跨过零，两者在这批测试点上很接近。红布值得多看一眼。按平均分它排第二，单看 LOD 2，它的损失却是四套中最大的。假如玩家经常在这个尺度看到帷幔，我会先留住红布的双链。</p>
+<p>我们把已经测过的模型按材质组合，算了一笔总账。四套都用完整双链时是 7,024,104 字节。只换石雕和红布，合计 <strong>6,326,316 字节</strong>，省 <strong>9.93%</strong>，四套平均 Q35 降 <strong>0.185 dB</strong>。若换成石雕和立柱，省下的字节完全一样，平均损失约 <strong>0.236 dB</strong>，却避开了红布在 LOD 2 的大幅下降。</p>
+<aside class="interact" aria-label="材质分配计算">
+<h3>把哪些材质换成单链？</h3>
+<p>勾选的材质用 XR2，其他保留完整 B0。以四套双链为基准，按材质等权。</p>
+<div id="mix">
+<label><input type="checkbox" value="crest" checked>石雕<small>−0.009 dB</small></label>
+<label><input type="checkbox" value="weave" checked>红布<small>−0.730 dB</small></label>
+<label><input type="checkbox" value="column">立柱<small>−0.935 dB</small></label>
+<label><input type="checkbox" value="floor">石板路<small>−1.330 dB</small></label>
+</div>
+<div id="result" role="status" aria-live="polite">
+<div><small>模型总量 (MB)</small><b id="size">6.326</b></div>
+<div><small>节省存储</small><b id="saving">9.93%</b></div>
+<div><small>平均 Q35 变化</small><b id="delta">−0.185 dB</b></div>
+</div>
+<div id="track"><div id="fill"></div></div>
+<div class="hint" id="budget"></div>
+</aside>
+<p>这是实验完成后的组合计算。它假设每套材质权重相同，没有测量混用两种着色器的运行成本。真实项目里，我会先看哪些材质占据了屏幕、玩家通常从多远看它，再决定把空间留给谁。</p>
+<p><strong>如果每套只能花约 1.4 MB，我会选 XR2。预算宽裕时，我会先保留石板路的完整双链。</strong> 要判断这次改动能否进游戏，还要拿续训后的模型走同一条相机路线，检查移动中的闪烁、高光与 GPU 帧时间。</p>
+</section>
+<section id="sources">
+<h3 id="数据与复核">数据与复核</h3>
+<ul>
+<li><strong>实验范围</strong>　Sponza 四套 1024² 材质，训练种子 0。RTX 5060 Ti、Godot 4.7.2、Vulkan。80 份新增双链模型配对 40 份历史单链模型。双方按训练步数和采样预算对照，训练实现不同，不能推导等耗时收益。</li>
+<li><strong>不确定性</strong>　每套材质按 16 × 16 个空间区域配对重采样 2,000 次。用各自较优配方时，单链相对完整双链的 Q35 差值的 95% 区间为 −0.838 至 −0.660 dB。区间反映本组材质内的采样波动，不能覆盖新材质和新训练种子。差值使用未舍入数据。</li>
+<li><strong>原始记录</strong>　<a href="https://github.com/L1nkkkk/ntc_learning/blob/052d706cf1005e59c7ef25ac73ed8b53e900d78a/lfntc2/lf2_004/REPORT.md">LF2-004 技术报告</a> · <a href="https://github.com/L1nkkkk/ntc_learning/blob/052d706cf1005e59c7ef25ac73ed8b53e900d78a/lfntc2/lf2_004/analysis/paired.csv">配对区间</a> · <a href="https://github.com/L1nkkkk/ntc_learning/blob/db4882dc85ece59e9d421869b5a6028067cf3a74/lfntc2/lf2_003/REPORT.md">单链训练</a> · <a href="https://github.com/L1nkkkk/ntc_learning/blob/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/plan26.py#L18-L61">特征布局</a> · <a href="https://github.com/L1nkkkk/ntc_learning/blob/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/fit26.py#L19-L39">解码头</a></li>
+<li><strong>本文复算</strong>　<a href="https://github.com/L1nkkkk/ntc_learning/blob/lfntc2/lfntc2/lf2_004/article/mixes.csv">四材质的 16 种组合</a> · <a href="https://github.com/L1nkkkk/ntc_learning/blob/lfntc2/lfntc2/lf2_004/article/curves.csv">逐尺度数值</a> · <a href="https://github.com/L1nkkkk/ntc_learning/blob/lfntc2/lfntc2/lf2_004/article/derive.py">从原始归档生成图表的脚本</a></li>
+<li><strong>渲染与署名</strong>　<a href="https://github.com/L1nkkkk/ntc_learning/tree/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots">EXP-026 原始静帧</a> · <a href="https://github.com/L1nkkkk/ntc_learning/blob/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/analysis/views.csv">同机位渲染数据</a>。Sponza © 2016 Crytek。Marko Dabrovic、Frank Meinl、Alexandre Pestana。<a href="https://github.com/L1nkkkk/ntc_learning/blob/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/CREDITS.md">场景来源与许可</a></li>
+</ul>
+</section>
+
+</main>
+<footer><a href="https://github.com/L1nkkkk/ntc_learning/tree/lfntc2/lfntc2/lf2_004">LFNTC 2.0　/　LF2-004</a><a href="#top">返回开头 ↑</a></footer>
+<script id="figdata" type="application/json">{"offline":false,"scores":{"weave":[0.1537222810000003,0.05181023899999815,-0.09770881600000081,-0.2859755679999978,-0.5228791360000002,-0.7909227270000017,-1.0530179909999973,-1.2383806180000008,-1.3140816519999987,-1.591379431,-1.6936304310000025,-1.843431790000004,-2.057027817000005,-2.317536271999998,-2.545183063000003,-2.654344420000001,-2.6225930700000006,-2.631771888000003,-2.567269316000001,-2.379841077000002,-2.001673577999995,-1.392212342999997,-0.6847962260000031,-0.10545177299999864,0.15141408200000228,0.2312716039999998,0.2486390740000033,0.18554721900000004,0.027149158000000284,-0.16300923000000012,-0.31021552600000035,-0.42629286500000063,-0.46486766400000334,-0.4497334550000005,-0.2639125930000006,0.14878886699999327,0.7180712460000009,1.297939092,1.6970349890000023,1.913362890000002,1.983648144],"floor":[-0.15141631400000222,-0.3564564700000048,-0.582109422000002,-0.8213117940000032,-1.066257905999997,-1.288144746999997,-1.4528037149999946,-1.5333621230000034,-1.4772798490000056,-1.5744483419999966,-1.636841308000001,-1.7429686330000038,-1.8898935269999981,-2.0679157810000035,-2.224869067,-2.300107410999999,-2.307569837999999,-2.290092698999999,-2.2213383019999995,-2.071253038000002,-1.8177036039999948,-1.4727931099999978,-1.0979866670000007,-0.8307798820000016,-0.7263523359999979,-0.7078680819999974,-0.7291605679999975,-0.8128664840000042,-0.9594057640000031,-1.1536714400000037,-1.3267367680000035,-1.4428645610000004,-1.4977435549999996,-1.5145495499999981,-1.4737164870000043,-1.3457239330000021,-1.1169584720000003,-0.8181061780000007,-0.5214079149999975,-0.296021666999998,-0.15131653899999975],"column":[0.2677671929999974,0.1915219330000042,0.04870508300000154,-0.1847676549999946,-0.5011319840000041,-0.8888334730000054,-1.2916009619999969,-1.6443930050000048,-1.8997249330000017,-1.8780112450000033,-1.8209689540000014,-1.7074092869999973,-1.5313547070000055,-1.3303366829999987,-1.1794595809999961,-1.1156306040000032,-1.110127564999999,-1.1413645080000023,-1.1015958039999987,-0.9521918340000042,-0.6784455410000021,-0.31993333199999796,0.009719584999999142,0.23924877199999628,0.36593907099999967,0.30908158799999796,0.09154574799999438,-0.3135608450000049,-0.8206185270000006,-1.2527711549999978,-1.525602450000001,-1.6429807720000014,-1.6627086489999954,-1.5691335570000007,-1.442166039,-1.2928559949999965,-1.1654631319999993,-1.0936336170000018,-1.099495508000004,-1.1374585710000034,-1.201973676999998],"crest":[0.3776515910000029,0.39523484100000417,0.3971245230000022,0.39166959599999984,0.36734813000000344,0.3345145579999951,0.29166074600000513,0.24415556900000013,0.19059362700000548,-0.0036587220000043885,-0.19813645700000393,-0.32926691799999475,-0.35594941499999777,-0.2808668759999975,-0.13510218000000407,0.02708801400000027,0.1975369029999996,0.11363349099999454,-0.014766242999996848,-0.1136833779999975,-0.11716247700000082,-0.01691570999999925,0.1366856409999997,0.3007329220000017,0.4471710299999998,0.3590256620000005,0.21680456100000356,0.0587118569999987,-0.04337608299999829,-0.050372854000002576,0.016827413000001457,0.11366391299999634,0.21626486499999942,0.058656896999998764,-0.10977785800000106,-0.29293330100000503,-0.43321017499999925,-0.519591896999998,-0.5449505790000018,-0.567285659999996,-0.5689217979999981],"mean":[0.1619311877499996,0.07052763575000043,-0.05849715799999977,-0.22509635524999894,-0.4307302239999995,-0.6583465972500022,-0.8764404804999959,-1.0429950442500022,-1.1251232017500001,-1.261874435000001,-1.3373942875000022,-1.405769157,-1.4585563665000016,-1.4991639029999995,-1.521153472750001,-1.5107486052500008,-1.4606883924999998,-1.4873989010000024,-1.476242416249999,-1.3792423317500013,-1.1537462999999981,-0.800463623749998,-0.40909441675000124,-0.09906249025000058,0.059542961750000956,0.04787769300000022,-0.04304279624999907,-0.22054206325000258,-0.4490628040000004,-0.654956169750001,-0.7864318327500008,-0.8496185712500015,-0.8522637507499997,-0.8686899162500001,-0.8223932442500015,-0.6956810905000026,-0.4993901332499995,-0.28334815000000013,-0.11720475325000024,-0.021850751999998863,0.015359032500001035]},"mixes":{"none":{"count":0.0,"by_validation":1.0,"bytes":7024104.0,"saved_pct":0.0,"validation_q35":45.026361643,"delta_q35":0.0,"q35":45.024235083,"lod0":38.991593456,"lod2":43.648951723,"mid14":45.273742413,"far14":46.762259446,"normal_p95":5.816551566},"crest":{"count":1.0,"by_validation":1.0,"bytes":6675210.0,"saved_pct":4.967096159,"validation_q35":45.019524105,"delta_q35":-0.002167632,"q35":45.022067451,"lod0":39.086006353,"lod2":43.698335949,"mid14":45.256110836,"far14":46.731227159,"normal_p95":5.76608789},"weave":{"count":1.0,"by_validation":0.0,"bytes":6675210.0,"saved_pct":4.967096159,"validation_q35":44.845494449,"delta_q35":-0.182485597,"q35":44.841749486,"lod0":39.030024026,"lod2":42.993303456,"mid14":44.801143316,"far14":46.848949455,"normal_p95":5.901656985},"column":{"count":1.0,"by_validation":0.0,"bytes":6675210.0,"saved_pct":4.967096159,"validation_q35":44.805673877,"delta_q35":-0.233809619,"q35":44.790425464,"lod0":39.058535254,"lod2":43.371419832,"mid14":45.014675739,"far14":46.513061003,"normal_p95":5.795713186},"floor":{"count":1.0,"by_validation":0.0,"bytes":6675210.0,"saved_pct":4.967096159,"validation_q35":44.686307627,"delta_q35":-0.332560682,"q35":44.691674401,"lod0":38.953739377,"lod2":43.072059264,"mid14":44.823046138,"far14":46.508347698,"normal_p95":5.807550669},"crest+weave":{"count":2.0,"by_validation":1.0,"bytes":6326316.0,"saved_pct":9.934192318,"validation_q35":44.838656911,"delta_q35":-0.184653229,"q35":44.839581854,"lod0":39.124436924,"lod2":43.042687682,"mid14":44.783511739,"far14":46.817917167,"normal_p95":5.851193309},"crest+column":{"count":2.0,"by_validation":0.0,"bytes":6326316.0,"saved_pct":9.934192318,"validation_q35":44.798836339,"delta_q35":-0.23597725,"q35":44.788257832,"lod0":39.152948152,"lod2":43.420804058,"mid14":44.997044162,"far14":46.482028715,"normal_p95":5.74524951},"crest+floor":{"count":2.0,"by_validation":0.0,"bytes":6326316.0,"saved_pct":9.934192318,"validation_q35":44.679470089,"delta_q35":-0.334728313,"q35":44.689506769,"lod0":39.048152275,"lod2":43.12144349,"mid14":44.805414561,"far14":46.477315411,"normal_p95":5.757086992},"weave+column":{"count":2.0,"by_validation":0.0,"bytes":6326316.0,"saved_pct":9.934192318,"validation_q35":44.624806684,"delta_q35":-0.416295216,"q35":44.607939867,"lod0":39.096965824,"lod2":42.715771565,"mid14":44.542076642,"far14":46.599751011,"normal_p95":5.880818605},"weave+floor":{"count":2.0,"by_validation":0.0,"bytes":6326316.0,"saved_pct":9.934192318,"validation_q35":44.505440434,"delta_q35":-0.515046279,"q35":44.509188804,"lod0":38.992169948,"lod2":42.416410997,"mid14":44.350447041,"far14":46.595037707,"normal_p95":5.892656088},"column+floor":{"count":2.0,"by_validation":0.0,"bytes":6326316.0,"saved_pct":9.934192318,"validation_q35":44.465619862,"delta_q35":-0.5663703,"q35":44.457864783,"lod0":39.020681175,"lod2":42.794527373,"mid14":44.563979465,"far14":46.259149255,"normal_p95":5.786712289},"crest+weave+column":{"count":3.0,"by_validation":1.0,"bytes":5977422.0,"saved_pct":14.901288478,"validation_q35":44.617969146,"delta_q35":-0.418462847,"q35":44.605772235,"lod0":39.191378722,"lod2":42.765155791,"mid14":44.524445065,"far14":46.568718724,"normal_p95":5.830354929},"crest+weave+floor":{"count":3.0,"by_validation":0.0,"bytes":5977422.0,"saved_pct":14.901288478,"validation_q35":44.498602896,"delta_q35":-0.51721391,"q35":44.507021173,"lod0":39.086582845,"lod2":42.465795222,"mid14":44.332815464,"far14":46.564005419,"normal_p95":5.842192411},"crest+column+floor":{"count":3.0,"by_validation":0.0,"bytes":5977422.0,"saved_pct":14.901288478,"validation_q35":44.458782324,"delta_q35":-0.568537932,"q35":44.455697151,"lod0":39.115094073,"lod2":42.843911598,"mid14":44.546347888,"far14":46.228116967,"normal_p95":5.736248612},"weave+column+floor":{"count":3.0,"by_validation":0.0,"bytes":5977422.0,"saved_pct":14.901288478,"validation_q35":44.284752668,"delta_q35":-0.748855897,"q35":44.275379186,"lod0":39.059111746,"lod2":42.138879105,"mid14":44.091380368,"far14":46.345839263,"normal_p95":5.871817708},"crest+weave+column+floor":{"count":4.0,"by_validation":1.0,"bytes":5628528.0,"saved_pct":19.868384637,"validation_q35":44.27791513,"delta_q35":-0.751023529,"q35":44.273211554,"lod0":39.153524644,"lod2":42.188263331,"mid14":44.073748791,"far14":46.314806976,"normal_p95":5.821354032}},"frames":{"atrium":{"reference":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/atrium/reference.png","b0_full":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/atrium/b0_full.png","shift_xr2":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/atrium/shift_xr2.png","b0_matched":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/atrium/b0_matched.png","mask":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/atrium/mask.png"},"weave":{"reference":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/weave/reference.png","b0_full":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/weave/b0_full.png","shift_xr2":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/weave/shift_xr2.png","b0_matched":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/weave/b0_matched.png","mask":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/weave/mask.png"},"fabric":{"reference":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/fabric/reference.png","b0_full":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/fabric/b0_full.png","shift_xr2":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/fabric/shift_xr2.png","b0_matched":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/fabric/b0_matched.png","mask":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/fabric/mask.png"},"crest":{"reference":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/crest/reference.png","b0_full":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/crest/b0_full.png","shift_xr2":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/crest/shift_xr2.png","b0_matched":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/crest/b0_matched.png","mask":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/crest/mask.png"},"floor":{"reference":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/floor/reference.png","b0_full":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/floor/b0_full.png","shift_xr2":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/floor/shift_xr2.png","b0_matched":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/floor/b0_matched.png","mask":"https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/floor/mask.png"}},"roi":{"atrium":32.86222565,"weave":43.59593621,"fabric":6.37920096,"crest":38.38323045,"floor":68.00102881},"rgb":{"atrium":{"b0_full":36.47203727,"b0_matched":33.5852371,"shift_xr2":36.02881314},"weave":{"b0_full":34.64151658,"b0_matched":31.39669859,"shift_xr2":34.58739225},"fabric":{"b0_full":39.10434923,"b0_matched":35.83892288,"shift_xr2":37.34818401},"crest":{"b0_full":36.31597719,"b0_matched":36.38438275,"shift_xr2":37.02843457},"floor":{"b0_full":40.01959661,"b0_matched":37.08738429,"shift_xr2":39.50060622}}}</script>
+<script>
+'use strict';
+const $ = s => document.getElementById(s);
+const DATA = JSON.parse($('figdata').textContent);
+const {scores,mixes,frames} = DATA;
+const clamp=(a,b,c)=>Math.min(c,Math.max(b,a));
+const dims=[1440,810], [W,H]=dims;
+const scenes = {
+  weave:['红布',0.126,0.732,'看左下角金线和折痕两侧的织纹。'],
+  floor:['石板路',0.51,0.72,'看石板接缝，沿接缝向远处观察。'],
+  crest:['石雕',0.5,0.5,'看浮雕涡卷的轮廓和凹槽阴影。'],
+  atrium:['中庭',0.51,0.615,'看中庭尽头的石雕和近处红布。'],
+  fabric:['拱廊',0.47,0.54,'这个机位目标区较小，可先点「只看目标区」。']
+};
+const names={reference:'原图参考',b0_full:'B0 1024',b0_matched:'B0 913',shift_xr2:'Shift XR2'};
+const stage=$('stage'),can=$('render'),pen=can.getContext('2d',{alpha:false});
+let scene='weave',zoom=1,split=.50,cx=.5,cy=.5,dim=false,diff=false,active=false,pair=null,token=0,drag=null;
+const layers=new Map();
+function layer(){
+  const c=document.createElement('canvas');c.width=W;c.height=H;return c;
+}
+async function png(src){
+  const img=new Image(); if(!src.startsWith('data:')) img.crossOrigin='anonymous';
+  img.src=src; await img.decode();
+  if(img.naturalWidth!==W||img.naturalHeight!==H)throw Error('Wrong image dimensions');
+  const c=layer();c.getContext('2d').drawImage(img,0,0);return c;
+}
+function raw(c){return c.getContext('2d').getImageData(0,0,W,H)}
+async function unpack(s,k){
+  const packed=frames[s][k];
+  if(!packed.startsWith('z:')) return png(packed);
+  const base=await load(s,'reference');
+  const bin=Uint8Array.from(atob(packed.slice(2)),v=>v.charCodeAt(0));
+  const buf=new Response(bin).body.pipeThrough(new DecompressionStream('deflate'));
+  const bytes=new Uint8Array(await new Response(buf).arrayBuffer());
+  if(bytes.length!==W*H*3)throw Error('Truncated frame');
+  const im=raw(base),p=im.data;
+  for(let i=0,j=0;i<p.length;i+=4){
+    p[i]=(p[i]+bytes[j++])&255;p[i+1]=(p[i+1]+bytes[j++])&255;p[i+2]=(p[i+2]+bytes[j++])&255;
+  }
+  const c=layer();c.getContext('2d').putImageData(im,0,0);return c;
+}
+function load(s,k){
+  const key=s+'/'+k;
+  if(!layers.has(key))layers.set(key,unpack(s,k).catch(e=>{layers.delete(key);throw e}));
+  return layers.get(key);
+}
+function buttons(id,v){for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.v===String(v)))}
+function flags(){
+  $('mask').setAttribute('aria-pressed',String(dim));$('diff').setAttribute('aria-pressed',String(diff));
+  buttons('zoom',zoom);buttons('cameras',scene);
+}
+function position(reset=false) {
+  if(reset){cx=scenes[scene][1];cy=scenes[scene][2]}
+  cx=clamp(cx,.5/zoom,1-.5/zoom);cy=clamp(cy,.5/zoom,1-.5/zoom);
+}
+function prepare(){
+  if(!pair)return;
+  const [a,b,m]=pair.original;
+  if(diff&&!pair.diff){
+    const data=raw(a),y=raw(b).data,x=data.data;
+    for(let i=0;i<x.length;i+=4)for(let c=0;c<3;c++)x[i+c]=8*Math.abs(x[i+c]-y[i+c]);
+    pair.diff=layer();pair.diff.getContext('2d').putImageData(data,0,0)
+  }
+  if(dim&&!pair.shade){
+    const data=raw(m),x=data.data;
+    for(let i=0;i<x.length;i+=4){x[i+3]=x[i]||x[i+1]||x[i+2]?0:212;x[i]=7;x[i+1]=13;x[i+2]=18}
+    pair.shade=layer();pair.shade.getContext('2d').putImageData(data,0,0)
+  }
+  paint();
+}
+function paint(){
+  if(!pair)return;
+  const [a,b]=pair.original,mid=Math.round(W*split);
+  const coords=[Math.round(W*(cx-.5/zoom)),Math.round(H*(cy-.5/zoom)),W/zoom,H/zoom,0,0,W,H];
+  pen.imageSmoothingEnabled=false;
+  if(diff)pen.drawImage(pair.diff,...coords);
+  else{
+    pen.drawImage(b,...coords);
+    pen.save();pen.beginPath();pen.rect(0,0,mid,H);pen.clip();pen.drawImage(a,...coords);pen.restore()
+  }
+  if(dim)pen.drawImage(pair.shade,...coords);
+  $('bar').hidden=diff;$('bar').style.left=(100*split)+'%';
+  $('leftTag').textContent=diff?'绝对差 ×8':names[$('left').value];
+  $('rightTag').textContent=names[$('right').value];
+  $('leftTag').hidden=!diff&&split<.145;$('rightTag').hidden=diff||split>.855;
+  stage.style.cursor=zoom>1?'grab':diff?'default':'ew-resize';
+  stage.setAttribute('aria-valuenow',Math.round(split*100));
+  stage.setAttribute('aria-valuetext',diff?'差异图':('左侧占 '+Math.round(split*100)+'%'));
+  $('how').textContent=diff?'差异已放大 8 倍，再点「差异 ×8」返回对比。':zoom>1?'拖分界线比较，拖画面平移。':'左右拖动分界线，或用方向键。放大后可拖移画面。';
+  $('info').textContent=diff?'| A − B | × 8':('A '+Math.round(split*100)+'%  /  B '+(100-Math.round(split*100))+'%');
+}
+async function show(){
+  const seq=++token,s=scene,l=$('left').value,r=$('right').value;
+  flags();pair=null;drag=null;
+  $('msg').textContent='正在读取同机位渲染图…';$('msg').hidden=false;
+  $('bar').hidden=$('leftTag').hidden=$('rightTag').hidden=true;
+  const value=k=>k==='reference'?'原图':DATA.rgb[s][k].toFixed(3)+' dB';
+  $('readout').textContent='左  '+value(l)+'　 /　 右  '+value(r);
+  $('focus').textContent=scenes[s][3];
+  $('coverage').textContent='目标区占画面 '+DATA.roi[s].toFixed(1)+'%';
+  for(const key of layers.keys())if(!key.startsWith(s+'/'))layers.delete(key);
+  try{
+    const original=await Promise.all([l,r,'mask'].map(k=>load(s,k)));
+    if(seq!==token)return;
+    pair={original};prepare();$('msg').hidden=true;
+  }catch(e){
+    if(seq!==token)return;
+    console.error(e);
+    $('msg').textContent=DATA.offline?'静帧解码失败。请用新版 Chrome、Edge 或 Safari 打开完整 HTML 文件。':'静帧未加载。请检查 GitHub 图片访问，或使用离线版。';
+    const btn=document.createElement('button');btn.textContent='重新读取';btn.onclick=show;$('msg').append(btn);
+  }
+}
+for(const side of ['left','right']){
+  const el=$(side),other=$(side==='left'?'right':'left');
+  for(const [code,name] of Object.entries(names))el.add(new Option(name,code));
+  el.value=side==='left'?'b0_full':'shift_xr2';el.dataset.prev=el.value;
+  el.onchange=()=>{
+    if(other.value===el.value)other.value=el.dataset.prev;
+    el.dataset.prev=el.value;other.dataset.prev=other.value;
+    diff=false;show()
+  }
+}
+$('swap').onclick=()=>{
+  const a=$('left'),b=$('right');[a.value,b.value]=[b.value,a.value];a.dataset.prev=a.value;b.dataset.prev=b.value;
+  diff=false;show()
+};
+for(const btn of $('cameras').querySelectorAll('button'))btn.onclick=()=>{
+  scene=btn.dataset.v;split=.5;position(true);show()
+};
+for(const btn of $('zoom').querySelectorAll('button'))btn.onclick=()=>{
+  const was=zoom;zoom=Number(btn.dataset.v);position(was===1);flags();paint()
+};
+$('diff').onclick=()=>{diff=!diff;flags();prepare()};
+$('mask').onclick=()=>{dim=!dim;flags();prepare()};
+$('reset').onclick=()=>{split=.5;dim=diff=false;zoom=1;position();flags();prepare()};
+function expand(){
+  active=!active;
+  $('viewer').classList.toggle('open',active);document.body.classList.toggle('frozen',active);
+  $('expand').textContent=active?'收起':'大图';$('expand').setAttribute('aria-pressed',String(active));
+  if(active)stage.focus({preventScroll:true});else $('expand').focus({preventScroll:true})
+}
+$('expand').onclick=expand;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)expand()});
+function point(e){const r=stage.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,r.width]}
+stage.onpointerdown=e=>{
+  if(!pair||drag||e.button!==0||e.target.tagName==='BUTTON')return;
+  const [x,y,w]=point(e);
+  const pan=zoom>1&&(diff||Math.abs(x-split)*w>26);
+  stage.setPointerCapture(e.pointerId);drag={id:e.pointerId,x,y,cx,cy,pan};stage.focus({preventScroll:true});
+  if(!pan&&!diff){split=clamp(x,0,1);paint()}
+};
+stage.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const [x,y]=point(e);
+  if(drag.pan){cx=drag.cx-(x-drag.x)/zoom;cy=drag.cy-(y-drag.y)/zoom;position()}
+  else if(!diff)split=clamp(x,0,1);
+  paint()
+};
+stage.onlostpointercapture=stage.onpointerup=stage.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
+stage.onkeydown=e=>{
+  if(diff)return;
+  const step=e.shiftKey ? .1 : .01;
+  const next={ArrowLeft:split-step,ArrowRight:split+step,Home:0,End:1,' ':.5}[e.key];
+  if(next===undefined)return;
+  e.preventDefault();split=clamp(next,0,1);paint()
+};
+function mix(){
+  const tags=[...document.querySelectorAll('#mix input:checked')].map(z=>z.value);
+  const row=mixes[tags.join('+')||'none'];
+  $('size').textContent=(row.bytes/1e6).toFixed(3);
+  $('saving').textContent=row.saved_pct.toFixed(2)+'%';
+  $('delta').textContent=(row.delta_q35===0?'':'−')+Math.abs(row.delta_q35).toFixed(3)+' dB';
+  $('fill').style.width=(100-row.saved_pct)+'%';
+  $('budget').textContent='已用 '+row.bytes.toLocaleString('zh-CN')+' 字节  ·  平均 Q35 为 '+row.q35.toFixed(3)+' dB'
+}
+$('mix').onchange=mix;mix();show();
+function drawCurve(key){
+  const vals=scores[key],low=Math.min(...vals),j=vals.indexOf(low);
+  buttons('chartTabs',key);
+  const mobile=window.innerWidth<580;
+  const w=mobile?450:904,h=mobile?282:322,pad=mobile?42:60;
+  const x=i=>pad+(w-pad-31)*i/40,y=v=>18+(h-62)*(2.25-v)/5.25;
+  const c=$('curve');
+  c.setAttribute('viewBox','0 0 '+w+' '+h);
+  const f=mobile?13:16;
+  const text=(u,v,label,color='#536766',anchor='middle')=>'<text x="'+u+'" y="'+v+'" font-size="'+f+'" fill="'+color+'" text-anchor="'+anchor+'">'+label+'</text>';
+  const line=(x1,y1,x2,y2,s)=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+s+'"/>';
+  const name=key==='mean'?'四套均值':scenes[key][0];
+  const gap=vals.filter((v,i)=>i%8).reduce((s,a)=>s+a,0)/35;
+  const sign=v=>(v>0?'+':'')+v.toFixed(3).replace('-','−');
+  $('curveInfo').textContent=name+'　Δ Q35 '+sign(gap)+' dB   ·   最低点在 LOD '+j/8+'（'+sign(low)+' dB）';
+  let s='<title>单链减完整双链的 PSNR 差值，单位 dB</title><rect x="'+x(8)+'" y="10" width="'+(x(24)-x(8))+'" height="'+(h-46)+'" fill="#ecf4f2"/>';
+  for(let i=-3;i<=2;i++){
+    s+=line(x(0),y(i),x(40),y(i),i===0?'#73848a':'#e0e6e4');
+    s+=text(pad-12,y(i)+5,(i>0?'+':'')+i,'#506e70','end')
+  }
+  for(let i=0;i<=5;i++)s+=text(x(i*8),h-14,'LOD '+i);
+  s+='<polyline points="'+vals.map((v,i)=>x(i)+','+y(v)).join(' ')+'" fill="none" stroke="#16618b" stroke-width="2.5" stroke-linejoin="round"/>';
+  vals.forEach((v,i)=>{s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i%8?1.65:3.8)+'" fill="'+(v>0?'#007965':'#16618b')+'"><title>LOD '+i/8+'　'+sign(v)+' dB</title></circle>'});
+  c.innerHTML=s;
+}
+let which='mean';
+for(const b of $('chartTabs').querySelectorAll('button'))b.onclick=()=>{which=b.dataset.v;drawCurve(which)};
+window.addEventListener('resize',()=>drawCurve(which));drawCurve(which);
+
+</script>
+</body></html>

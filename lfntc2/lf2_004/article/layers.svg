@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 414" width="960" height="414">
+<title>同一个 LOD 2，八个输入特征来自哪里？</title><desc>每个色块是一层四通道特征。数字为网格边长，方格大小不代表存储量。</desc>
+<rect width="960" height="414" fill="#fff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="36.00" y="44.00" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">同一个 LOD 2，八个输入特征来自哪里？</text>
+<text x="36.00" y="76.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="start">每个色块是一层四通道特征。数字为网格边长，方格大小不代表存储量。</text>
+<rect x="431.00" y="96.00" width="114.00" height="267.00" fill="#f8f2de"/>
+<text x="248.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 0</text>
+<text x="368.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 1</text>
+<text x="488.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 2</text>
+<text x="608.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 3</text>
+<text x="728.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 4</text>
+<text x="848.00" y="122.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="middle">LOD 5</text>
+<text x="38.00" y="169.00" font-size="20" fill="#2757a1" font-weight="700" text-anchor="start">双链 B0</text>
+<text x="38.00" y="194.00" font-size="15" fill="#4e6474" font-weight="400" text-anchor="start">主链 A · 辅链 B</text>
+<text x="38.00" y="305.00" font-size="20" fill="#00796c" font-weight="700" text-anchor="start">单链 XR2</text>
+<text x="38.00" y="330.00" font-size="15" fill="#4e6474" font-weight="400" text-anchor="start">特征链 F</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="38.00,241.00 923.00,241.00"/>
+<rect x="197.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="248.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A0  1024</text>
+<rect x="197.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="248.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B0  512</text>
+<rect x="197.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="248.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F0  1024</text>
+<rect x="197.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="248.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F1  512</text>
+<rect x="317.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="368.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A1  512</text>
+<rect x="317.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="368.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B0  512</text>
+<rect x="317.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="368.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F0  1024</text>
+<rect x="317.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="368.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F1  512</text>
+<rect x="437.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="488.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A2  256</text>
+<rect x="437.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="488.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B1  256</text>
+<rect x="437.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="488.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F2  256</text>
+<rect x="437.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="488.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F1  512</text>
+<rect x="557.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="608.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A3  128</text>
+<rect x="557.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="608.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B2  128</text>
+<rect x="557.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="608.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F2  256</text>
+<rect x="557.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="608.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F3  128</text>
+<rect x="677.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="728.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A4  64</text>
+<rect x="677.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="728.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B3  64</text>
+<rect x="677.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="728.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F4  64</text>
+<rect x="677.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="728.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F3  128</text>
+<rect x="797.00" y="138.00" width="102.00" height="37.00" fill="#2757a1"/>
+<text x="848.00" y="163.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">A5  32</text>
+<rect x="797.00" y="180.00" width="102.00" height="37.00" fill="#54627b"/>
+<text x="848.00" y="205.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">B4  32</text>
+<rect x="797.00" y="263.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="848.00" y="288.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F4  64</text>
+<rect x="797.00" y="305.00" width="102.00" height="37.00" fill="#00796c"/>
+<text x="848.00" y="330.00" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">F5  32</text>
+<text x="38.00" y="389.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">B0 在 LOD 2 读两张独立的 256² 网格。XR2 取 F2 和 F1，并在相邻 LOD 复用它们。</text>
+</g>
+</svg>

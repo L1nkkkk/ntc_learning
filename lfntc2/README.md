@@ -2,6 +2,8 @@
 
 在现有 Shift XR2 的部署预算内研究两件事。增加离线计算能否缩小与双链 B0 的画质差距？同等画质下，哪些 GPU 优化能减少单张材质从读入到验收的时间？
 
+[技术博客 · 神经纹理少存 20%，画质差在哪？](lf2_004/BLOG.md)　[下载滑动对比版 HTML](https://github.com/L1nkkkk/ntc_learning/raw/refs/heads/lfntc2/lfntc2/lf2_004/article/index.html)（附 EXP-026 五个机位，载入图片需要联网）
+
 | 实验 | 工作内容 | 本机入口 |
 |---|---|---|
 | [LF2-004](lf2_004/README.md) | [技术报告](lf2_004/REPORT.md) · 双方同样续训后，完整 B0 的 Q35 比 XR2 高 0.657 dB。近等字节下 XR2 比 B0 913 高 2.891 dB。[256² 小实验](lf2_004/analysis/pilot/README.md) | [Windows Agent 执行单](lf2_004/AGENT_PROMPT.md) |
