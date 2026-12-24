@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430">
+<title>石板路从 3,000 步延长到 24,000 步，部署质量未提升</title><desc>同一验证集的 Q35（dB）  ·  种子 0  ·  同一条轨迹的七个检查点  ·  横轴为对数刻度</desc>
+<rect width="960" height="430" fill="#fff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="36.00" y="44.00" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">石板路从 3,000 步延长到 24,000 步，部署质量未提升</text>
+<text x="36.00" y="76.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="start">同一验证集的 Q35（dB）  ·  种子 0  ·  同一条轨迹的七个检查点  ·  横轴为对数刻度</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="78.00,349.00 824.00,349.00"/>
+<text x="58.00" y="355.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">44</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="78.00,279.00 824.00,279.00"/>
+<text x="58.00" y="285.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">46</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="78.00,209.00 824.00,209.00"/>
+<text x="58.00" y="215.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">48</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="78.00,139.00 824.00,139.00"/>
+<text x="58.00" y="145.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">50</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="4 5" stroke-linejoin="round" points="78.00,121.00 78.00,388.00"/>
+<text x="78.00" y="411.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">500</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="4 5" stroke-linejoin="round" points="211.57,121.00 211.57,388.00"/>
+<text x="211.57" y="411.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">1,000</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="4 5" stroke-linejoin="round" points="289.71,121.00 289.71,388.00"/>
+<text x="289.71" y="411.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">1,500</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="4 5" stroke-linejoin="round" points="423.28,121.00 423.28,388.00"/>
+<text x="423.28" y="411.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">3,000</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="4 5" stroke-linejoin="round" points="556.85,121.00 556.85,388.00"/>
+<text x="556.85" y="411.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">6,000</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="4 5" stroke-linejoin="round" points="690.43,121.00 690.43,388.00"/>
+<text x="690.43" y="411.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">12,000</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="4 5" stroke-linejoin="round" points="824.00,121.00 824.00,388.00"/>
+<text x="824.00" y="411.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="middle">24,000</text>
+<text x="921.00" y="411.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">步</text>
+<polyline fill="none" stroke="#2757a1" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="78.00,330.37 211.57,251.49 289.71,225.40 423.28,201.43 556.85,171.12 690.43,144.97 824.00,127.97"/>
+<circle cx="78.00" cy="330.37" r="4" fill="#2757a1"/>
+<circle cx="211.57" cy="251.49" r="4" fill="#2757a1"/>
+<circle cx="289.71" cy="225.40" r="4" fill="#2757a1"/>
+<circle cx="423.28" cy="201.43" r="4" fill="#2757a1"/>
+<circle cx="556.85" cy="171.12" r="4" fill="#2757a1"/>
+<circle cx="690.43" cy="144.97" r="4" fill="#2757a1"/>
+<circle cx="824.00" cy="127.97" r="4" fill="#2757a1"/>
+<text x="840.00" y="123.97" font-size="16" fill="#2757a1" font-weight="600" text-anchor="start">FP32 浮点</text>
+<text x="840.00" y="144.97" font-size="17" fill="#2757a1" font-weight="700" text-anchor="start">50.32</text>
+<polyline fill="none" stroke="#00796c" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" points="78.00,309.49 211.57,274.83 289.71,265.13 423.28,258.85 556.85,252.41 690.43,250.15 824.00,259.91"/>
+<circle cx="78.00" cy="309.49" r="4" fill="#00796c"/>
+<circle cx="211.57" cy="274.83" r="4" fill="#00796c"/>
+<circle cx="289.71" cy="265.13" r="4" fill="#00796c"/>
+<circle cx="423.28" cy="258.85" r="4" fill="#00796c"/>
+<circle cx="556.85" cy="252.41" r="4" fill="#00796c"/>
+<circle cx="690.43" cy="250.15" r="4" fill="#00796c"/>
+<circle cx="824.00" cy="259.91" r="4" fill="#00796c"/>
+<text x="840.00" y="247.91" font-size="16" fill="#00796c" font-weight="600" text-anchor="start">ALC 部署</text>
+<text x="840.00" y="268.91" font-size="17" fill="#00796c" font-weight="700" text-anchor="start">46.55</text>
+<text x="690.43" y="237.15" font-size="17" fill="#00796c" font-weight="600" text-anchor="middle">46.82</text>
+<polyline fill="none" stroke="#ab4b18" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round" points="78.00,358.35 211.57,313.09 289.71,305.22 423.28,295.05 556.85,286.88 690.43,283.13 824.00,293.40"/>
+<circle cx="78.00" cy="358.35" r="4" fill="#ab4b18"/>
+<circle cx="211.57" cy="313.09" r="4" fill="#ab4b18"/>
+<circle cx="289.71" cy="305.22" r="4" fill="#ab4b18"/>
+<circle cx="423.28" cy="295.05" r="4" fill="#ab4b18"/>
+<circle cx="556.85" cy="286.88" r="4" fill="#ab4b18"/>
+<circle cx="690.43" cy="283.13" r="4" fill="#ab4b18"/>
+<circle cx="824.00" cy="293.40" r="4" fill="#ab4b18"/>
+<text x="840.00" y="299.40" font-size="16" fill="#ab4b18" font-weight="600" text-anchor="start">直接 fast</text>
+<text x="840.00" y="320.40" font-size="17" fill="#ab4b18" font-weight="700" text-anchor="start">45.59</text>
+</g>
+</svg>

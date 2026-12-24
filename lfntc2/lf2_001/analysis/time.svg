@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 332" width="960" height="332">
+<title>同为 3,000 步，主要节省来自浮点训练</title><desc>每套 1K 材质的平均用时（秒）  ·  石板路与立柱各三轮  ·  计至 Godot 读回验收</desc>
+<rect width="960" height="332" fill="#fff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="36.00" y="44.00" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">同为 3,000 步，主要节省来自浮点训练</text>
+<text x="36.00" y="76.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="start">每套 1K 材质的平均用时（秒）  ·  石板路与立柱各三轮  ·  计至 Godot 读回验收</text>
+<rect x="38.00" y="103.00" width="16.00" height="16.00" fill="#2757a1"/>
+<text x="62.00" y="118.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">联合训练</text>
+<rect x="220.00" y="103.00" width="16.00" height="16.00" fill="#00796c"/>
+<text x="244.00" y="118.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">BC7 编码与验证</text>
+<rect x="453.00" y="103.00" width="16.00" height="16.00" fill="#98aeba"/>
+<text x="477.00" y="118.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">读入、导出与读回</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1.5" stroke-dasharray="none" stroke-linejoin="round" points="170.00,146.00 170.00,282.00"/>
+<text x="170.00" y="308.00" font-size="16" fill="#4e6474" font-weight="500" text-anchor="middle">0</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1.5" stroke-dasharray="none" stroke-linejoin="round" points="317.00,146.00 317.00,282.00"/>
+<text x="317.00" y="308.00" font-size="16" fill="#4e6474" font-weight="500" text-anchor="middle">20</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1.5" stroke-dasharray="none" stroke-linejoin="round" points="464.00,146.00 464.00,282.00"/>
+<text x="464.00" y="308.00" font-size="16" fill="#4e6474" font-weight="500" text-anchor="middle">40</text>
+<polyline fill="none" stroke="#ab4b18" stroke-width="1.5" stroke-dasharray="4 5" stroke-linejoin="round" points="611.00,146.00 611.00,282.00"/>
+<text x="611.00" y="308.00" font-size="16" fill="#ab4b18" font-weight="500" text-anchor="middle">60 秒目标</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1.5" stroke-dasharray="none" stroke-linejoin="round" points="758.00,146.00 758.00,282.00"/>
+<text x="758.00" y="308.00" font-size="16" fill="#4e6474" font-weight="500" text-anchor="middle">80</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1.5" stroke-dasharray="none" stroke-linejoin="round" points="905.00,146.00 905.00,282.00"/>
+<text x="905.00" y="308.00" font-size="16" fill="#4e6474" font-weight="500" text-anchor="middle">100</text>
+<text x="36.00" y="190.00" font-size="18" fill="#122b42" font-weight="600" text-anchor="start">旧版 Base</text>
+<rect x="170.00" y="160.00" width="553.05" height="46.00" fill="#2757a1"/>
+<text x="446.53" y="190.00" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">75.25</text>
+<rect x="723.05" y="160.00" width="104.96" height="46.00" fill="#00796c"/>
+<text x="775.54" y="190.00" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">14.28</text>
+<rect x="828.02" y="160.00" width="15.50" height="46.00" fill="#98aeba"/>
+<text x="855.52" y="190.00" font-size="21" fill="#122b42" font-weight="700" text-anchor="start">91.63</text>
+<text x="36.00" y="254.00" font-size="18" fill="#122b42" font-weight="600" text-anchor="start">Graph + Base</text>
+<rect x="170.00" y="224.00" width="207.04" height="46.00" fill="#2757a1"/>
+<text x="273.52" y="254.00" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">28.17</text>
+<rect x="377.04" y="224.00" width="103.88" height="46.00" fill="#00796c"/>
+<text x="428.98" y="254.00" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">14.13</text>
+<rect x="480.92" y="224.00" width="14.99" height="46.00" fill="#98aeba"/>
+<text x="507.91" y="254.00" font-size="21" fill="#122b42" font-weight="700" text-anchor="start">44.34</text>
+</g>
+</svg>

@@ -1,0 +1,7 @@
+round,material,first,joint_speedup,to_export_speedup,through_accept_speedup
+0,column,main-base,2.688927016,2.106796078,2.069423195
+0,floor,reference-base,2.615693195,2.066284993,2.028735836
+1,column,reference-base,2.697534161,2.116602575,2.078097212
+1,floor,main-base,2.669826037,2.096651706,2.059866262
+2,column,main-base,2.624595879,2.095516348,2.062303248
+2,floor,reference-base,2.733681962,2.134267435,2.101762223

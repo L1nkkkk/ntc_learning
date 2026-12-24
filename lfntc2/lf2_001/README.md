@@ -1,6 +1,6 @@
 # LF2-001 · 固定 Shift XR2 的训练吞吐与量化质量
 
-[交给本地 Agent 执行](AGENT_PROMPT.md) · [运行入口](run_lf2.py) · [独立验收](verify.py)
+[正式报告](REPORT.md) · [分析与复算](analysis/) · [交给本地 Agent 执行](AGENT_PROMPT.md) · [运行入口](run_lf2.py) · [独立验收](verify.py)
 
 **本轮目标**　在固定单链、固定九通道输出、固定着色器的条件下，找到影响训练速度和 BC7 画质的环节。先以等步数、等样本、同一初值比较新旧训练器，再比较各编码方法的实际部署产物。
 

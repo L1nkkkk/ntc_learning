@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 463" width="960" height="463">
+<title>单链在近景领先，最大差距出现在 LOD 2</title><desc>相对双链 B0 的九通道 PSNR 差值（dB）  ·  4 套材质 × 2 个种子  ·  Godot Vulkan 留出集</desc>
+<rect width="960" height="463" fill="#fff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="36.00" y="44.00" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">单链在近景领先，最大差距出现在 LOD 2</text>
+<text x="36.00" y="76.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="start">相对双链 B0 的九通道 PSNR 差值（dB）  ·  4 套材质 × 2 个种子  ·  Godot Vulkan 留出集</text>
+<polyline fill="none" stroke="#2757a1" stroke-width="3.5" stroke-dasharray="9 5" stroke-linejoin="round" points="38.00,109.00 73.00,109.00"/>
+<text x="83.00" y="115.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">Graph + Base</text>
+<polyline fill="none" stroke="#00796c" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" points="255.00,109.00 290.00,109.00"/>
+<text x="300.00" y="115.00" font-size="17" fill="#122b42" font-weight="600" text-anchor="start">Graph + ALC</text>
+<text x="908.00" y="115.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="end">正值表示单链更好</text>
+<rect x="241.00" y="141.00" width="326.00" height="290.00" fill="#fef4e9"/>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1.4" stroke-dasharray="none" stroke-linejoin="round" points="78.00,384.00 893.00,384.00"/>
+<text x="60.00" y="390.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">-2</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1.4" stroke-dasharray="none" stroke-linejoin="round" points="78.00,315.00 893.00,315.00"/>
+<text x="60.00" y="321.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">-1</text>
+<polyline fill="none" stroke="#4e6474" stroke-width="1.4" stroke-dasharray="none" stroke-linejoin="round" points="78.00,246.00 893.00,246.00"/>
+<text x="60.00" y="252.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">0</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1.4" stroke-dasharray="none" stroke-linejoin="round" points="78.00,177.00 893.00,177.00"/>
+<text x="60.00" y="183.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="end">+1</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="78.00,142.00 78.00,431.00"/>
+<text x="78.00" y="450.00" font-size="17" fill="#4e6474" font-weight="500" text-anchor="middle">0</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="241.00,142.00 241.00,431.00"/>
+<text x="241.00" y="450.00" font-size="17" fill="#4e6474" font-weight="500" text-anchor="middle">1</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="404.00,142.00 404.00,431.00"/>
+<text x="404.00" y="450.00" font-size="17" fill="#4e6474" font-weight="500" text-anchor="middle">2</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="567.00,142.00 567.00,431.00"/>
+<text x="567.00" y="450.00" font-size="17" fill="#4e6474" font-weight="500" text-anchor="middle">3</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="730.00,142.00 730.00,431.00"/>
+<text x="730.00" y="450.00" font-size="17" fill="#4e6474" font-weight="500" text-anchor="middle">4</text>
+<polyline fill="none" stroke="#dce6ec" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" points="893.00,142.00 893.00,431.00"/>
+<text x="893.00" y="450.00" font-size="17" fill="#4e6474" font-weight="500" text-anchor="middle">5</text>
+<text x="917.00" y="450.00" font-size="16" fill="#4e6474" font-weight="400" text-anchor="start">LOD</text>
+<polyline fill="none" stroke="#2757a1" stroke-width="3.5" stroke-dasharray="9 5" stroke-linejoin="round" points="78.00,228.05 98.38,227.40 118.75,227.99 139.12,230.58 159.50,235.63 179.88,243.57 200.25,253.82 220.62,265.05 241.00,275.66 261.38,291.99 281.75,308.46 302.12,329.06 322.50,351.61 342.88,373.29 363.25,389.96 383.62,398.53 404.00,398.73 424.38,397.54 444.75,392.40 465.12,381.76 485.50,364.19 505.88,342.79 526.25,322.59 546.62,309.61 567.00,304.77 587.38,306.87 607.75,303.23 628.12,289.53 648.50,266.49 668.88,239.71 689.25,216.26 709.62,201.32 730.00,194.76 750.38,196.48 770.75,198.34 791.12,197.62 811.50,194.49 831.88,189.02 852.25,183.23 872.62,179.68 893.00,178.05"/>
+<circle cx="78.00" cy="228.05" r="4" fill="#2757a1"/>
+<circle cx="241.00" cy="275.66" r="4" fill="#2757a1"/>
+<circle cx="404.00" cy="398.73" r="4" fill="#2757a1"/>
+<circle cx="567.00" cy="304.77" r="4" fill="#2757a1"/>
+<circle cx="730.00" cy="194.76" r="4" fill="#2757a1"/>
+<circle cx="893.00" cy="178.05" r="4" fill="#2757a1"/>
+<text x="80.00" y="268.05" font-size="17" fill="#2757a1" font-weight="600" text-anchor="start">+0.26</text>
+<text x="890.00" y="204.05" font-size="17" fill="#2757a1" font-weight="600" text-anchor="end">+0.98</text>
+<text x="393.00" y="428.73" font-size="17" fill="#2757a1" font-weight="700" text-anchor="end">-2.21</text>
+<polyline fill="none" stroke="#00796c" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" points="78.00,208.91 98.38,206.48 118.75,205.42 139.12,206.52 159.50,210.40 179.88,217.64 200.25,228.05 220.62,240.23 241.00,252.32 261.38,269.25 281.75,286.27 302.12,309.06 322.50,335.80 342.88,363.39 363.25,386.82 383.62,401.69 404.00,406.86 424.38,403.86 444.75,396.52 465.12,383.39 485.50,363.45 505.88,340.19 526.25,319.24 546.62,306.96 567.00,303.97 587.38,301.26 607.75,291.39 628.12,271.44 648.50,243.95 668.88,216.08 689.25,194.87 709.62,183.89 730.00,181.47 750.38,180.59 770.75,180.56 791.12,179.02 811.50,176.45 831.88,172.52 852.25,168.14 872.62,166.01 893.00,165.64"/>
+<circle cx="78.00" cy="208.91" r="4" fill="#00796c"/>
+<circle cx="241.00" cy="252.32" r="4" fill="#00796c"/>
+<circle cx="404.00" cy="406.86" r="4" fill="#00796c"/>
+<circle cx="567.00" cy="303.97" r="4" fill="#00796c"/>
+<circle cx="730.00" cy="181.47" r="4" fill="#00796c"/>
+<circle cx="893.00" cy="165.64" r="4" fill="#00796c"/>
+<text x="80.00" y="194.91" font-size="17" fill="#00796c" font-weight="600" text-anchor="start">+0.54</text>
+<text x="890.00" y="151.64" font-size="17" fill="#00796c" font-weight="600" text-anchor="end">+1.16</text>
+<text x="415.00" y="428.86" font-size="17" fill="#00796c" font-weight="700" text-anchor="start">-2.33</text>
+</g>
+</svg>
