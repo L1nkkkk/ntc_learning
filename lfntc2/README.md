@@ -4,6 +4,7 @@
 
 | 实验 | 工作内容 | 本机入口 |
 |---|---|---|
+| [LF2-004](lf2_004/README.md) | 补齐 B0 1024 和 913 的原图续训、联合量化和分层选择，对照 LF2-003 的 XR2。[256² 小实验](lf2_004/analysis/pilot/README.md)已完成，1K 正式结果待测 | [Windows Agent 执行单](lf2_004/AGENT_PROMPT.md) |
 | [LF2-003](lf2_003/README.md) | [技术报告](lf2_003/REPORT.md) · 四套 1K 材质的 Joint + ALC 比原有 B0 少用 19.87% 载荷，Q35 提高 1.197 dB。大教师差分蒸馏未带来额外收益 | [Windows Agent 执行单](lf2_003/AGENT_PROMPT.md) |
 | [LF2-002](lf2_002/README.md) | [技术报告](lf2_002/REPORT.md) · 四套 1K 材质都选中 T-Large，浮点留出 Q35 为 62.838 dB。学生部署结果见 LF2-003 | [Windows Agent 执行单](lf2_002/AGENT_PROMPT.md) |
 | [LF2-001](lf2_001/README.md) | [技术报告](lf2_001/REPORT.md) · Graph + Base 配对加速 2.07×。分层编码 ALC 把相对 B0 的 Q35 差距缩至 0.289 dB | [Windows Agent 执行单](lf2_001/AGENT_PROMPT.md) |
