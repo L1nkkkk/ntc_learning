@@ -4,6 +4,7 @@
 
 | 实验 | 工作内容 | 本机入口 |
 |---|---|---|
+| [LF2-003](lf2_003/README.md) | 复用教师与 XR2 快照，四材质联合 QAT、尺度差分蒸馏、ALC 和双链 B0，共 76 份 Godot Vulkan 读回 | [Windows Agent 执行单](lf2_003/AGENT_PROMPT.md) |
 | [LF2-002](lf2_002/README.md) | [技术报告](lf2_002/REPORT.md) · 四套 1K 材质都选中 T-Large，浮点留出 Q35 为 62.838 dB。学生蒸馏待测 | [Windows Agent 执行单](lf2_002/AGENT_PROMPT.md) |
 | [LF2-001](lf2_001/README.md) | [技术报告](lf2_001/REPORT.md) · Graph + Base 配对加速 2.07×。分层编码 ALC 把相对 B0 的 Q35 差距缩至 0.289 dB | [Windows Agent 执行单](lf2_001/AGENT_PROMPT.md) |
 
