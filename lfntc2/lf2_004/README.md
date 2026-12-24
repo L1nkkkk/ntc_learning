@@ -4,7 +4,7 @@
 
 [技术博客与滑动对比](BLOG.md) · [正式报告](REPORT.md) · [本机执行单](AGENT_PROMPT.md) · [实验入口](run_lf2_004.py) · [续训](train004.py) · [量化与导出](codec004.py) · [双链分层选择](layers004.py) · [原生读回](study004.py) · [验收](verify004.py)
 
-博客的 [HTML](article/index.html) 默认按需加载 EXP-026 原图。要制作离线版，在另一份检出中取 [35bf84c 的归档](https://github.com/L1nkkkk/ntc_learning/tree/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data)（含 Git LFS 图片），再运行 [pack.py](article/pack.py)。脚本核对机位、像素和目标区 PSNR，生成可直接在浏览器打开的单文件。数值图与材质组合可用 [derive.py](article/derive.py) 从 LF2-003、004 重新计算。
+[交互版博客](article/index.html) 可切换续训前后五个机位，也可逐材质查看 LOD 曲线和两条路线的预测误差。联网版按需加载 Git LFS 图片。[回放验收与离线打包说明](../lf2_004r/README.md) 包括复算脚本、单文件导出和静态站点部署。
 
 ## 为什么要补这个对照
 

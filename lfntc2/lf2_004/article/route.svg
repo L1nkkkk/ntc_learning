@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 427" width="960" height="427">
+<title>留出路线里，单链多出的误差来自哪里？</title><desc>每格为单链与完整双链的平方误差之差，占整条路线净差额的百分比。负值表示单链更准。</desc>
+<rect width="960" height="427" fill="#fff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="36.00" y="44.00" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">留出路线里，单链多出的误差来自哪里？</text>
+<text x="36.00" y="76.00" font-size="17" fill="#4e6474" font-weight="400" text-anchor="start">每格为单链与完整双链的平方误差之差，占整条路线净差额的百分比。负值表示单链更准。</text>
+<text x="194.00" y="123.00" font-size="17" fill="#4e6474" font-weight="600" text-anchor="middle">LOD 0–1</text>
+<text x="39.00" y="172.00" font-size="19" fill="#122b42" font-weight="600" text-anchor="start">石板路</text>
+<rect x="140.00" y="140.00" width="108.00" height="52.00" fill="#f6d5b5"/>
+<text x="194.00" y="173.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">4.7</text>
+<text x="39.00" y="228.00" font-size="19" fill="#122b42" font-weight="600" text-anchor="start">红布</text>
+<rect x="140.00" y="196.00" width="108.00" height="52.00" fill="#f6d5b5"/>
+<text x="194.00" y="229.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">3.8</text>
+<text x="39.00" y="284.00" font-size="19" fill="#122b42" font-weight="600" text-anchor="start">立柱</text>
+<rect x="140.00" y="252.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="194.00" y="285.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">2.5</text>
+<text x="39.00" y="340.00" font-size="19" fill="#122b42" font-weight="600" text-anchor="start">石雕</text>
+<rect x="140.00" y="308.00" width="108.00" height="52.00" fill="#f1f4f3"/>
+<text x="194.00" y="341.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">≈ 0</text>
+<text x="306.00" y="123.00" font-size="17" fill="#4e6474" font-weight="600" text-anchor="middle">LOD 1–2</text>
+<rect x="252.00" y="140.00" width="108.00" height="52.00" fill="#9a3d1a"/>
+<text x="306.00" y="173.00" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">51.7</text>
+<rect x="252.00" y="196.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="306.00" y="229.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">2.2</text>
+<rect x="252.00" y="252.00" width="108.00" height="52.00" fill="#eea26d"/>
+<text x="306.00" y="285.00" font-size="19" fill="#122b42" font-weight="700" text-anchor="middle">13.2</text>
+<rect x="252.00" y="308.00" width="108.00" height="52.00" fill="#f1f4f3"/>
+<text x="306.00" y="341.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">≈ 0</text>
+<text x="418.00" y="123.00" font-size="17" fill="#4e6474" font-weight="600" text-anchor="middle">LOD 2–3</text>
+<rect x="364.00" y="140.00" width="108.00" height="52.00" fill="#eea26d"/>
+<text x="418.00" y="173.00" font-size="19" fill="#122b42" font-weight="700" text-anchor="middle">17.8</text>
+<rect x="364.00" y="196.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="418.00" y="229.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">0.9</text>
+<rect x="364.00" y="252.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="418.00" y="285.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">0.7</text>
+<rect x="364.00" y="308.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="418.00" y="341.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">0.4</text>
+<text x="530.00" y="123.00" font-size="17" fill="#4e6474" font-weight="600" text-anchor="middle">LOD 3–4</text>
+<rect x="476.00" y="140.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="530.00" y="173.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">1.7</text>
+<rect x="476.00" y="196.00" width="108.00" height="52.00" fill="#d6eae3"/>
+<text x="530.00" y="229.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">−0.7</text>
+<rect x="476.00" y="252.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="530.00" y="285.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">0.5</text>
+<rect x="476.00" y="308.00" width="108.00" height="52.00" fill="#d6eae3"/>
+<text x="530.00" y="341.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">−0.4</text>
+<text x="642.00" y="123.00" font-size="17" fill="#4e6474" font-weight="600" text-anchor="middle">LOD 4–5</text>
+<rect x="588.00" y="140.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="642.00" y="173.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">0.8</text>
+<rect x="588.00" y="196.00" width="108.00" height="52.00" fill="#d6eae3"/>
+<text x="642.00" y="229.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">−0.2</text>
+<rect x="588.00" y="252.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="642.00" y="285.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">0.4</text>
+<rect x="588.00" y="308.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="642.00" y="341.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">0.1</text>
+<text x="754.00" y="123.00" font-size="17" fill="#4e6474" font-weight="600" text-anchor="middle">LOD 5–6</text>
+<rect x="700.00" y="140.00" width="108.00" height="52.00" fill="#d6eae3"/>
+<text x="754.00" y="173.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">≈ 0</text>
+<rect x="700.00" y="196.00" width="108.00" height="52.00" fill="#d6eae3"/>
+<text x="754.00" y="229.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">−0.1</text>
+<rect x="700.00" y="252.00" width="108.00" height="52.00" fill="#fbebd9"/>
+<text x="754.00" y="285.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">0.2</text>
+<rect x="700.00" y="308.00" width="108.00" height="52.00" fill="#d6eae3"/>
+<text x="754.00" y="341.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">≈ 0</text>
+<text x="866.00" y="123.00" font-size="17" fill="#4e6474" font-weight="600" text-anchor="middle">LOD 6+</text>
+<rect x="812.00" y="140.00" width="108.00" height="52.00" fill="#f1f4f3"/>
+<text x="866.00" y="173.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">≈ 0</text>
+<rect x="812.00" y="196.00" width="108.00" height="52.00" fill="#f1f4f3"/>
+<text x="866.00" y="229.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">≈ 0</text>
+<rect x="812.00" y="252.00" width="108.00" height="52.00" fill="#f1f4f3"/>
+<text x="866.00" y="285.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">≈ 0</text>
+<rect x="812.00" y="308.00" width="108.00" height="52.00" fill="#f1f4f3"/>
+<text x="866.00" y="341.00" font-size="19" fill="#122b42" font-weight="500" text-anchor="middle">≈ 0</text>
+<text x="38.00" y="402.00" font-size="17" fill="#122b42" font-weight="400" text-anchor="start">60 帧合并统计。石板路的 LOD 1–2 占目标像素的 34.5%，贡献了 51.7% 的净差额。</text>
+</g>
+</svg>

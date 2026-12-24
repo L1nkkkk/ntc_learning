@@ -114,10 +114,37 @@ def draw_layers(path):
     g.save(path)
 
 
+
+def draw_route(path):
+    # Pool squared errors before normalizing, never average per-frame dB here.
+    with (HERE.parents[1]/'lf2_004r/analysis/buckets.csv').open(encoding='utf-8') as f:
+        table = {(r['material'],r['lod']):float(r['net_pct'])
+                 for r in csv.DictReader(f) if r['track']=='holdout'}
+    assert len(table)==28 and abs(sum(table.values())-100)<1e-6
+    g = Plot(427,'留出路线里，单链多出的误差来自哪里？',
+             '每格为单链与完整双链的平方误差之差，占整条路线净差额的百分比。负值表示单链更准。')
+    for j,label in enumerate(('0-1','1-2','2-3','3-4','4-5','5-6','6+')):
+        x = 140+112*j
+        g.text(x+54,123,'LOD '+label.replace('-','–'),17,MUTED,600,'middle')
+        for i,(mat,title) in enumerate((('floor','石板路'),('weave','红布'),('column','立柱'),('crest','石雕'))):
+            y = 140+i*56
+            if not j:
+                g.text(39,y+32,title,19,INK,600)
+            value = table[mat,label]
+            color = ('#9a3d1a' if value>30 else '#eea26d' if value>10 else '#f6d5b5' if value>3
+                     else '#fbebd9' if value>0 else '#d6eae3' if value<0 else '#f1f4f3')
+            g.rect(x,y,108,52,color)
+            number = ('≈ 0' if abs(value)<.05 else f'{value:.1f}'.replace('-','−'))
+            g.text(x+54,y+33,number,19,'#ffffff' if value>30 else INK,700 if value>10 else 500,'middle')
+    g.text(38,402,'60 帧合并统计。石板路的 LOD 1–2 占目标像素的 34.5%，贡献了 51.7% 的净差额。',17,INK)
+    g.save(path)
+
+
 if __name__=='__main__':
     curves,mixes = compute()
     emit(HERE/'curves.csv',curves)
     emit(HERE/'mixes.csv',mixes)
     draw_lod(HERE/'scales.svg',curves)
     draw_layers(HERE/'layers.svg')
+    draw_route(HERE/'route.svg')
     print('Verified 164 paired LOD records and 16 allocations')
