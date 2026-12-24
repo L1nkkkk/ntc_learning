@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1340" height="568" viewBox="0 0 1340 568"><title>三种纹理表示在同一位置和 LOD 2 的采样与解码</title>
+<rect x="0" y="0" width="1340" height="568" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<text x="14" y="34.230000000000004" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#142a3e">材质表示</text>
+<text x="343" y="34.230000000000004" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#142a3e">读取的纹理层</text>
+<text x="698" y="34.230000000000004" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#142a3e">特征与解码器</text>
+<text x="1022" y="34.230000000000004" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#142a3e">输出的物理属性</text>
+<path d="M13.00,54.00 L1324.00,54.00" fill="none" stroke="#142a3e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="none"/>
+<path d="M14.00,196.00 L961.00,196.00" fill="none" stroke="#cbd6de" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" stroke-dasharray="none"/>
+<path d="M14.00,383.00 L961.00,383.00" fill="none" stroke="#cbd6de" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="16" y="116.23" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#455e73">(a) 直接存储</text>
+<text x="16" y="152.81" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#455e73">FP16 或 BC7</text>
+<text x="16" y="279.23" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#245799">(b) 双链 B0</text>
+<text x="16" y="315.81" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#455e73">主链 + 辅链</text>
+<text x="16" y="465.23" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#006c68">(c) 单链 XR2</text>
+<text x="16" y="501.81" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#455e73">同链跨层读取</text>
+<path d="M249.00,88.00 L302.00,79.00 L302.00,116.10 L249.00,125.10 Z" fill="#fff0df" stroke="#92401c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M243.00,94.00 L296.00,85.00 L296.00,122.10 L243.00,131.10 Z" fill="#fff0df" stroke="#92401c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M237.00,100.00 L290.00,91.00 L290.00,128.10 L237.00,137.10 Z" fill="#fff0df" stroke="#92401c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M250.25,97.75 L250.25,134.85" fill="none" stroke="#92401c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M237.00,109.28 L290.00,100.28" fill="none" stroke="#92401c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M263.50,95.50 L263.50,132.60" fill="none" stroke="#92401c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M237.00,118.55 L290.00,109.55" fill="none" stroke="#92401c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M276.75,93.25 L276.75,130.35" fill="none" stroke="#92401c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M237.00,127.82 L290.00,118.82" fill="none" stroke="#92401c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<text x="267" y="174.455" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#92401c">底色</text>
+<path d="M388.00,88.00 L441.00,79.00 L441.00,116.10 L388.00,125.10 Z" fill="#f1ebfa" stroke="#715198" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M382.00,94.00 L435.00,85.00 L435.00,122.10 L382.00,131.10 Z" fill="#f1ebfa" stroke="#715198" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M376.00,100.00 L429.00,91.00 L429.00,128.10 L376.00,137.10 Z" fill="#f1ebfa" stroke="#715198" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M389.25,97.75 L389.25,134.85" fill="none" stroke="#715198" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M376.00,109.28 L429.00,100.28" fill="none" stroke="#715198" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M402.50,95.50 L402.50,132.60" fill="none" stroke="#715198" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M376.00,118.55 L429.00,109.55" fill="none" stroke="#715198" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M415.75,93.25 L415.75,130.35" fill="none" stroke="#715198" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M376.00,127.82 L429.00,118.82" fill="none" stroke="#715198" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<text x="406" y="174.455" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#715198">法线</text>
+<path d="M528.00,88.00 L581.00,79.00 L581.00,116.10 L528.00,125.10 Z" fill="#eef3f6" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M522.00,94.00 L575.00,85.00 L575.00,122.10 L522.00,131.10 Z" fill="#eef3f6" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M516.00,100.00 L569.00,91.00 L569.00,128.10 L516.00,137.10 Z" fill="#eef3f6" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M529.25,97.75 L529.25,134.85" fill="none" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M516.00,109.28 L569.00,100.28" fill="none" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M542.50,95.50 L542.50,132.60" fill="none" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M516.00,118.55 L569.00,109.55" fill="none" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M555.75,93.25 L555.75,130.35" fill="none" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M516.00,127.82 L569.00,118.82" fill="none" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<text x="546" y="174.455" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#455e73">标量</text>
+<path d="M618.00,118.00 L988.75,118.00" fill="none" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<path d="M997.00,118.00 L986.00,123.06 L986.00,112.94 Z" fill="#455e73" stroke="#455e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="804" y="98.16499999999999" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#455e73">硬件采样</text>
+<text x="804" y="158.455" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#455e73">无需学习解码权重</text>
+<path d="M278.00,247.65 L339.00,238.65 L339.00,281.35 L278.00,290.35 Z" fill="#e6effa" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M272.00,253.65 L333.00,244.65 L333.00,287.35 L272.00,296.35 Z" fill="#e6effa" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M266.00,259.65 L327.00,250.65 L327.00,293.35 L266.00,302.35 Z" fill="#e6effa" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M260.00,265.65 L321.00,256.65 L321.00,299.35 L260.00,308.35 Z" fill="#e6effa" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M275.25,263.40 L275.25,306.10" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M260.00,276.32 L321.00,267.32" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M290.50,261.15 L290.50,303.85" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M260.00,287.00 L321.00,278.00" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M305.75,258.90 L305.75,301.60" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M260.00,297.67 L321.00,288.67" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<text x="296" y="349.81" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#245799">A₂  ·  256²</text>
+<path d="M492.00,247.65 L553.00,238.65 L553.00,281.35 L492.00,290.35 Z" fill="#e6effa" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M486.00,253.65 L547.00,244.65 L547.00,287.35 L486.00,296.35 Z" fill="#e6effa" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M480.00,259.65 L541.00,250.65 L541.00,293.35 L480.00,302.35 Z" fill="#e6effa" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M474.00,265.65 L535.00,256.65 L535.00,299.35 L474.00,308.35 Z" fill="#e6effa" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M489.25,263.40 L489.25,306.10" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M474.00,276.32 L535.00,267.32" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M504.50,261.15 L504.50,303.85" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M474.00,287.00 L535.00,278.00" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M519.75,258.90 L519.75,301.60" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M474.00,297.67 L535.00,288.67" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<text x="510" y="349.81" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#245799">B₁  ·  256²</text>
+<text x="404" y="288.455" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#455e73">拼接</text>
+<path d="M573.00,288.00 L634.75,288.00" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<path d="M643.00,288.00 L632.00,293.06 L632.00,282.94 Z" fill="#245799" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" stroke-dasharray="none"/>
+<rect x="654" y="240" width="20" height="11" rx="0" fill="#e6effa" stroke="#245799" stroke-width="1.25"/>
+<rect x="654" y="252" width="20" height="11" rx="0" fill="#e6effa" stroke="#245799" stroke-width="1.25"/>
+<rect x="654" y="264" width="20" height="11" rx="0" fill="#e6effa" stroke="#245799" stroke-width="1.25"/>
+<rect x="654" y="276" width="20" height="11" rx="0" fill="#e6effa" stroke="#245799" stroke-width="1.25"/>
+<rect x="654" y="288" width="20" height="11" rx="0" fill="#aacddd" stroke="#245799" stroke-width="1.25"/>
+<rect x="654" y="300" width="20" height="11" rx="0" fill="#aacddd" stroke="#245799" stroke-width="1.25"/>
+<rect x="654" y="312" width="20" height="11" rx="0" fill="#aacddd" stroke="#245799" stroke-width="1.25"/>
+<rect x="654" y="324" width="20" height="11" rx="0" fill="#aacddd" stroke="#245799" stroke-width="1.25"/>
+<text x="664" y="362.1" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#245799">8 维</text>
+<path d="M681.00,288.00 L711.75,288.00" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<path d="M720.00,288.00 L709.00,293.06 L709.00,282.94 Z" fill="#245799" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" stroke-dasharray="none"/>
+<rect x="723" y="240" width="229" height="96" rx="6" fill="#e6effa" stroke="#245799" stroke-width="1.9"/>
+<text x="837.5" y="280.165" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#245799">共享仿射</text>
+<text x="837.5" y="313.1" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#142a3e">8 → 9</text>
+<path d="M953.00,288.00 L988.75,288.00" fill="none" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<path d="M997.00,288.00 L986.00,293.06 L986.00,282.94 Z" fill="#245799" stroke="#245799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" stroke-dasharray="none"/>
+<path d="M278.00,433.65 L339.00,424.65 L339.00,467.35 L278.00,476.35 Z" fill="#def3ee" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M272.00,439.65 L333.00,430.65 L333.00,473.35 L272.00,482.35 Z" fill="#def3ee" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M266.00,445.65 L327.00,436.65 L327.00,479.35 L266.00,488.35 Z" fill="#def3ee" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M260.00,451.65 L321.00,442.65 L321.00,485.35 L260.00,494.35 Z" fill="#def3ee" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M275.25,449.40 L275.25,492.10" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M260.00,462.32 L321.00,453.32" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M290.50,447.15 L290.50,489.85" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M260.00,473.00 L321.00,464.00" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M305.75,444.90 L305.75,487.60" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M260.00,483.67 L321.00,474.67" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<text x="296" y="535.81" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#006c68">F₂  ·  256²</text>
+<path d="M485.00,428.75 L560.00,419.75 L560.00,472.25 L485.00,481.25 Z" fill="#def3ee" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M479.00,434.75 L554.00,425.75 L554.00,478.25 L479.00,487.25 Z" fill="#def3ee" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M473.00,440.75 L548.00,431.75 L548.00,484.25 L473.00,493.25 Z" fill="#def3ee" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M467.00,446.75 L542.00,437.75 L542.00,490.25 L467.00,499.25 Z" fill="#def3ee" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" stroke-dasharray="none"/>
+<path d="M485.75,444.50 L485.75,497.00" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M467.00,459.88 L542.00,450.88" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M504.50,442.25 L504.50,494.75" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M467.00,473.00 L542.00,464.00" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M523.25,440.00 L523.25,492.50" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<path d="M467.00,486.12 L542.00,477.12" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05" stroke-dasharray="none"/>
+<text x="510" y="535.81" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#006c68">F₁  ·  512²</text>
+<text x="404" y="474.455" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#455e73">拼接</text>
+<path d="M573.00,474.00 L634.75,474.00" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<path d="M643.00,474.00 L632.00,479.06 L632.00,468.94 Z" fill="#006c68" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" stroke-dasharray="none"/>
+<rect x="654" y="426" width="20" height="11" rx="0" fill="#def3ee" stroke="#006c68" stroke-width="1.25"/>
+<rect x="654" y="438" width="20" height="11" rx="0" fill="#def3ee" stroke="#006c68" stroke-width="1.25"/>
+<rect x="654" y="450" width="20" height="11" rx="0" fill="#def3ee" stroke="#006c68" stroke-width="1.25"/>
+<rect x="654" y="462" width="20" height="11" rx="0" fill="#def3ee" stroke="#006c68" stroke-width="1.25"/>
+<rect x="654" y="474" width="20" height="11" rx="0" fill="#96d4c9" stroke="#006c68" stroke-width="1.25"/>
+<rect x="654" y="486" width="20" height="11" rx="0" fill="#96d4c9" stroke="#006c68" stroke-width="1.25"/>
+<rect x="654" y="498" width="20" height="11" rx="0" fill="#96d4c9" stroke="#006c68" stroke-width="1.25"/>
+<rect x="654" y="510" width="20" height="11" rx="0" fill="#96d4c9" stroke="#006c68" stroke-width="1.25"/>
+<text x="664" y="548.1" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#006c68">8 维</text>
+<path d="M681.00,474.00 L711.75,474.00" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<path d="M720.00,474.00 L709.00,479.06 L709.00,468.94 Z" fill="#006c68" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" stroke-dasharray="none"/>
+<rect x="723" y="426" width="229" height="96" rx="6" fill="#def3ee" stroke="#006c68" stroke-width="1.9"/>
+<text x="837.5" y="466.165" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006c68">分组仿射 + 差分</text>
+<text x="837.5" y="499.1" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#142a3e">8 → 9  与  8 → 2 → 9</text>
+<path d="M953.00,474.00 L988.75,474.00" fill="none" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<path d="M997.00,474.00 L986.00,479.06 L986.00,468.94 Z" fill="#006c68" stroke="#006c68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" stroke-dasharray="none"/>
+<rect x="1000" y="72" width="323" height="463" rx="4" fill="#ffffff" stroke="#cbd6de" stroke-width="1.8"/>
+<rect x="1024" y="112" width="25" height="25" rx="0" fill="#fff0df" stroke="#b14b18" stroke-width="1.8"/>
+<rect x="1055" y="112" width="25" height="25" rx="0" fill="#fff0df" stroke="#b14b18" stroke-width="1.8"/>
+<rect x="1086" y="112" width="25" height="25" rx="0" fill="#fff0df" stroke="#b14b18" stroke-width="1.8"/>
+<text x="1140" y="131.52" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#b14b18">底色 × 3</text>
+<text x="1160" y="178.81" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#142a3e">R    G    B</text>
+<path d="M1020.00,216.00 L1304.00,216.00" fill="none" stroke="#cbd6de" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" stroke-dasharray="none"/>
+<rect x="1024" y="268" width="25" height="25" rx="0" fill="#f1ebfa" stroke="#715198" stroke-width="1.8"/>
+<rect x="1055" y="268" width="25" height="25" rx="0" fill="#f1ebfa" stroke="#715198" stroke-width="1.8"/>
+<rect x="1086" y="268" width="25" height="25" rx="0" fill="#f1ebfa" stroke="#715198" stroke-width="1.8"/>
+<text x="1140" y="287.52" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#715198">法线 × 3</text>
+<text x="1160" y="334.81" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#142a3e">x    y    z</text>
+<path d="M1020.00,371.00 L1304.00,371.00" fill="none" stroke="#cbd6de" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" stroke-dasharray="none"/>
+<rect x="1024" y="423" width="25" height="25" rx="0" fill="#def3ee" stroke="#006c68" stroke-width="1.8"/>
+<rect x="1055" y="423" width="25" height="25" rx="0" fill="#def3ee" stroke="#006c68" stroke-width="1.8"/>
+<rect x="1086" y="423" width="25" height="25" rx="0" fill="#def3ee" stroke="#006c68" stroke-width="1.8"/>
+<text x="1140" y="442.52" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#006c68">标量 × 3</text>
+<text x="1160" y="489.81" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#142a3e">粗糙度、金属度、AO</text>
+</svg>

@@ -1,0 +1,28 @@
+# Sponza 同机位渲染原图
+
+每张 PNG 为 1440×810 像素。各列只改变四套材质的表示。神经方案均采用 Joint + ALC，完整双链对应归档中的 `b0_full_joint`。原图参考未使用神经压缩，直接 BC7 也无需神经解码。
+
+| 机位 | 原始材质 | 直接 BC7 | B0 1024 | B0 913 | Shift XR2 |
+|:---|---|---|---|---|---|
+| 石板路 | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/floor/reference.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/floor/bc7.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/floor/b0_full_joint.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/floor/b0_matched.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/floor/shift_xr2.png) |
+| 石雕 | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/crest/reference.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/crest/bc7.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/crest/b0_full_joint.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/crest/b0_matched.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/crest/shift_xr2.png) |
+| 红布 | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/weave/reference.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/weave/bc7.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/weave/b0_full_joint.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/weave/b0_matched.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/weave/shift_xr2.png) |
+| 中庭 | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/atrium/reference.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/atrium/bc7.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/atrium/b0_full_joint.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/atrium/b0_matched.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/atrium/shift_xr2.png) |
+| 拱廊 | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/fabric/reference.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/data/screenshots/fabric/bc7.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/fabric/b0_full_joint.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/fabric/b0_matched.png) | [PNG](https://media.githubusercontent.com/media/L1nkkkk/ntc_learning/ae095b72564755ec97f38b19fb85310047e8ce33/lfntc2/lf2_004r/data/screenshots/fabric/shift_xr2.png) |
+
+[返回论文](README.md) · [逐帧结果](replay.csv) · [核对相机、遮罩与渲染图](replay.py)
+
+用 `lfntc2` 工作树运行以下命令。另一个工作树 `../pc-copy` 位于 [35bf84c](https://github.com/L1nkkkk/ntc_learning/tree/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026)。第一条命令只读取 JSON。第二条另需两边的 Git LFS 实物、Pillow 和 NumPy，逐张验证图片哈希和静帧目标区误差。
+
+```bash
+python lfntc2/paper/replay.py ../pc-copy/pc/exp026/data
+python lfntc2/paper/replay.py ../pc-copy/pc/exp026/data --pictures
+```
+
+屏幕 PSNR 以 RGB8 的 255 为峰值。PC 归档只取直接 BC7 一列，其他压缩方案均来自 LF2-004R。`replay.csv` 的末三行分别按五个固定机位、漫游和留出路线合并全部像素。`b0_full` 列额外保留冻结头量化的完整双链，供第 7 节复核。两条动态路线仅归档逐帧误差、覆盖数和哈希。
+
+图 1 三个局部区域的左上角坐标从画面左上角 (0, 0) 开始，依次是 (964, 546)、(662, 261)、(101, 330)，尺寸 144×135。图 6 两组裁切起点是 (940, 534)、(600, 237)，尺寸 192×126。图 6 的误差在 RGB8 整数值上逐通道作差、取绝对值、乘 8 并限幅。所有分数都在原始像素上计算。
+
+第 6 节的 53.73% 使用 [分项记录](https://github.com/L1nkkkk/ntc_learning/blob/lfntc2/lfntc2/lf2_004r/analysis/buckets.csv) 中 `holdout` 的 `shift_xr2` 与 `b0_full_joint` 两列。石板路 LOD 1 至 2 的差额为 49,339,725，整条路线差额为 91,836,770。原表的 `net_pct` 对应另一列 `b0_full`，不直接用于本对照。
+
+Sponza © 2016 Crytek。原始模型 Marko Dabrovic，Crytek 版本 Frank Meinl，PBR 纹理 Alexandre Pestana。[场景许可](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Sponza/README.md#legal)。
