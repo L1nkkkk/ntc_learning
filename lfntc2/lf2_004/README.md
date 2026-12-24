@@ -2,7 +2,7 @@
 
 **当 B0 与 Shift XR2 都完成 3,000 步预训练、6,000 步续训和联合量化，谁的 BC7 成品更好？** 分开回答同主网格与相近部署字节两个问题。先固定步数和选型规则，再看留出数据。
 
-[本机执行单](AGENT_PROMPT.md) · [实验入口](run_lf2_004.py) · [续训](train004.py) · [量化与导出](codec004.py) · [双链分层选择](layers004.py) · [原生读回](study004.py) · [验收](verify004.py)
+[正式报告](REPORT.md) · [本机执行单](AGENT_PROMPT.md) · [实验入口](run_lf2_004.py) · [续训](train004.py) · [量化与导出](codec004.py) · [双链分层选择](layers004.py) · [原生读回](study004.py) · [验收](verify004.py)
 
 ## 为什么要补这个对照
 

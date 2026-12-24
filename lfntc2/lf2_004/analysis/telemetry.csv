@@ -1,0 +1,5 @@
+phase,count,span_s,median_gpu_pct,peak_used_MiB,peak_W,peak_C
+all,975,4926.36,37,6100,75.69,52
+fit,660,,38,6100,50.08,52
+bc7,286,,25.5,6055,75.69,46
+vk,28,,21,5757,42.56,40
