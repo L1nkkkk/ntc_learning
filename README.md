@@ -7,7 +7,7 @@ with NVIDIA RTXNTC as background reference.
 
 | 研究线 | 维护分支 | 当前工作 |
 |---|---|---|
-| [LFNTC 2.0](lfntc2/README.md) | [lfntc2](https://github.com/L1nkkkk/ntc_learning/tree/lfntc2/lfntc2) | [LF2-001 技术报告](lfntc2/lf2_001/REPORT.md) 两套 1K 材质的单链 Base 平均编码与验收用时从 91.63 秒降至 44.34 秒/套 |
+| [LFNTC 2.0](lfntc2/README.md) | [lfntc2](https://github.com/L1nkkkk/ntc_learning/tree/lfntc2/lfntc2) | [LF2-002 教师训练](lfntc2/lf2_002/README.md) · [本地执行单](lfntc2/lf2_002/AGENT_PROMPT.md) · [LF2-001 技术报告](lfntc2/lf2_001/REPORT.md) |
 | [PC 架构与运行时](https://github.com/L1nkkkk/ntc_learning/tree/pc/pc) | `pc` | [EXP-026](https://github.com/L1nkkkk/ntc_learning/blob/35bf84c43e1f7e5fd29967cf7b349fffa491ab2d/pc/exp026/REPORT.md) 保留 Shift XR2 运行时 |
 | [离线训练与编码](training/README.md) | [training](https://github.com/L1nkkkk/ntc_learning/tree/training/training) | [TRAIN-009](training/train009/REPORT.md) 分层 BC7 与短训练对照 |
 
