@@ -13,7 +13,7 @@ git fetch origin refs/heads/lfntc2:refs/remotes/origin/lfntc2 refs/heads/pc:refs
 if ($LASTEXITCODE) { throw "fetch failed" }
 ```
 
-优先复用 `lfntc2` 工作树。没有本地分支时执行 `git worktree add --track -b lfntc2 ../ntc-lf2 origin/lfntc2`。已有本地分支但未挂载时执行 `git worktree add ../ntc-lf2 lfntc2`。切到该工作树根目录，后续均在这里执行。如仓库配置 Git LFS，可在新建工作树时只对当前进程临时设置 `GIT_LFS_SKIP_SMUDGE=1`，本轮从原来的 Sponza 缓存读取素材。
+优先复用 `lfntc2` 工作树。没有本地分支时执行 `git worktree add --no-track -b lfntc2 ../ntc-lf2 origin/lfntc2`。已有本地分支但未挂载时执行 `git worktree add ../ntc-lf2 lfntc2`。首次创建用显式远端引用，兼容只跟踪部分分支的旧克隆。切到该工作树根目录，后续均在这里执行。如仓库配置 Git LFS，可在新建工作树时只对当前进程临时设置 `GIT_LFS_SKIP_SMUDGE=1`，本轮从原来的 Sponza 缓存读取素材。
 
 ```powershell
 if ((git branch --show-current) -ne "lfntc2") { throw "wrong worktree" }
