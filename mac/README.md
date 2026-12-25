@@ -4,6 +4,8 @@
 
 [MAC-001 预检](mac001/README.md) · [本机执行单](mac001/AGENT_PROMPT.md) · [PC 线](https://github.com/L1nkkkk/ntc_learning/tree/pc/pc) · [训练线](https://github.com/L1nkkkk/ntc_learning/tree/training/training)
 
+[LRO-AF · M4 过滤探针](lro_af/README.md) · [合并执行单](lro_af/AGENT_PROMPT.md)
+
 ## 快速开始
 
 在有图形桌面的 M4 Mac 上安装 [Godot 4.7.2 标准版](https://godotengine.org/download/archive/4.7.2-stable/)，打开一次后退出。已有独立 `mac` 工作区可直接运行后三条命令。新机器只需 Git、Bash 和 Godot。
