@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="458" viewBox="0 0 1120 458">
+<title>EXP-027 的连续斜坡和两条路线的八轮配对结果</title>
+<rect width="1120" height="458" fill="#FBFCFC"/>
+<g font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30.00" y="44.00" text-anchor="start" fill="#142C46" font-size="23" font-weight="700">全屏材质读取与解码</text>
+<text x="592.00" y="44.00" text-anchor="start" fill="#142C46" font-size="23" font-weight="700">XR2 相对三张 BC7 的视口开销</text>
+<text x="30.00" y="74.00" text-anchor="start" fill="#586D80" font-size="16" font-weight="400">2560 × 1440  ·  连续 LOD  ·  微秒</text>
+<text x="592.00" y="74.00" text-anchor="start" fill="#586D80" font-size="16" font-weight="400">1440 × 810  ·  同轮 GPU P50 之比减一</text>
+<path d="M560.00 30.00 L560.00 421.00" stroke="#DFE5EA" stroke-width="1"/>
+<text x="30.00" y="138.00" text-anchor="start" fill="#142C46" font-size="16" font-weight="400">3 × BC7</text>
+<rect x="142.00" y="123.00" width="168.57" height="20" rx="2.5" fill="#586D80"/>
+<text x="318.57" y="138.00" text-anchor="start" fill="#586D80" font-size="16" font-weight="600">69.66</text>
+<text x="30.00" y="192.00" text-anchor="start" fill="#142C46" font-size="16" font-weight="400">B0</text>
+<rect x="142.00" y="177.00" width="189.03" height="20" rx="2.5" fill="#36679F"/>
+<text x="339.03" y="192.00" text-anchor="start" fill="#36679F" font-size="16" font-weight="600">78.11</text>
+<text x="30.00" y="246.00" text-anchor="start" fill="#142C46" font-size="16" font-weight="400">Shift XR2</text>
+<rect x="142.00" y="231.00" width="287.61" height="20" rx="2.5" fill="#007969"/>
+<text x="437.61" y="246.00" text-anchor="start" fill="#007969" font-size="16" font-weight="600">118.85</text>
+<text x="30.00" y="300.00" text-anchor="start" fill="#142C46" font-size="16" font-weight="400">Chain R2</text>
+<rect x="142.00" y="285.00" width="304.94" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="454.94" y="300.00" text-anchor="start" fill="#BF4D26" font-size="16" font-weight="600">126.01</text>
+<text x="30.00" y="354.00" text-anchor="start" fill="#142C46" font-size="16" font-weight="400">Chain R3</text>
+<rect x="142.00" y="339.00" width="310.75" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="460.75" y="354.00" text-anchor="start" fill="#BF4D26" font-size="16" font-weight="600">128.41</text>
+<path d="M387.74 102.00 L387.74 374.00" stroke="#142C46" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="30.00" y="413.00" text-anchor="start" fill="#586D80" font-size="15" font-weight="400">竖线为 B0 的 1.30 倍，约 101.55 µs</text>
+<text x="632.00" y="362.80" text-anchor="end" fill="#586D80" font-size="14" font-weight="400">-2%</text>
+<path d="M646.00 357.80 L1086.00 357.80" stroke="#DEE6EA" stroke-width="1"/>
+<text x="632.00" y="320.80" text-anchor="end" fill="#BF4D26" font-size="14" font-weight="400">3%</text>
+<path d="M646.00 315.80 L1086.00 315.80" stroke="#BF4D26" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="632.00" y="262.00" text-anchor="end" fill="#586D80" font-size="14" font-weight="400">10%</text>
+<path d="M646.00 257.00 L1086.00 257.00" stroke="#DEE6EA" stroke-width="1"/>
+<text x="632.00" y="220.00" text-anchor="end" fill="#586D80" font-size="14" font-weight="400">15%</text>
+<path d="M646.00 215.00 L1086.00 215.00" stroke="#DEE6EA" stroke-width="1"/>
+<text x="632.00" y="178.00" text-anchor="end" fill="#586D80" font-size="14" font-weight="400">20%</text>
+<path d="M646.00 173.00 L1086.00 173.00" stroke="#DEE6EA" stroke-width="1"/>
+<text x="632.00" y="136.00" text-anchor="end" fill="#586D80" font-size="14" font-weight="400">25%</text>
+<path d="M646.00 131.00 L1086.00 131.00" stroke="#DEE6EA" stroke-width="1"/>
+<text x="670.00" y="383.00" text-anchor="middle" fill="#586D80" font-size="14" font-weight="400">1</text>
+<circle cx="664.00" cy="320.64" r="5.2" fill="#007969" stroke="white" stroke-width="1.5"/>
+<circle cx="676.00" cy="142.42" r="5.2" fill="#36679F" stroke="white" stroke-width="1.5"/>
+<text x="726.00" y="383.00" text-anchor="middle" fill="#586D80" font-size="14" font-weight="400">2</text>
+<circle cx="720.00" cy="321.91" r="5.2" fill="#007969" stroke="white" stroke-width="1.5"/>
+<circle cx="732.00" cy="320.00" r="5.2" fill="#36679F" stroke="white" stroke-width="1.5"/>
+<text x="782.00" y="383.00" text-anchor="middle" fill="#586D80" font-size="14" font-weight="400">3</text>
+<circle cx="776.00" cy="319.30" r="5.2" fill="#007969" stroke="white" stroke-width="1.5"/>
+<circle cx="788.00" cy="349.86" r="5.2" fill="#36679F" stroke="white" stroke-width="1.5"/>
+<text x="838.00" y="383.00" text-anchor="middle" fill="#586D80" font-size="14" font-weight="400">4</text>
+<circle cx="832.00" cy="320.61" r="5.2" fill="#007969" stroke="white" stroke-width="1.5"/>
+<circle cx="844.00" cy="286.61" r="5.2" fill="#36679F" stroke="white" stroke-width="1.5"/>
+<text x="894.00" y="383.00" text-anchor="middle" fill="#586D80" font-size="14" font-weight="400">5</text>
+<circle cx="888.00" cy="317.99" r="5.2" fill="#007969" stroke="white" stroke-width="1.5"/>
+<circle cx="900.00" cy="321.88" r="5.2" fill="#36679F" stroke="white" stroke-width="1.5"/>
+<text x="950.00" y="383.00" text-anchor="middle" fill="#586D80" font-size="14" font-weight="400">6</text>
+<circle cx="944.00" cy="318.02" r="5.2" fill="#007969" stroke="white" stroke-width="1.5"/>
+<circle cx="956.00" cy="321.94" r="5.2" fill="#36679F" stroke="white" stroke-width="1.5"/>
+<text x="1006.00" y="383.00" text-anchor="middle" fill="#586D80" font-size="14" font-weight="400">7</text>
+<circle cx="1000.00" cy="317.99" r="5.2" fill="#007969" stroke="white" stroke-width="1.5"/>
+<circle cx="1012.00" cy="313.04" r="5.2" fill="#36679F" stroke="white" stroke-width="1.5"/>
+<text x="1062.00" y="383.00" text-anchor="middle" fill="#586D80" font-size="14" font-weight="400">8</text>
+<circle cx="1056.00" cy="320.61" r="5.2" fill="#007969" stroke="white" stroke-width="1.5"/>
+<circle cx="1068.00" cy="140.85" r="5.2" fill="#36679F" stroke="white" stroke-width="1.5"/>
+<circle cx="660.00" cy="415.00" r="5.2" fill="#007969" stroke="white" stroke-width="1.5"/>
+<text x="673.00" y="420.00" text-anchor="start" fill="#334559" font-size="15" font-weight="400">漫游</text>
+<circle cx="760.00" cy="415.00" r="5.2" fill="#36679F" stroke="white" stroke-width="1.5"/>
+<text x="773.00" y="420.00" text-anchor="start" fill="#334559" font-size="15" font-weight="400">留出</text>
+<text x="1085.00" y="420.00" text-anchor="end" fill="#586D80" font-size="14" font-weight="400">横轴为轮次，虚线为 3% 目标</text>
+</g></svg>

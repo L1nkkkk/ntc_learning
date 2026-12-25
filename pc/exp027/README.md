@@ -1,6 +1,6 @@
 # EXP-027 · LRO 与 Shift XR2-Chain
 
-[Windows 执行单](AGENT_PROMPT.md) · [EXP-026](../exp026/REPORT.md) · [M4 过滤探针](https://github.com/L1nkkkk/ntc_learning/tree/mac/mac/lro_af)
+[Windows 实测报告](REPORT.md) · [分析表](analysis/) · [Windows 执行单](AGENT_PROMPT.md) · [EXP-026](../exp026/REPORT.md) · [M4 过滤探针](https://github.com/L1nkkkk/ntc_learning/tree/mac/mac/lro_af)
 
 **本轮要回答的问题**　直接用三张 BC7 贴图时，单链解码在相同画面上究竟多花多少时间？能否让最常出现的三个 LOD 区间共用一段计算，同时守住相邻尺度的连续性？
 

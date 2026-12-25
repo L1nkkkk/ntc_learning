@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="458" viewBox="0 0 1120 458">
+<title>Chain 相对 XR2 的局部计时收益和跨尺度损失</title>
+<rect width="1120" height="458" fill="#FBFCFC"/>
+<g font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30.00" y="44.00" text-anchor="start" fill="#142C46" font-size="22" font-weight="700">Chain R2 相对 XR2 的耗时变化</text>
+<text x="30.00" y="74.00" text-anchor="start" fill="#586D80" font-size="16" font-weight="400">同轮比较  ·  负值表示更快</text>
+<text x="595.00" y="44.00" text-anchor="start" fill="#142C46" font-size="22" font-weight="700">相对 XR2 的内点 PSNR 变化</text>
+<text x="595.00" y="74.00" text-anchor="start" fill="#586D80" font-size="16" font-weight="400">每段七个内点  ·  负值表示画质下降</text>
+<path d="M562.00 30.00 L562.00 425.00" stroke="#DFE5EA" stroke-width="1"/>
+<text x="30.00" y="129.00" text-anchor="start" fill="#142C46" font-size="15" font-weight="400">LOD 0.5</text>
+<rect x="257.00" y="114.00" width="208.29" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="472.29" y="129.00" text-anchor="start" fill="#BF4D26" font-size="15" font-weight="600">+33.6%</text>
+<text x="30.00" y="175.00" text-anchor="start" fill="#142C46" font-size="15" font-weight="400">LOD 1.5</text>
+<rect x="257.00" y="160.00" width="18.23" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="282.23" y="175.00" text-anchor="start" fill="#BF4D26" font-size="15" font-weight="600">+2.9%</text>
+<text x="30.00" y="221.00" text-anchor="start" fill="#142C46" font-size="15" font-weight="400">LOD 2.5</text>
+<rect x="216.08" y="206.00" width="40.92" height="20" rx="2.5" fill="#007969"/>
+<text x="209.08" y="221.00" text-anchor="end" fill="#007969" font-size="15" font-weight="600">-6.6%</text>
+<text x="30.00" y="267.00" text-anchor="start" fill="#142C46" font-size="15" font-weight="400">LOD 3.5</text>
+<rect x="257.00" y="252.00" width="19.02" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="283.02" y="267.00" text-anchor="start" fill="#BF4D26" font-size="15" font-weight="600">+3.1%</text>
+<text x="30.00" y="313.00" text-anchor="start" fill="#142C46" font-size="15" font-weight="400">LOD 4.5</text>
+<rect x="257.00" y="298.00" width="29.71" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="293.71" y="313.00" text-anchor="start" fill="#BF4D26" font-size="15" font-weight="600">+4.8%</text>
+<text x="30.00" y="359.00" text-anchor="start" fill="#142C46" font-size="15" font-weight="400">1.5 / 2.5 交错</text>
+<rect x="197.72" y="344.00" width="59.28" height="20" rx="2.5" fill="#007969"/>
+<text x="190.72" y="359.00" text-anchor="end" fill="#007969" font-size="15" font-weight="600">-9.6%</text>
+<text x="30.00" y="405.00" text-anchor="start" fill="#142C46" font-size="15" font-weight="400">连续斜坡</text>
+<rect x="257.00" y="390.00" width="38.22" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="302.22" y="405.00" text-anchor="start" fill="#BF4D26" font-size="15" font-weight="600">+6.2%</text>
+<path d="M257.00 101.00 L257.00 421.00" stroke="#142C46" stroke-width="1"/>
+<text x="594.00" y="140.00" text-anchor="start" fill="#142C46" font-size="16" font-weight="400">0 → 1</text>
+<rect x="962.27" y="113.00" width="99.73" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="955.27" y="128.00" text-anchor="end" fill="#BF4D26" font-size="15" font-weight="600">-1.37</text>
+<rect x="1025.20" y="135.00" width="36.80" height="20" rx="2.5" fill="#36679F"/>
+<text x="1018.20" y="150.00" text-anchor="end" fill="#36679F" font-size="15" font-weight="600">-0.50</text>
+<text x="594.00" y="195.00" text-anchor="start" fill="#142C46" font-size="16" font-weight="400">1 → 2</text>
+<rect x="858.54" y="168.00" width="203.46" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="851.54" y="183.00" text-anchor="end" fill="#BF4D26" font-size="15" font-weight="600">-2.79</text>
+<rect x="983.90" y="190.00" width="78.10" height="20" rx="2.5" fill="#36679F"/>
+<text x="976.90" y="205.00" text-anchor="end" fill="#36679F" font-size="15" font-weight="600">-1.07</text>
+<text x="594.00" y="250.00" text-anchor="start" fill="#142C46" font-size="16" font-weight="400">2 → 3</text>
+<rect x="862.41" y="223.00" width="199.59" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="855.41" y="238.00" text-anchor="end" fill="#BF4D26" font-size="15" font-weight="600">-2.73</text>
+<rect x="996.27" y="245.00" width="65.73" height="20" rx="2.5" fill="#36679F"/>
+<text x="989.27" y="260.00" text-anchor="end" fill="#36679F" font-size="15" font-weight="600">-0.90</text>
+<text x="594.00" y="305.00" text-anchor="start" fill="#142C46" font-size="16" font-weight="400">3 → 4</text>
+<rect x="724.68" y="278.00" width="337.32" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="717.68" y="293.00" text-anchor="end" fill="#BF4D26" font-size="15" font-weight="600">-4.62</text>
+<rect x="922.69" y="300.00" width="139.31" height="20" rx="2.5" fill="#36679F"/>
+<text x="915.69" y="315.00" text-anchor="end" fill="#36679F" font-size="15" font-weight="600">-1.91</text>
+<text x="594.00" y="360.00" text-anchor="start" fill="#142C46" font-size="16" font-weight="400">4 → 5</text>
+<rect x="849.50" y="333.00" width="212.50" height="20" rx="2.5" fill="#BF4D26"/>
+<text x="842.50" y="348.00" text-anchor="end" fill="#BF4D26" font-size="15" font-weight="600">-2.91</text>
+<rect x="1010.55" y="355.00" width="51.45" height="20" rx="2.5" fill="#36679F"/>
+<text x="1003.55" y="370.00" text-anchor="end" fill="#36679F" font-size="15" font-weight="600">-0.70</text>
+<path d="M1062.00 104.00 L1062.00 382.00" stroke="#142C46" stroke-width="1"/>
+<circle cx="665.00" cy="409.00" r="5.2" fill="#BF4D26" stroke="white" stroke-width="1.5"/>
+<text x="679.00" y="414.00" text-anchor="start" fill="#142C46" font-size="15" font-weight="400">Chain R2</text>
+<circle cx="835.00" cy="409.00" r="5.2" fill="#36679F" stroke="white" stroke-width="1.5"/>
+<text x="849.00" y="414.00" text-anchor="start" fill="#142C46" font-size="15" font-weight="400">Chain R3</text>
+<text x="1062.00" y="414.00" text-anchor="end" fill="#586D80" font-size="14" font-weight="400">单位 dB</text>
+</g></svg>

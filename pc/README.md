@@ -6,9 +6,9 @@
 
 ## 从哪里开始
 
-**新实验**　[EXP-027 · LRO 与 Shift XR2-Chain](exp027/README.md) 比较直接三张 BC7、双链 B0 和单链 XR2 的实际解码成本，同时测量链式低秩投影、精度和各向异性过滤。[Windows 执行单](exp027/AGENT_PROMPT.md) · [M4 执行单](https://github.com/L1nkkkk/ntc_learning/blob/mac/mac/lro_af/AGENT_PROMPT.md)
+**最新结果**　[EXP-027 · Windows 运行开销](exp027/REPORT.md) 在 RTX 5060 Ti 上，XR2 相对直接三张 BC7 节省 66.45% 部署字节，连续斜坡慢 70.51%。Sponza 漫游的视口 GPU P50 配对增加 2.51%，留出路线增加 2.91%，仅 4/8 轮落在 3% 内。后验 Chain R2 在连续斜坡比原 XR2 慢 6.17%，Q35 低 2.884 dB。[分析表](exp027/analysis/) · [Windows 执行单](exp027/AGENT_PROMPT.md) · [M4 执行单](https://github.com/L1nkkkk/ntc_learning/blob/mac/mac/lro_af/AGENT_PROMPT.md)
 
-**最新结果**　[EXP-026 · 单链 LOD 与解码耗时](exp026/REPORT.md) 在 Sponza 上，Shift XR2 1024 相对 G2 的 Q35 提高 1.065 dB，漫游和留出路线的目标区分别提高 0.180、0.234 dB，视口 GPU 中位时间约少 0.5%。相对完整 B0，载荷少 19.87%，Q35 低 0.478 dB。952 档载荷少 30.59%，Q35 低 0.894 dB。[数据与曲线](exp026/analysis/) · [截图](exp026/data/screenshots/)
+**单链基线**　[EXP-026 · 单链 LOD 与解码耗时](exp026/REPORT.md) 在 Sponza 上，Shift XR2 1024 相对 G2 的 Q35 提高 1.065 dB，漫游和留出路线的目标区分别提高 0.180、0.234 dB，视口 GPU 中位时间约少 0.5%。相对完整 B0，载荷少 19.87%，Q35 低 0.478 dB。952 档载荷少 30.59%，Q35 低 0.894 dB。[数据与曲线](exp026/analysis/) · [截图](exp026/data/screenshots/)
 
 **TPS 计划**　[EXP-024 · 原尺寸联合训练模型的 Godot 评测](exp024/README.md) 复用 [TRAIN-001](../training/train001/README.md) 验收的模型，分开比较同网格与相近字节预算，并归档固定镜头的游戏截图。EXP-024 仍在等待全套模型。离线训练与快速投影由 [training 分支](https://github.com/L1nkkkk/ntc_learning/tree/training/training) 维护，原 EXP-023B 草案归入 [TRAIN-002](../training/train002/README.md)。
 
