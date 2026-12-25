@@ -6,6 +6,8 @@
 
 ## 从哪里开始
 
+**新实验**　[EXP-027 · LRO 与 Shift XR2-Chain](exp027/README.md) 比较直接三张 BC7、双链 B0 和单链 XR2 的实际解码成本，同时测量链式低秩投影、精度和各向异性过滤。[Windows 执行单](exp027/AGENT_PROMPT.md) · [M4 执行单](https://github.com/L1nkkkk/ntc_learning/blob/mac/mac/lro_af/AGENT_PROMPT.md)
+
 **最新结果**　[EXP-026 · 单链 LOD 与解码耗时](exp026/REPORT.md) 在 Sponza 上，Shift XR2 1024 相对 G2 的 Q35 提高 1.065 dB，漫游和留出路线的目标区分别提高 0.180、0.234 dB，视口 GPU 中位时间约少 0.5%。相对完整 B0，载荷少 19.87%，Q35 低 0.478 dB。952 档载荷少 30.59%，Q35 低 0.894 dB。[数据与曲线](exp026/analysis/) · [截图](exp026/data/screenshots/)
 
 **TPS 计划**　[EXP-024 · 原尺寸联合训练模型的 Godot 评测](exp024/README.md) 复用 [TRAIN-001](../training/train001/README.md) 验收的模型，分开比较同网格与相近字节预算，并归档固定镜头的游戏截图。EXP-024 仍在等待全套模型。离线训练与快速投影由 [training 分支](https://github.com/L1nkkkk/ntc_learning/tree/training/training) 维护，原 EXP-023B 草案归入 [TRAIN-002](../training/train002/README.md)。

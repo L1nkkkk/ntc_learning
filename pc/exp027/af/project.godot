@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="XR2 AF sampler diagnostic"
+[display]
+window/size/viewport_width=64
+window/size/viewport_height=64
+[rendering]
+renderer/rendering_method="forward_plus"
+rendering_device/driver.macos="metal"
