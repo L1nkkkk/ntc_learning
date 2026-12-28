@@ -1,6 +1,6 @@
 # EXP-028 · Sponza 多材质推理压力与 LFNTC-FR
 
-[Windows 执行单](AGENT_PROMPT.md) · [EXP-027 基线](../exp027/REPORT.md) · [场景来源与署名](../exp025/CREDITS.md)
+[正式报告](REPORT.md) · [Windows 执行单](AGENT_PROMPT.md) · [EXP-027 基线](../exp027/REPORT.md) · [场景来源与署名](../exp025/CREDITS.md)
 
 这轮要测两个问题。越来越多的场景表面使用神经材质后，相比直接 3×BC7，视口 GPU 时间增加多少？固定特征角色的单链能否同时保留画质和低解码开销？
 
