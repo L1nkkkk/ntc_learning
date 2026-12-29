@@ -1,5 +1,7 @@
 """FBR-001: disjoint feature grids, raw affine arithmetic, physical target filtering."""
 from pathlib import Path
+from dataclasses import dataclass
+from functools import cached_property
 import hashlib
 import json
 import sys
@@ -13,10 +15,50 @@ PC = HERE.parent
 NAMES = ('weave', 'column', 'floor', 'crest')
 SEEDS = (1701, 1702)
 ARMS = ('J', 'A', 'R', 'G', 'P', 'F')
-K = 5
-SIDE = 512
-DIMS = tuple(SIDE >> i for i in range(10))
-OFF = np.cumsum([0] + [n*n for n in DIMS])
+
+@dataclass(frozen=True)
+class Layout:
+    side: int
+    k: int
+
+    def __post_init__(self):
+        if (self.side,self.k) not in ((512,5),(1024,6),(1024,5)):
+            raise ValueError('unsupported FBR layout')
+
+    @cached_property
+    def dims(self):
+        return tuple(self.side >> i for i in range(self.side.bit_length()))
+
+    @cached_property
+    def off(self):
+        return np.cumsum([0]+[n*n for n in self.dims])
+
+    @cached_property
+    def sizes(self):
+        return tuple(16*((n+3)//4)**2 for n in self.dims)
+
+    @property
+    def chain(self): return sum(self.sizes)
+
+    @property
+    def blocks(self): return (self.dims[self.k]//4)**2
+
+    @property
+    def batch(self): return self.side**2//256
+
+    @property
+    def last(self): return len(self.dims)-1
+
+    @property
+    def rows(self): return 8*self.last+1
+
+    def describe(self):
+        return dict(resolution=self.side,K=self.k,batch=self.batch,levels=len(self.dims),
+                    block_bytes=list(self.sizes),base_blocks=self.blocks)
+
+
+SMALL,MAIN,ALT = Layout(512,5),Layout(1024,6),Layout(1024,5)
+REFS = json.loads((HERE/'references.json').read_bytes())
 LIMIT = 127.5/256
 SHA = lambda b: hashlib.sha256(b).hexdigest()
 
@@ -26,7 +68,7 @@ def require(cond, why):
         raise ValueError(why)
 
 
-def source(name, assets):
+def material(name, assets, layout):
     """Use only pinned Sponza textures. No downloads, training worktree or TPS installation."""
     sys.path.insert(0, str(PC/'exp025'))
     import plan25
@@ -47,15 +89,28 @@ def source(name, assets):
     pbr = spec['pbrMetallicRoughness']
     for t in (spec['normalTexture'], pbr['baseColorTexture'], pbr['metallicRoughnessTexture']):
         valid(gltf['images'][gltf['textures'][t['index']]['source']]['uri'])
-    mat, levels = encode25.source(name, SIDE)
-    data = [encode25.m.ref.raw_to_physical_tensor(v, mat).numpy().astype('f8') for v in levels[:6]]
-    while len(data) < len(DIMS):
-        n = DIMS[len(data)]
-        x = data[-1].reshape(n, 2, n, 2, 9).mean((1,3))
-        v = x[..., 3:6]
-        v /= np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-6)
-        data.append(x)
-    return data
+    mat,levels = encode25.source(name,layout.side)
+    if layout.side==1024:
+        ref = REFS['materials'][name]
+        require(plan25.TARGETS[name]==ref['slot'],'wrong Sponza slot')
+        if SHA(mat.tensor.tobytes())!=ref['source']:
+            # Some CPU vector backends use a different summation order for 3D normals.
+            # Reconstruct using explicit float32 component sums, then insist on the old hash.
+            from PIL import Image
+            uri = gltf['images'][gltf['textures'][spec['normalTexture']['index']]['source']]['uri']
+            with Image.open(pkg.ASSETS/uri) as im:
+                normal = (np.array(im.convert('RGB'),dtype='f4')/255)*2-1
+            mat.tensor[...,3:6] = .5+.5*(normal/np.sqrt(np.sum(normal*normal,-1,keepdims=True)).clip(1e-6))
+            levels = [torch.from_numpy(mat.tensor)]
+            while len(levels[-1])>1:
+                levels.append(encode25.m.down(levels[-1],mat))
+        require(SHA(mat.tensor.tobytes())==ref['source'],'EXP-028 input mismatch: '+name)
+    require(tuple(len(t) for t in levels)==layout.dims,'source chain size')
+    return mat,[encode25.m.ref.raw_to_physical_tensor(v,mat).numpy() for v in levels]
+
+
+def source(name,assets,layout=SMALL):
+    return material(name,assets,layout)[1]
 
 
 def sample(g, uv):
@@ -84,11 +139,14 @@ def post(x):
     return out
 
 
-def split(g):
+def split(g,layout=SMALL):
+    OFF,DIMS = layout.off,layout.dims
+    require(g.shape==(OFF[-1],4),"wrong grid layout")
     return [g[l:r].reshape(n,n,4) for l,r,n in zip(OFF[:-1],OFF[1:],DIMS)]
 
 
-def init(seed):
+def init(seed,layout=SMALL):
+    OFF = layout.off
     rng = np.random.default_rng(seed)
     w = np.empty((9,9),'f4')
     w[:,:8] = rng.normal(0,.15,(9,8))
@@ -96,12 +154,13 @@ def init(seed):
     rng.normal(0,.07,(2,2,8))  # Preserve the original S8_4 initialization stream.
     rng.normal(0,.04,36)
     g = rng.standard_normal((OFF[7],4),dtype='f4')*.015
-    tail = np.random.default_rng(seed+233).normal(0,.015,(21,4)).astype('f4')
+    tail = np.random.default_rng(seed+233).normal(0,.015,(OFF[-1]-OFF[7],4)).astype('f4')
     return np.vstack((g,tail)), w
 
 
-def pca_start(phys, g, w):
+def pca_start(phys, g, w, layout=SMALL):
     """Centred, equal per-level PCA, followed by old-head least-squares transport."""
+    K,OFF,DIMS = layout.k,layout.off,layout.dims
     x = [encode(p).reshape(-1,9) for p in phys[K:]]
     mu = np.mean([m.mean(0) for m in x],axis=0)
     x = [m-mu for m in x]
@@ -116,7 +175,7 @@ def pca_start(phys, g, w):
     a[:,4:8],a[:,8] = v*scale,mu
     sl = slice(OFF[K],OFF[K+1])
     delta = (g[sl].astype(float)@w[:,4:8].T + w[:,8] - (u[sl]@a[:,4:8].T + mu))
-    step = (delta@np.linalg.pinv(a[:,:4],rcond=1.e-8).T).reshape(16,16,4)
+    step = (delta@np.linalg.pinv(a[:,:4],rcond=1.e-8).T).reshape(DIMS[K],DIMS[K],4)
     for i,n in enumerate(DIMS[:K]):
         axis = (np.arange(n)+.5)/n
         uv = np.stack(np.meshgrid(axis,axis),axis=-1).reshape(-1,2)
@@ -131,21 +190,23 @@ def points(side,seed):
     return p.astype('<f4')
 
 
-def stream(seed, warm, steps):
+def stream(seed, warm, steps, layout=SMALL):
+    SIDE = layout.side
     rng = np.random.default_rng(seed+(99 if warm else 11099))
     uv = []
     for _ in range((steps+255)//256):
         ids = rng.permutation(SIDE**2)
         x = np.stack([ids%SIDE,ids//SIDE],1).astype('f4')
         uv.append((x+rng.random(x.shape,dtype='f4'))/SIDE)
-    return np.concatenate(uv)[:steps*1024].reshape(steps,1024,2)
+    return np.concatenate(uv)[:steps*layout.batch].reshape(steps,layout.batch,2)
 
 
 def tensor(a,device):
     return torch.as_tensor(a,device=device,dtype=torch.float32)
 
 
-def constants(device):
+def constants(device,layout=SMALL):
+    OFF,DIMS = layout.off,layout.dims
     return (torch.tensor(DIMS,device=device)[:,None],
             torch.tensor(OFF[:-1],device=device)[:,None])
 
@@ -182,10 +243,13 @@ def target(physical, st):
 
 
 class Model(torch.nn.Module):
-    def __init__(self,g,w,device,frozen=False):
+    def __init__(self,g,w,device,frozen=False,layout=SMALL):
         super().__init__()
         def param(a,learn=True):
             return torch.nn.Parameter(tensor(a,device).clone().contiguous(),requires_grad=learn)
+        self.layout = layout
+        OFF,K = layout.off,layout.k
+        require(len(g)==OFF[-1],"wrong model grid")
         self.detail = param(g[:OFF[K]])
         self.base = param(g[OFF[K]:],not frozen)
         self.wr = param(w[:,:4])
@@ -199,16 +263,18 @@ class Model(torch.nn.Module):
 
     def forward(self,st,stop=False):
         x = lookup(torch.cat((self.detail,self.base)),st)
+        K = self.layout.k
         h = x[:K] @ self.wr.T
         b = x[K:] @ self.wb.T + self.bias
         # Route by the requested LOD, not by the endpoint that produced a term.
-        # The complete near interval incl. 4.5 uses a detached B5 in arm G.
+        # The complete near interval incl. K-0.5 uses a detached base in arm G.
         anchor = b[0].detach() if stop else b[0]
         near = interleave(torch.cat((h,torch.zeros_like(h[:1]))))[:-1]+anchor
         return torch.cat((near,interleave(b))),h
 
 
 def losses(y,h,x,arm):
+    K = len(h)
     e = (y-x).square().mean((1,2))
     if arm=='warm':
         return .2*e[0]+.4*e[:11:2].mean()+.4*e[1:11:2].mean()+.1*e[11:].mean()
@@ -224,6 +290,7 @@ def diagnostic(model, st, x, arm):
     """Undetached counterfactual on a fixed probe, never used to update Adam."""
     y,h = model(st,False)
     e = y-x
+    K = model.layout.k
     eb = e[2*K]
     er = h-(x[:2*K:2]-x[2*K])
     def scalar(t): return float(t.detach().cpu())
@@ -234,19 +301,22 @@ def diagnostic(model, st, x, arm):
         return result
     # Scale the two gradients with the actual reconstruction coefficients.
     m = e.square().mean((1,2))
-    a = .2*m[0]+.4*m[:10:2].sum()/10+.4*m[1:10:2].sum()/9
-    b = .4*m[10::2].sum()/10+.4*m[11::2].sum()/9
-    if arm not in ('J','warm'):
-        b = b+.1*m[10]
+    weights = m.new_empty(m.shape)
     if arm=='warm':
-        a = .2*m[0]+.4*m[:10:2].sum()/6+.4*m[1:10:2].mean()
-        b = .4*m[10]/6+.1*m[11:].mean()
+        weights[:11:2],weights[1:11:2],weights[11:] = .4/6,.4/5,.1/len(m[11:])
+    else:
+        weights[::2],weights[1::2] = .4/len(m[::2]),.4/len(m[1::2])
+        if arm!='J':
+            weights[2*K] += .1
+    weights[0] += .2
+    a,b = (weights*m)[:2*K].sum(),(weights*m)[2*K:].sum()
     dst = (model.base,model.wb,model.bias)
     ga = torch.autograd.grad(a,dst,retain_graph=True)
     gb = torch.autograd.grad(b,dst)
     for field,p,q in zip(('F5','WB','bias'),ga,gb):
         if field=='F5':
-            p,q = p[:256],q[:256]
+            n = model.layout.dims[K]**2
+            p,q = p[:n],q[:n]
         u,v = scalar(p.norm()),scalar(q.norm())
         result[field] = [u,v,scalar((p*q).sum())/(u*v) if u*v>1e-20 else None]
     return result

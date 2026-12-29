@@ -20,6 +20,7 @@ import fbr_fit as fit
 import fbr_codec as c
 import fbr_checks as checks
 import fbr_gpu as gpu
+import fbr_history as history
 from fbr_fit import read,put,atomic,signature
 from fbr_model import PC,HERE,SHA,require
 
@@ -27,10 +28,11 @@ DEST = HERE/'data'
 
 
 def code_id():
-    files = sorted(HERE.glob('*.py'))+[gpu.PROBE,PC/'exp025/encode25.py',PC/'exp025/assets.json',
+    files = sorted(HERE.glob('*.py'))+[HERE/'references.json',gpu.PROBE,PC/'exp025/encode25.py',PC/'exp025/assets.json',
                                       PC/'exp025/plan25.py',PC/'exp025/assets25.py',
-                                      PC/'exp021b/models21.py']
-    return signature({p.relative_to(PC).as_posix():SHA(p.read_bytes().replace(b'\r\n',b'\n')) for p in files})
+                                      PC/'exp021b/models21.py',PC/'exp018/inputs018.py',
+                                      PC.parent/'ntc_lab/src/ntc_lab/exp009_eval.py']
+    return signature({p.relative_to(PC.parent).as_posix():SHA(p.read_bytes().replace(b'\r\n',b'\n')) for p in files})
 
 
 @contextlib.contextmanager
@@ -61,8 +63,8 @@ def cached(path,key,make):
     return r['content']
 
 
-def platform_spec(arg,code,phys,formal):
-    device = 'cpu' if arg.action=='dev' else 'cuda'
+def platform_spec(arg,code,materials,formal,layout):
+    device = 'cpu' if arg.action.startswith('dev') else 'cuda'
     if device=='cuda':
         require(platform.system()=='Windows' and torch.cuda.is_available(),'Windows CUDA environment required')
         name = torch.cuda.get_device_name(0)
@@ -74,12 +76,16 @@ def platform_spec(arg,code,phys,formal):
         name,mem,drivers = 'CPU verification only',0,[]
     packages = {p:version(p) for p in ['numpy','Pillow','ispc_texcomp','texture2ddecoder']}
     require(packages['ispc_texcomp']=='1.0.1' and packages['texture2ddecoder']=='1.0.6','check codec versions')
-    sources = {n:SHA(b''.join(p.astype('<f4').tobytes() for p in levels)) for n,levels in phys.items()}
+    sources = {n:SHA(b''.join(p.astype('<f4').tobytes() for p in levels))
+               for n,(_,levels) in materials.items()}
+    inputs = {n:SHA(mat.tensor.tobytes()) for n,(mat,_) in materials.items()}
+    layouts = [layout,m.ALT] if layout==m.MAIN else [layout]
     return dict(experiment='FBR-001',code=code,formal=formal,device=device,gpu=name,vram=mem,
         drivers=drivers,os=platform.system(),torch=str(torch.__version__),cuda=torch.version.cuda,
         python=platform.python_version(),packages=packages,godot=gpu.ENGINE,sources=sources,
-        side=128 if formal else 32,steps=1024 if formal else 8,batch=1024,K=m.K,
-        block_bytes=list(c.SIZES),header_bytes=c.HEAD,shader=SHA(gpu.SHADER.encode()))
+        side=128 if formal else 32,steps=1024 if formal else 8,
+        header_bytes=c.HEAD,layouts=[l.describe() for l in layouts],version=3,mode=arg.action,
+        input=inputs,references=signature(m.REFS),shaders=[SHA(gpu.shader(l).encode()) for l in layouts])
 
 
 def pools(side):
@@ -92,106 +98,146 @@ def disjoint(sets):
     require(len(np.unique(z,axis=0))==len(z),'duplicate UV across evaluation pools')
 
 
-def quant_diag(g,w,d0,uv,ref):
+def quant_diag(g,w,d0,uv,ref,layout):
     # This isolated pool is never used to select weights, blocks or the winning recipe.
-    packed,head = c.from_payload(d0)
+    packed,head = c.from_payload(d0,layout)
     u = (c.u8(g).astype(float)-127.5)/256
-    a = m.OFF[m.K]
+    a = layout.off[layout.k]
     stages = dict(fp=(g,w),head16=(g,head),u8=(u,head),
                   base7=(np.vstack([u[:a],packed[a:]]),head),
                   detail7=(np.vstack([packed[:a],u[a:]]),head),both7=(packed,head))
-    return {n:c.summary(c.metrics(x,y,uv,ref,False)) for n,(x,y) in stages.items()}
+    return {n:c.summary(c.metrics(x,y,uv,ref,False,layout),layout) for n,(x,y) in stages.items()}
 
 
-def encode_row(folder,arm,params,info,uv,refs,emit):
+def encode_row(folder,arm,params,info,uv,refs,emit,layout):
     g,w = params
     start = time.perf_counter()
-    blobs,stats = c.variants(g,w,uv['pick'],refs['pick'],arm in ('J','P'))
+    blobs,stats = c.variants(g,w,uv['pick'],refs['pick'],arm in ('J','P') and layout!=m.ALT,layout)
     seconds = time.perf_counter()-start
     exports = {}
     for label,payload in blobs.items():
         atomic(folder/(label+'.bin'),payload)
-        gg,ww = c.from_payload(payload)
-        metrics = c.metrics(gg,ww,uv['validation'],refs['validation'])
-        exports[label[1]] = dict(payload=c.fingerprints(payload),val=metrics)
-    diag = quant_diag(g,w,blobs['D0'],uv['diagnostic'],refs['diagnostic'])
-    emit(f"{arm} validated {len(blobs)} exports, D1 changed {stats['changed']}/16 blocks")
+        gg,ww = c.from_payload(payload,layout)
+        metrics = c.metrics(gg,ww,uv['validation'],refs['validation'],layout=layout)
+        exports[label[1]] = dict(payload=c.fingerprints(payload,layout),val=metrics)
+    diag = quant_diag(g,w,blobs['D0'],uv['diagnostic'],refs['diagnostic'],layout)
+    emit(f"{arm} validated {len(blobs)} exports, D1 changed {stats['changed']}/{layout.blocks} blocks")
     return dict(fit=info,pick=stats,quant=diag,exports=exports,encode_s=seconds,
                 encode_and_validate_s=time.perf_counter()-start)
 
 
-def run_cell(spec,folder,name,phys,seed,uv,refs,emit):
+def run_cell(spec,folder,name,phys,seed,uv,refs,emit,layout,arms):
     device = spec['device']
-    key = signature([spec,name,seed])
+    key = signature([spec,name,seed,layout.describe()])
     physical = fit.data_device(phys,device)
     def train(arm,initial):
-        return fit.fit(folder/arm,key,physical,device,arm,seed,initial,spec['steps'],emit)
-    start,warm = train('warm',m.init(seed))
-    g,w,clip = m.pca_start(phys,*start)
-    initial = fit.fingerprint(g,w)
-    pca = dict(initial=initial,clip=clip)
-    def start_stats(par):
-        grid,h = par
-        return c.summary(c.metrics(grid,h,uv['diagnostic'],refs['diagnostic'],False))
-    pca['before'],pca['after'] = start_stats(start),start_stats((g,w))
+        return fit.fit(folder/arm,key,physical,device,arm,seed,initial,spec['steps'],emit,layout)
+    start,warm = train('warm',m.init(seed,layout))
+    pca = None
+    if set(arms) & {'P','F'}:
+        g,w,clip = m.pca_start(phys,*start,layout)
+        def start_stats(par):
+            grid,h = par
+            return c.summary(c.metrics(grid,h,uv['diagnostic'],refs['diagnostic'],False,layout),layout)
+        pca = dict(initial=fit.fingerprint(g,w),clip=clip,before=start_stats(start),
+                   after=start_stats((g,w)))
     rows = {}
-    for arm in m.ARMS:
+    for arm in arms:
         emit(f'{name}/{seed}/{arm} starting or resuming')
         location = folder/arm
         state,info = train(arm,(g,w) if arm in 'PF' else start)
         row = cached(location/'accepted.json',signature([key,arm,info]),
-                     lambda:encode_row(location,arm,state,info,uv,refs,emit))
-        checks.check_export(row,arm)
+                     lambda:encode_row(location,arm,state,info,uv,refs,emit,layout))
+        checks.check_export(row,arm,layout)
         for d,z in row['exports'].items():
-            require(c.fingerprints((location/f'D{d}.bin').read_bytes())==z['payload'],'stale local deployment')
+            require(c.fingerprints((location/f'D{d}.bin').read_bytes(),layout)==z['payload'],'stale local deployment')
         rows[arm] = row
     return dict(warm=warm,pca=pca,arms=rows)
 
 
-def evaluation(root,spec,exe,uv,phys,emit):
+def train_stage(root,spec,uv,materials,layout,arms,emit):
     runs = {}
-    for name,source in phys.items():
+    seeds = m.SEEDS if spec['formal'] else m.SEEDS[:1]
+    for name,(_,source) in materials.items():
         refs = {label:c.reference(source,points) for label,points in uv.items()}
-        for seed in (m.SEEDS if spec['formal'] else m.SEEDS[:1]):
+        for seed in seeds:
             cell = f'{name}-{seed}'
-            emit(f'cell {len(runs)+1}/{len(phys)*(2 if spec["formal"] else 1)}: {cell}')
-            runs[cell] = run_cell(spec,root/cell,name,source,seed,uv,refs,emit)
-    # The sealed decision must exist before any holdout UVs or targets are constructed.
+            emit(f'{layout.side} K{layout.k} cell {len(runs)+1}/{len(materials)*len(seeds)}: {cell}')
+            runs[cell] = run_cell(spec,root/cell,name,source,seed,uv,refs,emit,layout,arms)
+    return runs
+
+
+def held_stage(root,spec,exe,points,materials,runs,lock,layout,labels,native,emit):
+    held = {}
+    for name,(mat,phys) in materials.items():
+        gt = c.reference(phys,points)
+        historic = history.History(name,mat,phys,spec['device']) if layout.side==1024 else None
+        for cell,arms in runs.items():
+            if cell.split('-')[0]!=name:
+                continue
+            held[cell] = {}
+            for label in labels:
+                folder = root/cell/label[0]
+                payload = (folder/f'D{label[1]}.bin').read_bytes()
+                digest = SHA(payload)
+                require(arms['arms'][label[0]]['exports'][label[1]]['payload']['sha']==digest,'bad payload')
+                def measure():
+                    emit(f'K{layout.k} holdout {cell}/{label}'+(' + Vulkan' if label in native else ''))
+                    g,w = c.from_payload(payload,layout)
+                    obs = dict(sha=digest,lod=c.metrics(g,w,points,gt,layout=layout))
+                    if label in native:
+                        tick = time.perf_counter()
+                        obs['probe'] = gpu.run(exe,folder/('probe-'+label),payload,
+                                               spec['device']=='cuda',layout,historic)
+                        obs['probe_wall_s'] = time.perf_counter()-tick
+                    return obs
+                key = signature([lock,layout.describe(),cell,label,digest])
+                held[cell][label] = cached(folder/('hold-'+label+'.json'),key,measure)
+    table = {cell:{tag:q['lod'] for tag,q in row.items()} for cell,row in held.items()}
+    return held,table
+
+
+def evaluation(root,spec,exe,uv,materials,layout,emit):
+    primary = root/f'k{layout.k}'
+    runs = train_stage(primary,spec,uv,materials,layout,m.ARMS,emit)
     bank = checks.validation_bank(runs)
-    lock = cached(root/'locked.json',signature(spec),lambda:checks.lock_for(bank))
-    require(lock==checks.lock_for(bank),'validation changed after selection')
-    emit('selection sealed: '+lock['candidate']+'; opening holdout')
+    lock = cached(root/'locked.json',signature(spec),lambda:checks.lock_for(bank,layout))
+    require(lock==checks.lock_for(bank,layout),'validation changed after selection')
+    emit('selection sealed: '+lock['candidate']+' / D0: '+lock['training'])
+    if layout==m.MAIN:
+        # Same seed, initialization and UV. Never transplant the trained K6 grids into K5.
+        transfer = train_stage(root/'k5',spec,uv,materials,m.ALT,checks.transfer_arms(lock),emit)
+    emit('opening independent holdout')
     uv['hold'] = m.points(spec['side'],5303)
     disjoint(uv)
-    held = {}
-    for cell,arms in runs.items():
-        name = cell.split('-')[0]
-        held[cell] = {}
-        gt = c.reference(phys[name],uv['hold'])
-        for label in lock['pending']:
-            folder = root/cell/label[0]
-            payload = (folder/f'D{label[1]}.bin').read_bytes()
-            digest = SHA(payload)
-            require(arms['arms'][label[0]]['exports'][label[1]]['payload']['sha']==digest,'bad payload')
-            def measure():
-                emit(f'holdout {cell}/{label}'+(' + Vulkan' if label in lock['native'] else ''))
-                g,w = c.from_payload(payload)
-                obs = dict(sha=digest,lod=c.metrics(g,w,uv['hold'],gt))
-                if label in lock['native']:
-                    tick = time.perf_counter()
-                    obs['probe'] = gpu.run(exe,folder/('probe-'+label),payload,spec['device']=='cuda')
-                    obs['probe_wall_s'] = time.perf_counter()-tick
-                return obs
-            held[cell][label] = cached(folder/('hold-'+label+'.json'),signature([lock,digest]),measure)
-    table = {cell:{tag:q['lod'] for tag,q in row.items()} for cell,row in held.items()}
-    return dict(spec=spec,columns=list(c.COLS),uv={k:SHA(q.tobytes()) for k,q in uv.items()},
-                runs=runs,lock=lock,hold=held,effects=checks.effects(table,lock))
+    held,table = held_stage(primary,spec,exe,uv['hold'],materials,runs,lock,layout,
+                            lock['pending'],lock['native'],emit)
+    data = dict(spec=spec,columns=list(c.COLS),uv={k:SHA(q.tobytes()) for k,q in uv.items()},
+                runs=runs,lock=lock,hold=held,effects=checks.effects(table,lock,layout))
+    if layout==m.MAIN:
+        labels = checks.transfer_labels(lock)
+        other,alt = held_stage(root/'k5',spec,exe,uv['hold'],materials,transfer,lock,m.ALT,
+                               labels,labels,emit)
+        data['k5'] = dict(runs=transfer,hold=other)
+        data['k5_minus_k6'] = checks.fixed_scale_delta(table,alt,labels)
+    return data
+
+
+def smoke_required(work,code,spec):
+    smoke = read(work/'smoke-ok.json')
+    old = smoke['spec']
+    # The 512 input, feature layout, shader and batch must differ from 1K.
+    fields = ('code','device','os','gpu','drivers','torch','cuda','python','packages','godot','references')
+    require(old['mode']=='smoke' and all(old[k]==spec[k] for k in fields),'repeat smoke on this setup')
+    dest = work/'smoke'/signature(old)[:16]/'result'
+    require(read(dest/'manifest.json')['session']==signature(old)
+            and smoke['sha']==checks.verify(dest,False,code),'smoke archive mismatch')
 
 
 def run(arg,work,code,emit):
     formal = arg.action=='run'
     exe = gpu.executable(arg.godot)
-    fit.configure('cpu' if arg.action=='dev' else 'cuda')
+    fit.configure('cpu' if arg.action.startswith('dev') else 'cuda')
     if arg.prepare_missing:
         require(arg.action=='check','--prepare-missing is for check only')
         sys.path.insert(0,str(PC/'exp025'))
@@ -199,11 +245,25 @@ def run(arg,work,code,emit):
         assets25.ASSETS = arg.assets.resolve()
         assets25.ASSETS.parent.mkdir(parents=True,exist_ok=True)
         assets25.prepare()
-    physical = {n:m.source(n,arg.assets) for n in (m.NAMES if formal or arg.action=='check' else m.NAMES[:1])}
-    spec = platform_spec(arg,code,physical,formal)
+    layout = m.SMALL if arg.action in ('smoke','dev') else m.MAIN
+    names = m.NAMES if formal or arg.action=='check' else m.NAMES[:1]
+    materials = {n:m.material(n,arg.assets,layout) for n in names}
+    spec = platform_spec(arg,code,materials,formal,layout)
     emit(f"input OK: {spec['gpu']} / {spec['torch']} / {spec['godot']}")
     if arg.action=='check':
-        require(shutil.disk_usage(work).free>2*1024**3,'need 2 GiB free on the work drive')
+        require(shutil.disk_usage(work).free>6*1024**3,'need 6 GiB free on the work drive')
+        # Exercise the 1K GPU paths on an untrained fixture before spending the full budget.
+        # No trained payload, candidate selection, or held-out quality enters the run.
+        name = m.NAMES[0]
+        fixture = history.History(name,*materials[name],spec['device'])
+        grid,head = m.init(8317,m.MAIN)
+        payload = (b''.join(c.compress(x) for x in m.split(c.u8(grid),m.MAIN))
+                   +head.astype('<f2').tobytes())
+        for shape in (m.MAIN,m.ALT):
+            folder = work/'preflight'/f'k{shape.k}'
+            probe = gpu.run(exe,folder,payload,True,shape,fixture)
+            checks.check_gpu(probe,SHA(payload),True,shape,name)
+            emit(f'1K K{shape.k} BC7, Vulkan and probe layout verified')
         emit('CHECK PASSED')
         return
     key = signature(spec)
@@ -212,16 +272,13 @@ def run(arg,work,code,emit):
     emit('session '+str(root))
     if formal:
         require((work/'smoke-ok.json').exists(),'run smoke with the same --work first')
-        smoke = read(work/'smoke-ok.json')
-        expected = dict(spec,formal=False,steps=8,side=32,sources={'weave':spec['sources']['weave']})
-        smoke_dest = work/'smoke'/signature(expected)[:16]/'result'
-        require(smoke['sha']==checks.verify(smoke_dest,False,code) and smoke['spec']==expected,'rerun smoke')
+        smoke_required(work,code,spec)
     if (dest/'manifest.json').exists():
         require(read(dest/'manifest.json')['session']==key,'different environment, do not overwrite')
     else:
         points = pools(spec['side'])
         disjoint(points)
-        raw = evaluation(root,spec,exe,points,physical,emit)
+        raw = evaluation(root,spec,exe,points,materials,layout,emit)
         sha = checks.check(raw,formal)
         if (dest/'raw.json').exists():
             require(signature(read(dest/'raw.json'))==sha,'unsealed raw differs, preserve it')
@@ -235,7 +292,7 @@ def run(arg,work,code,emit):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=['check','status','dev','smoke','run','verify'])
+    p.add_argument('action',choices=['check','status','dev','dev1k','smoke','run','verify'])
     p.add_argument('--assets',type=Path,default=PC/'runs/exp025/assets')
     p.add_argument('--work',type=Path,default=PC/'runs/fbr001')
     p.add_argument('--godot',type=Path)

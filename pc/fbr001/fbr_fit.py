@@ -53,13 +53,13 @@ def data_device(phys,device):
     return m.tensor(np.vstack([a.reshape(-1,9) for a in phys]),device)
 
 
-def fit(folder,key,physical,device,arm,seed,start,steps,emit):
+def fit(folder,key,physical,device,arm,seed,start,steps,emit,layout=m.SMALL):
     """Final NPZ is local only. A partial .pt keeps the optimizer and absolute step."""
     folder.mkdir(parents=True,exist_ok=True)
     result,done,cp = folder/'end.npz',folder/'fit.json',folder/'resume.pt'
     g,w = start
     origin = fingerprint(g,w)
-    ident = signature([key,arm,seed,steps,origin])
+    ident = signature([key,arm,seed,steps,origin,layout.describe()])
     if done.exists():
         info = read(done)
         with np.load(result,allow_pickle=False) as z:
@@ -67,15 +67,15 @@ def fit(folder,key,physical,device,arm,seed,start,steps,emit):
         m.require(info['identity']==ident and info['final']==fingerprint(a,b),'incompatible completed fit')
         return (a,b),info
     warm = arm=='warm'
-    model = m.Model(g,w,device,arm=='F')
-    frozen = m.SHA(g[m.OFF[m.K]:].tobytes()+w[:,4:].tobytes())
+    model = m.Model(g,w,device,arm=='F',layout)
+    frozen = m.SHA(g[layout.off[layout.k]:].tobytes()+w[:,4:].tobytes())
     opt = torch.optim.Adam([{'params':[p for p in (model.detail,model.base) if p.requires_grad]},
                             {'params':[p for p in (model.wr,model.wb,model.bias) if p.requires_grad]}],
                             lr=.001,eps=1.e-8,foreach=False)
-    uv = m.stream(seed,warm,steps)
+    uv = m.stream(seed,warm,steps,layout)
     uv_key = m.SHA(uv.tobytes())
     batches = m.tensor(uv,device)
-    dims = m.constants(device)
+    dims = m.constants(device,layout)
     obs = m.stencils(m.tensor(m.points(32,5304),device),dims)
     obs_x = m.target(physical,obs)
     begin,trace,elapsed = 0,[],0.
@@ -126,7 +126,7 @@ def fit(folder,key,physical,device,arm,seed,start,steps,emit):
             report = time.perf_counter()
     a,b = model.arrays()
     m.require(np.isfinite(a).all() and np.isfinite(b).all(),'invalid final state')
-    fixed = m.SHA(a[m.OFF[m.K]:].tobytes()+b[:,4:].tobytes())
+    fixed = m.SHA(a[layout.off[layout.k]:].tobytes()+b[:,4:].tobytes())
     if arm=='F':
         m.require(fixed==frozen,'frozen base changed')
     info = dict(identity=ident,arm=arm,initial=origin,final=fingerprint(a,b),steps=steps,

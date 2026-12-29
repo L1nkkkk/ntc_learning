@@ -11,6 +11,7 @@ import fbr_model as m
 import fbr_fit as fit
 import fbr_codec as c
 import fbr_checks as checks
+import fbr_history as hist
 import fbr_gpu as gpu
 import run_fbr001 as run
 
@@ -19,7 +20,7 @@ import run_fbr001 as run
 def phys():
     rng = np.random.default_rng(72)
     result = []
-    for n in m.DIMS:
+    for n in m.SMALL.dims:
         p = rng.random((n,n,9),dtype='f4')
         p[...,3:5] -= .5
         p[...,5] += .6
@@ -90,9 +91,9 @@ def test_d1_and_exact_payload(phys):
     g,w = m.init(1701)
     uv = m.points(16,5301)
     exports,stats = c.variants(g,w,uv,c.reference(phys,uv),True)
-    assert c.CHAIN==349552 and c.HEAD==162 and stats['score_after']<=stats['score_before']+1e-13
+    assert m.SMALL.chain==349552 and c.HEAD==162 and stats['score_after']<=stats['score_before']+1e-13
     assert all(len(x)==349714 for x in exports.values())
-    start = sum(c.SIZES[:5])
+    start = sum(m.SMALL.sizes[:5])
     a,b = exports['D0'],exports['D1']
     assert a[:start]==b[:start] and a[start+256:]==b[start+256:]
     assert sum(a[i:i+16]!=b[i:i+16] for i in range(start,start+256,16))==stats['changed']
@@ -190,11 +191,12 @@ def test_bad_cache_rejected(tmp_path):
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(),reason='needs native CUDA')
-def test_cuda_backward_and_resume(phys,tmp_path):
+@pytest.mark.parametrize('layout',[m.MAIN,m.ALT])
+def test_cuda_backward_and_resume(phys,tmp_path,layout):
     fit.configure('cuda')
-    physical = fit.data_device(phys,'cuda')
+    physical = torch.full((layout.off[-1],9),.6,device='cuda')
     def train(rel,emit=lambda msg:None):
-        return fit.fit(tmp_path/rel,'session',physical,'cuda','G',1701,m.init(1701),4,emit)[1]
+        return fit.fit(tmp_path/rel,'session',physical,'cuda','G',1701,m.init(1701,layout),4,emit,layout)[1]
     def interrupt(msg):
         if msg.startswith('G 2/4'):
             raise InterruptedError()
@@ -202,3 +204,107 @@ def test_cuda_backward_and_resume(phys,tmp_path):
         train('partial',interrupt)
     a,b = train('partial'),train('complete')
     assert a['final']==b['final'] and a['trace']==b['trace'] and a['peak_allocated']>0
+
+
+@pytest.mark.parametrize('layout',[m.MAIN,m.ALT])
+def test_1k_endpoints_seam_and_gradients(layout):
+    assert layout.rows==81 and layout.dims==(1024,512,256,128,64,32,16,8,4,2,1)
+    assert layout.chain+c.HEAD==1398290 and layout.batch==4096
+    assert layout.blocks==(16 if layout==m.MAIN else 64)
+    g,w=m.init(1701,layout)
+    assert g.shape==(1398101,4)
+    uv=np.vstack((m.points(4,17),np.array([[-.01,1.01],[1,0]],'f4')))
+    st=m.stencils(m.tensor(uv,'cpu'),m.constants('cpu',layout))
+    net=m.Model(g,w,'cpu',layout=layout)
+    y,h=net(st,True)
+    q=2*layout.k
+    assert y.shape==(21,len(uv),9) and len(h)==layout.k
+    wanted=c.interpolate(c.endpoints(g,w,uv,layout),np.arange(21)/2)
+    np.testing.assert_allclose(y.detach().numpy(),wanted,atol=3e-7)
+    torch.testing.assert_close(y[q-1],y[q]+.5*h[-1])
+    for i in (q-1,q,q+1):
+        for grad in torch.autograd.grad(y[i].sum(),(net.base,net.wb,net.bias),retain_graph=True):
+            assert (grad.abs().max().item()>0)==(i>=q)
+    loss=m.losses(y,h,torch.zeros_like(y),'A')
+    assert torch.isfinite(loss)
+    _,lods,pts,_=gpu.inputs(layout)
+    assert len(pts)==32256 and len(lods)==83 and lods[80]==10
+    assert min(lods[-2:])<layout.k<max(lods[-2:])
+    assert '0.0,10.0' in gpu.shader(layout) and f'max(lod,{layout.k}.0)' in gpu.shader(layout)
+
+
+@pytest.mark.parametrize('layout',[m.MAIN,m.ALT])
+def test_1k_picker_score_matches_full_path(layout):
+    # Every changed tile affects the near chain and K+0.5, including at wrap boundaries.
+    g,w=m.init(1702,layout)
+    uv=m.points(24,5301)
+    ref=np.random.default_rng(3).random((11,len(uv),9))
+    exports,stats=c.variants(g,w,uv,ref,False,layout)
+    assert len(stats['chosen'])==len(stats['unique'])==layout.blocks
+    assert stats['changed']>0
+    for name,stat in [('D0','score_before'),('D1','score_after')]:
+        x,head=c.from_payload(exports[name],layout)
+        e=np.array(c.metrics(x,head,uv,ref,False,layout))[::4,1]
+        loss=.2*e[0]+.4*e[::2].mean()+.4*e[1::2].mean()+.1*e[2*layout.k]
+        assert abs(loss-stats[stat])<1e-12
+    a,b=[c.fingerprints(exports[k],layout) for k in ('D0','D1')]
+    assert a['head']==b['head']
+    assert [i for i,(x,y) in enumerate(zip(a['levels'],b['levels'])) if x!=y]==[layout.k]
+
+
+def test_transfer_is_paired_at_fixed_lods():
+    assert fit.fingerprint(*m.init(1701,m.MAIN))==fit.fingerprint(*m.init(1701,m.ALT))
+    assert np.array_equal(m.stream(1701,False,2,m.MAIN),m.stream(1701,False,2,m.ALT))
+    assert checks.transfer_labels(dict(candidate='J0'))==['J0','J1']
+    assert checks.transfer_labels(dict(candidate='R1'))==['J0','J1','R0','R1']
+    rows=[[float(i),0.,0.,0.,0.] for i in range(81)]
+    q=c.summary(rows,m.MAIN)
+    assert q['K']==48 and q['before']==44 and q['after']==52 and q['q35']==20
+    assert q['far_int']==68 and q['tail_inner']==68
+    bank={'column-1701':{'J0':rows}}
+    d=checks.fixed_scale_delta(bank,bank,['J0'])['J0']['mean']
+    assert 'K' not in d and set(d.values())=={0}
+
+
+def test_archived_uv_and_frozen_references():
+    sys.path.insert(0,str(m.PC/'exp025'))
+    import plan25,encode25
+    uv=hist.probes()
+    assert list(map(len,uv.values()))==[4096,4096,128]
+    np.testing.assert_array_equal(uv['exp028'][:8],uv['wrap'][:8])
+    assert not np.array_equal(uv['lf2_004'][:8],uv['wrap'][:8])
+    assert set(m.REFS['materials'])==set(m.NAMES)
+    for tag,arm,expected in [('exp028','b0_full',44.93076973),('exp028','FR3',42.13145230),
+                             ('lf2_004','b0_913',41.38215105),('lf2_004','shift_xr2',44.27321155)]:
+        assert np.mean([r[tag][arm]['q35'] for r in m.REFS['materials'].values()])==pytest.approx(expected)
+    for r in m.REFS['materials'].values():
+        assert all(r['exp028'][a]['id']==r['lf2_004'][a]['id'] for a in ('b0_full','shift_xr2'))
+
+
+def test_historical_seams_excluded():
+    tag='weave'
+    scores=hist.compact([1.e-4]*41,5.)
+    rows={}
+    for k in hist.TAGS:
+        wrapped=k=='lf2_004'
+        rows[k]=dict(uv=m.REFS['uv'][k],wrap=m.REFS['uv']['wrap'] if wrapped else None,
+                     scored=4096,probed=4224 if wrapped else 4096,mse=[1.e-4]*41,scores=scores,
+                     delta=hist.versus(tag,k,scores),errors=np.zeros((1+int(wrapped),41,2)).tolist())
+    hist.verify(tag,rows)
+    rows['lf2_004']['scored']=4224
+    with pytest.raises(ValueError):
+        hist.verify(tag,rows)
+
+
+def test_smoke_gate_matches_environment_across_layouts(tmp_path,monkeypatch):
+    old=dict(mode='smoke',code='one',device='cuda',os='Windows',gpu='5060 Ti',drivers=['616.56'],
+             torch='2.9.1',cuda='12.8',python='3.12',packages={},godot=gpu.ENGINE,
+             references=fit.signature(m.REFS),layouts=[m.SMALL.describe()],sources={'weave':'small'})
+    fit.put(tmp_path/'smoke-ok.json',dict(spec=old,sha='receipt'))
+    session=fit.signature(old)
+    fit.put(tmp_path/'smoke'/session[:16]/'result/manifest.json',dict(session=session))
+    monkeypatch.setattr(checks,'verify',lambda dest,formal,code:'receipt')
+    formal=dict(old,mode='run',layouts=[m.MAIN.describe(),m.ALT.describe()],sources={'weave':'large'})
+    run.smoke_required(tmp_path,'one',formal)
+    with pytest.raises(ValueError,match='repeat smoke'):
+        run.smoke_required(tmp_path,'two',dict(formal,code='two'))
