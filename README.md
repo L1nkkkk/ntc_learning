@@ -5,12 +5,16 @@ with NVIDIA RTXNTC as background reference.
 
 ## 研究入口
 
+[LFNTC 评测手册](docs/LFNTC_METRICS.md) · [实验模板](pc/EVALUATION.md#实验模板)
+
+新实验按**画质、压缩率、推理性能**报告结果。先选定要改善的指标，写清另外两项的预算和验证范围，训练成本单列。
+
 | 研究线 | 维护分支 | 当前工作 |
 |---|---|---|
-| [PC 架构与运行时](pc/README.md) | [pc](https://github.com/L1nkkkk/ntc_learning/tree/pc/pc) | [EXP-024](pc/exp024/README.md) 比较原尺寸 Godot 画质、GPU 时间与显存 |
+| [PC 架构与运行时](pc/README.md) | [pc](https://github.com/L1nkkkk/ntc_learning/tree/pc/pc) | [EXP-028](pc/exp028/REPORT.md) 比较传统 BC7、双链 B0 和单链在 Sponza 的画质、部署字节与推理耗时 |
 | [离线训练与编码](training/README.md) | [training](https://github.com/L1nkkkk/ntc_learning/tree/training/training) | [TRAIN-001](training/train001/README.md) 建立 1K～4K 联合训练基准 |
 
-两线共用一次训练结果。先在训练线记录编码成本并验收模型，再由 PC 线核对模型哈希并回放。两项均处于计划阶段。最近的实测见 [EXP-023A](pc/exp023a/REPORT.md)。
+两线复用同一批模型时，先在训练线记录编码成本并验收模型，再由 PC 线核对模型哈希并回放。
 
 ## Layout
 

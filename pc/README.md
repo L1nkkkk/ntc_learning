@@ -6,7 +6,11 @@
 
 ## 从哪里开始
 
-**最新结果**　[EXP-027 · Windows 运行开销](exp027/REPORT.md) 在 RTX 5060 Ti 上，XR2 相对直接三张 BC7 节省 66.45% 部署字节，连续斜坡慢 70.51%。Sponza 漫游的视口 GPU P50 配对增加 2.51%，留出路线增加 2.91%，仅 4/8 轮落在 3% 内。后验 Chain R2 在连续斜坡比原 XR2 慢 6.17%，Q35 低 2.884 dB。[分析表](exp027/analysis/) · [Windows 执行单](exp027/AGENT_PROMPT.md) · [M4 执行单](https://github.com/L1nkkkk/ntc_learning/blob/mac/mac/lro_af/AGENT_PROMPT.md)
+**如何评测**　先读[画质、压缩率与推理性能的评测手册](../docs/LFNTC_METRICS.md)，再把[实验模板](EVALUATION.md#实验模板)复制到新一轮的计划与报告中。
+
+**最新结果**　[EXP-028 · Sponza 多材质对照](exp028/REPORT.md) 在 21 套 1K 材质、AF1 下，FR3 相比完整 B0 节省约 19.9% 部署字节，近景高 0.20 dB，Q35 低 2.54 dB。1440p 留出路线的视口 GPU P50 相比直接 3×BC7 增加 2.99%，B0 增加 2.55%。
+
+**运行时对照**　[EXP-027 · Windows 运行开销](exp027/REPORT.md) 在 RTX 5060 Ti 上，XR2 相对直接三张 BC7 节省 66.45% 部署字节，连续斜坡慢 70.51%。Sponza 漫游的视口 GPU P50 配对增加 2.51%，留出路线增加 2.91%，仅 4/8 轮落在 3% 内。后验 Chain R2 在连续斜坡比原 XR2 慢 6.17%，Q35 低 2.884 dB。[分析表](exp027/analysis/) · [Windows 执行单](exp027/AGENT_PROMPT.md) · [M4 执行单](https://github.com/L1nkkkk/ntc_learning/blob/mac/mac/lro_af/AGENT_PROMPT.md)
 
 **单链基线**　[EXP-026 · 单链 LOD 与解码耗时](exp026/REPORT.md) 在 Sponza 上，Shift XR2 1024 相对 G2 的 Q35 提高 1.065 dB，漫游和留出路线的目标区分别提高 0.180、0.234 dB，视口 GPU 中位时间约少 0.5%。相对完整 B0，载荷少 19.87%，Q35 低 0.478 dB。952 档载荷少 30.59%，Q35 低 0.894 dB。[数据与曲线](exp026/analysis/) · [截图](exp026/data/screenshots/)
 
@@ -44,6 +48,8 @@
 | [EXP-024 · 原尺寸联合训练模型](exp024/README.md) | 复用 TRAIN-001 模型时，单链能保留多少游戏画质，GPU 与显存成本如何？ | [计划 · 等待训练基准](../training/train001/README.md) |
 | [EXP-025 · Sponza 中庭画质对照](exp025/README.md) | 固定 4 张 1K 材质和 5 个机位，比较同网格和近等字节下的单链、双链、直接 BC7 与参考画面 | [已完成 · 报告](exp025/REPORT.md) · [截图](exp025/data/screenshots/) · [复算表](exp025/analysis/) |
 | [EXP-026 · 单链 LOD 与推理](exp026/README.md) | 换物理层、移动低秩配对或改进 BC7 编码，能否降低跨组误差与 GPU 耗时？ | [已完成 · 报告](exp026/REPORT.md) · [截图](exp026/data/screenshots/) · [复算表](exp026/analysis/) |
+| [EXP-027 · 运行时与过滤](exp027/README.md) | 对直接 BC7 和 B0，单链的解码及视口开销有多少，硬件 AF 是否能锁层？ | [已完成 · 报告](exp027/REPORT.md) |
+| [EXP-028 · 多材质与 FR](exp028/README.md) | 提高替换覆盖率后，画质、部署字节和帧时间如何变化？ | [已完成 · 报告](exp028/REPORT.md) |
 
 各目录的 README 记录实验设计。已完成的实验附执行说明、原始数据和复算代码，见 [EXP-015 执行与复算](exp015/EXPERIMENT_PLAN.md)。
 
@@ -53,7 +59,7 @@
 
 [EXP-018](exp018/REPORT.md) 保留原尺寸单条 BC7 Mip 链，相对 B0 的纹理净字节少 20.01%。选块并回拟合后，单链与双链的连续内点均值分别提高 0.954 和 1.520 dB。单链在 LOD 0 平均落后 0.268 dB，35 个内点平均落后 1.649 dB。[EXP-017B](exp020a/REPORT.md) 测了 29.56%、38.70% 和 54.98% 三档，仍需改善连续 LOD 画质。
 
-本线用以下目标筛选候选。比较基准是同输入、同属性的直接 BC7 双链 B0，结果按[统一评测约定](EVALUATION.md)记录。
+下表保留早期相对完整双链 B0 的筛选目标。新实验按[统一评测约定](EVALUATION.md)列出当轮预算，分别与直接 3×BC7、完整 B0 及近等字节 B0 比较。
 
 | 维度 | 暂定研究目标 |
 |---|---|
@@ -65,6 +71,7 @@
 ## 协作与归档
 
 - 提出新方向前，先查相关论文、公开实现和历史实验，记录可比条件、反例和下一轮能验证的假设。
+- 计划中列出画质、压缩率、推理性能的对照和容差。报告逐项写出变化及适用条件。涉及 LOD 或过滤的改动，立项时一并安排斜视、运动和对应的 GPU 计时。
 - 每轮的脚本、配置、着色器和测试放在 `pc/expNNN/`。PC 专用的共享实现可放在 `pc/common/`。既有实验和资料保留在原路径。
 - 本地 Agent 按该轮执行单跑实验、校验并上传 `pc/expNNN/data/` 的原始记录。从 EXP-024 起，按该轮清单一并上传指定游戏截图及署名。数据集继续放在本地 `datasets/`，检查点、日志、缓存放在已被 Git 忽略的 `pc/runs/expNNN/`。
 - 数据回传后，在同一目录提交复算脚本、`analysis/` 下的派生表图与 `REPORT.md`，并在上表更新状态及报告链接。
