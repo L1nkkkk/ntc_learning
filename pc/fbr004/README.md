@@ -1,8 +1,14 @@
-# FBR-004　LFNTC-BCNet 单链量化感知训练
+# FBR-004 Fast　LFNTC-BCNet 单链量化感知训练
 
-[Windows 执行单](AGENT_PROMPT.md) · [预注册方案](EXPERIMENT_PLAN.md) · [实验矩阵](matrix.csv) · [Windows 入口](run_windows.ps1) · [Python 入口](run_fbr004.py)
+[Windows 执行单](AGENT_PROMPT.md) · [加速与回退规则](ACCELERATION.md) · [预注册方案](EXPERIMENT_PLAN.md) · [实验矩阵](matrix.csv) · [Windows 入口](run_windows.ps1) · [Python 入口](run_fbr004.py)
 
 这轮要判断，同一条 BC7 特征链能否在 **不增加主线着色器成本** 的情况下，靠更早感知硬件量化、直接学习块内码字或改进离线选块，恢复丢失的细节。另设一组实验，让低频采样随 LOD 移动，同时让细节与底图使用互不重叠的物理层。
+
+## 启动时自动选择训练实现
+
+基于 [FBR-004 原版](https://github.com/L1nkkkk/ntc_learning/tree/6858ccb911376a7059cd6ec5f0df6f70998f9637/pc/fbr004)，本分支在 RTX 5060 Ti 上比较按需计算 F0 量化块、CUDA Graph 回放和融合 Adam。短测后再配对跑完整 9,000 步，要求数值与两种 BC7 成品逐字节一致，训练加速比达到 1.02×。若无候选通过就采用原版计算路径。主实验矩阵、正式步数、着色器和评估规则全部保留。额外选速成本单列。
+
+本地请使用 `codex/fbr-004-fast-5060ti` 和独立工作目录。一次 `-Task all` 即可完成预检、选速和正式队列。旧分支的运行目录和断点请原样保留。
 
 ## 我们怎样把 BC7 放进网络
 

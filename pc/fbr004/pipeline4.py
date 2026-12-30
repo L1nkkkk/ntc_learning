@@ -4,6 +4,7 @@ import gc
 import gzip
 import time
 import plan4 as cfg
+import tune4
 from plan3 import (
     L,
     d,
@@ -61,19 +62,19 @@ def get_pair(root, key, link, winner):
     return tuple(ex.load(get_case(root, key), tag, link[key][tag]) for tag in (cfg.BASELINE, winner))
 
 
-def local_branch(root, key, phys, device, arm, emit, smoke=False):
+def local_branch(root, key, phys, device, arm, emit, smoke=False, *, engine="eager"):
     # A completed branch is immutable, but the validator still opens and fingerprints its files.
     folder = get_case(root, key)
-    result = ex.branch(folder, key, phys, device, emit, arm, smoke)
+    result = ex.branch(folder, key, phys, device, emit, arm, smoke, engine=engine)
     return result
 
 
-def run_case(root, key, phys, device, emit, seal=None, smoke=False):
+def run_case(root, key, phys, device, emit, seal=None, smoke=False, *, engine="eager"):
     folder = get_case(root, key)
     branches = {}
     for i, arm in enumerate(cfg.TRAIN, 1):
         emit(f"{key} {i}/{len(cfg.TRAIN)} {arm}")
-        branches[arm] = local_branch(root, key, phys, device, arm, emit, smoke)
+        branches[arm] = local_branch(root, key, phys, device, arm, emit, smoke, engine=engine)
         gc.collect()
     material = material_hash(phys)
     audit.branches(key, branches, material, smoke)
@@ -109,7 +110,9 @@ def lock(root, dest, arg, spec, emit):
         name = key.split("-")[0]
         phys = source(name, arg.assets)
         require(material_hash(phys) == spec["materials"][name], "discovery source")
-        summaries[key], bindings[key] = run_case(root, key, phys, arg.device, emit)
+        summaries[key], bindings[key] = run_case(
+            root, key, phys, arg.device, emit, engine=spec["acceleration"]["selected"]
+        )
         del phys
         gc.collect()
     seal = audit.select(summaries, bindings)
@@ -127,6 +130,10 @@ def check_case(key, info, spec, seal, smoke=False):
     )
     branches = info["training"]
     audit.branches(key, branches, info["physical"], smoke)
+    require(
+        all(r["fit"]["engine"] == spec["acceleration"]["selected"] for r in branches.values()),
+        "model trained with unapproved engine",
+    )
     if not smoke:
         require(info["historical"] == audit.check_history(key, branches), "different FBR-003 endpoint")
         for r in branches.values():
@@ -140,7 +147,7 @@ def check_case(key, info, spec, seal, smoke=False):
     return {k: audit.curves(v, fps) for k, v in info["curves"].items()}, fps
 
 
-def runtime(spec):
+def hardware(spec):
     old = cfg.upstream()["spec"]
     require(
         spec["device"] == "cuda"
@@ -157,6 +164,12 @@ def runtime(spec):
         and spec["protocol"] == signature(cfg.protocol()),
         "unknown platform, sources or schedule",
     )
+
+
+def runtime(spec):
+    hardware(spec)
+    require("acceleration" in spec, "missing accelerator selection")
+    tune4.verify(spec["acceleration"], {k: v for k, v in spec.items() if k != "acceleration"})
 
 
 def inspect(parts, seal, spec, folder, emit):
@@ -216,7 +229,7 @@ def quality(root, arg, spec, emit):
         name = key.split("-")[0]
         phys = source(name, arg.assets)
         require(material_hash(phys) == spec["materials"][name], "source changed")
-        r = run_case(root, key, phys, arg.device, emit, seal)
+        r = run_case(root, key, phys, arg.device, emit, seal, engine=spec["acceleration"]["selected"])
         check_case(key, r, spec, seal)
         parts[key] = write_piece(dest, key, r)
         emit(f"quality {i}/{len(CASES)} {key} sealed, current pass {time.monotonic()-start:.1f}s")

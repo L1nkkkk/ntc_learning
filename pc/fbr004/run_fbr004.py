@@ -8,6 +8,7 @@ import subprocess
 import threading
 
 import plan4 as cfg
+import tune4
 from plan3 import (
     fit,
     torch,
@@ -58,7 +59,7 @@ def platform_check(arg, emit):
         protocol=signature(cfg.protocol()),
         **env,
     )
-    flow.runtime(spec)
+    flow.hardware(spec)
     free = shutil.disk_usage(arg.work).free / 2**30
     emit(f"{gpu_name}, disk free {free:.1f} GiB. Allow 55 GiB in a fresh work directory.")
     if arg.action == "check":
@@ -70,16 +71,18 @@ def platform_check(arg, emit):
             emit("EXP-028 controls and full Sponza scene ready")
         except (ValueError, KeyError, OSError) as e:
             emit("BENCH INPUTS MISSING. Quality and validation remain runnable. " + str(e))
+    spec["acceleration"] = tune4.qualify(arg, spec, emit)
+    flow.runtime(spec)
     return spec
 
 
-def smoke(root, arg, emit, dev=False):
+def smoke(root, arg, emit, dev=False, *, engine="eager"):
     """Same 1K layouts, all seven train trajectories, all codecs. No test can create a formal part."""
     key = "floor-1703"
     phys = source("floor", arg.assets, pinned=not dev)
-    tiny = dict(materials={"floor": material_hash(phys)})
+    tiny = dict(materials={"floor": material_hash(phys)}, acceleration=dict(selected=engine))
     seal = dict(winner=cfg.FALLBACK, protocol="smoke")
-    item = flow.run_case(root, key, phys, arg.device, emit, seal, True)
+    item = flow.run_case(root, key, phys, arg.device, emit, seal, True, engine=engine)
     _, fps = flow.check_case(key, item, tiny, seal, True)
     require(len(fps) == len(cfg.LABELS), "missing smoke outputs")
     rt.one(root, arg, key, phys, cfg.FALLBACK, {k: v["sha"] for k, v in fps.items()}, emit, True, dev)
@@ -115,6 +118,18 @@ def status(arg):
     file = arg.work / "status.json"
     print(file.read_text("utf8") if file.exists() else "No previous status")
     print("pause", (arg.work / "pause").exists())
+    selected = arg.work / "acceleration.json"
+    if selected.exists():
+        data = read(selected)
+        name = data["selected"]
+        print("training engine", name, "selection receipt", data["receipt"])
+        if name != "eager":
+            ratio = tune4.speed(data["confirmations"][name]["pairs"], tune4.FINAL)
+            print(
+                f"training-only pilot {ratio:.3f}x, projected {tune4.hours(data):.2f}h excluding encoding and validation"
+            )
+    else:
+        print("no accelerator selected yet")
     for key in cfg.PHASES:
         path = cfg.PACKAGE / key
         print(
@@ -161,7 +176,7 @@ def execute(arg, emit):
     if arg.action == "smoke":
         flag = arg.work / "smoke.json"
         if not flag.exists():
-            smoke(arg.work / "smoke" / sid, arg, emit)
+            smoke(arg.work / "smoke" / sid, arg, emit, engine=spec["acceleration"]["selected"])
             gate(arg, spec, "smoke", True)
         gate(arg, spec, "smoke")
         emit("SMOKE PASSED " + sid)

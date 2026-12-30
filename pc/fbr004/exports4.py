@@ -131,10 +131,10 @@ def _diagnostic(g, w, phys, split, smoke, get):
     return rows
 
 
-def branch(root, key, phys, device, emit, arm, smoke=False):
+def branch(root, key, phys, device, emit, arm, smoke=False, *, engine="eager"):
     """Return one complete train/export record; every reusable operation binds its input digest."""
     folder = root / arm
-    state, history = cfg.timeplan.train(folder, key, phys, device, emit, arm, smoke)
+    state, history = cfg.timeplan.train(folder, key, phys, device, emit, arm, smoke, engine=engine)
     g, w = state
     token = [cfg.code(), key, arm, smoke, history["seal"]]
     split = arm in cfg.timeplan.SBR_TIMING

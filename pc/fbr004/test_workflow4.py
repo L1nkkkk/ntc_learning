@@ -86,7 +86,19 @@ def test_held_requires_lock_and_manifest_exact_set(tmp_path, monkeypatch):
 
 def test_accepted_runtime_and_tamper():
     spec = deepcopy(cfg.upstream()["spec"])
+    import tune4
+
     spec["protocol"] = signature(cfg.protocol())
+    with pytest.raises(ValueError, match="missing accelerator"):
+        flow.runtime(spec)
+    rec = dict(
+        machine=signature(spec),
+        policy=tune4.policy(),
+        selected="eager",
+        confirmations={},
+        profiles={k: tune4.rejected("mismatch", "test") for k in tune4.acc.CANDIDATES},
+    )
+    spec["acceleration"] = {**rec, "receipt": signature(rec)}
     flow.runtime(spec)
     spec["materials"]["floor"][0] = "wrong"
     with pytest.raises(ValueError):

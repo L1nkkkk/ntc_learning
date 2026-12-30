@@ -245,9 +245,15 @@ def _initial(seed):
     return fit.fingerprint(*m.init(seed, L))
 
 
-def _identity(key, arm, smoke, source, runtime):
+def _identity(key, arm, smoke, source, runtime, engine="eager"):
     seed = int(key.rsplit("-", 1)[1])
-    files = [Path(__file__), Path(m.__file__), Path(fit.__file__), Path(training3.__file__)]
+    files = [
+        Path(__file__).with_name("accelerate4.py"),
+        Path(__file__),
+        Path(m.__file__),
+        Path(fit.__file__),
+        Path(training3.__file__),
+    ]
     if arm in SBR_TIMING:
         files.append(Path(__file__).with_name("sbr4.py"))
     return signature(
@@ -259,6 +265,7 @@ def _identity(key, arm, smoke, source, runtime):
             _initial(seed),
             source,
             runtime,
+            engine,
             _counts(smoke),
             schedule(arm, smoke),
             _streams(seed, arm, smoke),
@@ -287,7 +294,10 @@ def check(log, key, arm, smoke=False):
     require(
         len(log["source"]) == len(L.dims) and all(map(_digest, log["source"])), "physical mip hashes"
     )
-    identity = _identity(key, arm, smoke, log["source"], log["runtime"])
+    import accelerate4 as accel
+
+    require(log["engine"] in accel.ENGINES, "invalid engine")
+    identity = _identity(key, arm, smoke, log["source"], log["runtime"], log["engine"])
     require(log["identity"] == identity and log["initial"] == _initial(seed), "timing identity")
     require(log["steps"] == sum(counts) and log["bc_steps"] == len(bc), "timing budget")
     require(log["uv"] == uv and log["bc_uv"] == bc_uv and log["schedule"] == signature(bc), "UV replay")
@@ -346,8 +356,11 @@ def validate(folder, key, phys, arm, smoke=False):
     return info
 
 
-def train(folder: Path, key: str, phys, device, emit, arm: str, smoke: bool = False):
+def train(folder: Path, key: str, phys, device, emit, arm: str, smoke: bool = False, *, engine="eager"):
     """One complete training trajectory. Restart Adam at each phase, never at a BC toggle."""
+    import accelerate4 as accel
+
+    require(engine in accel.ENGINES, "bad training engine")
     require(key in CASES and device in ("cpu", "cuda"), "case or device")
     require(
         len(phys) == len(L.dims)
@@ -369,7 +382,7 @@ def train(folder: Path, key: str, phys, device, emit, arm: str, smoke: bool = Fa
         device,
         torch.cuda.get_device_name() if device == "cuda" else None,
     ]
-    identity = _identity(key, arm, smoke, source, runtime)
+    identity = _identity(key, arm, smoke, source, runtime, engine)
     meta, end, cp = (folder / name for name in ("fit.json", "end.npz", "resume.pt"))
     if meta.is_file():
         info = validate(folder, key, phys, arm, smoke)
@@ -391,6 +404,7 @@ def train(folder: Path, key: str, phys, device, emit, arm: str, smoke: bool = Fa
     else:
         log = dict(
             identity=identity,
+            engine=engine,
             key=key,
             arm=arm,
             steps=sum(counts),
@@ -437,16 +451,13 @@ def train(folder: Path, key: str, phys, device, emit, arm: str, smoke: bool = Fa
             )
             log["stages"].append(row)
         model = m.Model(*pair, device, False, L)
-        optim = torch.optim.Adam(
-            [{"params": [model.detail, model.base]}, {"params": [model.wr, model.wb, model.bias]}],
-            eps=1e-8,
-            foreach=False,
-        )
+        optim = accel.optimizer(model, engine)
         if state:
             row = log["stages"][-1]
             model.load_state_dict(state["model"])
             optim.load_state_dict(state["adam"])
             state = None
+        stepper = accel.Stepper(model, optim, dims, physical, phase, arm in SBR_TIMING, maps, engine)
         for first in range(begin, n, 256):
             fit.sync(device)
             tick = perf_counter()
@@ -455,24 +466,9 @@ def train(folder: Path, key: str, phys, device, emit, arm: str, smoke: bool = Fa
             for j, points in enumerate(batches):
                 i = first + j
                 t = start + i
-                optim.zero_grad(set_to_none=True)
-                st = m.stencils(points, dims)
-                grid = torch.cat((model.detail, model.base))
-                if t in active:
-                    decoded, fields = _mode6(grid, maps)
-                    if t == bc[0]:
-                        log["proof"] = _proof(folder, t, decoded, fields)
-                    grid = _ste(grid, decoded)
-                    del decoded, fields
-                y, h = _forward(m.lookup(grid, st), model, phase, arm in SBR_TIMING)
-                loss = m.losses(y, h, m.target(physical, st), "warm" if phase == 0 else "P")
-                loss.backward()
-                for group, lr in zip(optim.param_groups, _rates(phase, i, n)):
-                    group["lr"] = lr
-                optim.step()
-                with torch.no_grad():
-                    model.detail.clamp_(-m.LIMIT, m.LIMIT)
-                    model.base.clamp_(-m.LIMIT, m.LIMIT)
+                if bc and t == bc[0]:
+                    log["proof"] = stepper.proof(points, folder, t)
+                loss = stepper.step(points, t in active, i, n)
             val = float(loss.detach())
             require(math.isfinite(val), "nonfinite objective")
             step = first + len(ids)
@@ -502,7 +498,7 @@ def train(folder: Path, key: str, phys, device, emit, arm: str, smoke: bool = Fa
         require(all(np.isfinite(a).all() for a in pair), "nonfinite model")
         row["final"] = fit.fingerprint(*pair)
         begin = 0
-        del model, optim
+        del stepper, model, optim
 
     raw = io.BytesIO()
     np.savez(raw, g=pair[0], w=pair[1])

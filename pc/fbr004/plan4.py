@@ -23,7 +23,7 @@ def eval_uv(key, smoke=False):
     return m.points(16 if smoke else 128, EVAL_UV[key] + (900 if smoke else 0))
 
 
-WORK = PC / "runs/fbr004"
+WORK = PC / "runs/fbr004-fast"
 PACKAGE = HERE / "data"
 PHASES = ("quality", "validation", "benchmark")
 CASES = p.CASES
@@ -120,6 +120,8 @@ def matrix():
 
 @lru_cache(None)
 def protocol():
+    import tune4
+
     upstream()
     require(p.normhash(HERE / "matrix.csv") == SHA(matrix()), "changed deployment matrix")
     require(
@@ -139,6 +141,7 @@ def protocol():
     )
     return dict(
         experiment="FBR-004",
+        acceleration_policy=tune4.policy(),
         code=code(),
         base=BASE,
         archive=ARCHIVE,

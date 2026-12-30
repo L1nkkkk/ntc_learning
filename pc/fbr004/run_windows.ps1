@@ -15,7 +15,7 @@ $tree = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if (!$Python) { $Python = Join-Path $Repo 'ntc_lab\.venv\Scripts\python.exe' }
 if (!$Assets) { $Assets = Join-Path $Repo 'pc\runs\exp025\assets' }
 if (!$Models28) { $Models28 = Join-Path $Repo 'pc\runs\exp028' }
-if (!$Work) { $Work = Join-Path $tree 'pc\runs\fbr004' }
+if (!$Work) { $Work = Join-Path $tree 'pc\runs\fbr004-fast' }
 $Work = [IO.Path]::GetFullPath($Work)
 if (!(Test-Path -LiteralPath $Python -PathType Leaf)) { throw "Missing Python $Python" }
 $runner = Join-Path $PSScriptRoot 'run_fbr004.py'
