@@ -8,7 +8,11 @@
 
 **如何评测**　先读[画质、压缩率与推理性能的评测手册](../docs/LFNTC_METRICS.md)，再把[实验模板](EVALUATION.md#实验模板)复制到新一轮的计划与报告中。
 
-**最新结果**　[EXP-028 · Sponza 多材质对照](exp028/REPORT.md) 在 21 套 1K 材质、AF1 下，FR3 相比完整 B0 节省约 19.9% 部署字节，近景高 0.20 dB，Q35 低 2.54 dB。1440p 留出路线的视口 GPU P50 相比直接 3×BC7 增加 2.99%，B0 增加 2.55%。
+**研究交接**　[LFNTC 进展与待核问题](../docs/LFNTC_RESEARCH_HANDOFF.md) 汇总双链、单链与 BC7 量化训练的证据，附跨分支索引。
+
+**最新结果**　[FBR-005 · 一次采样与渐进差分](fbr005/REPORT.md) 在 RTX 5060 Ti 上复核了 21 对模型。Pure 的 1440p 独立解码斜坡为 48.53 μs，Ramp05 为 78.54 μs。Ramp05 的浮点优势在 BC7 编码时大幅缩小。见[逐材质明细](fbr005/analysis/materials.csv)。
+
+**多材质对照**　[EXP-028 · Sponza 多材质对照](exp028/REPORT.md) 在 21 套 1K 材质、AF1 下，FR3 相比完整 B0 节省约 19.9% 部署字节，近景高 0.20 dB，Q35 低 2.54 dB。1440p 留出路线的视口 GPU P50 相比直接 3×BC7 增加 2.99%，B0 增加 2.55%。
 
 **运行时对照**　[EXP-027 · Windows 运行开销](exp027/REPORT.md) 在 RTX 5060 Ti 上，XR2 相对直接三张 BC7 节省 66.45% 部署字节，连续斜坡慢 70.51%。Sponza 漫游的视口 GPU P50 配对增加 2.51%，留出路线增加 2.91%，仅 4/8 轮落在 3% 内。后验 Chain R2 在连续斜坡比原 XR2 慢 6.17%，Q35 低 2.884 dB。[分析表](exp027/analysis/) · [Windows 执行单](exp027/AGENT_PROMPT.md) · [M4 执行单](https://github.com/L1nkkkk/ntc_learning/blob/mac/mac/lro_af/AGENT_PROMPT.md)
 
